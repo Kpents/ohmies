@@ -7,10 +7,10 @@ const output=path.resolve('dist');
 if(output!==path.join(process.cwd(),'dist'))throw new Error('Build output must be the current repository’s dist directory.');
 await rm(output,{recursive:true,force:true});
 await mkdir('dist/assets',{recursive:true});
-const result=await build({entryPoints:{app:'src/app.js',styles:'src/styles.css'},outdir:'dist',bundle:true,splitting:true,format:'esm',target:'es2022',minify:true,sourcemap:false,metafile:true,entryNames:'[name]',chunkNames:'chunks/[name]-[hash]',assetNames:'assets/[name]-[hash]',loader:{'.woff2':'file','.woff':'file','.ttf':'file','.png':'file'}});
+const result=await build({entryPoints:{app:'src/app.js',styles:'src/styles.css',polish:'src/polish.css'},outdir:'dist',bundle:true,splitting:true,format:'esm',target:'es2022',minify:true,sourcemap:false,metafile:true,entryNames:'[name]',chunkNames:'chunks/[name]-[hash]',assetNames:'assets/[name]-[hash]',loader:{'.woff2':'file','.woff':'file','.ttf':'file','.png':'file'}});
 await cp('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','dist/pdf.worker.min.mjs');
 await cp('public/index.html','dist/index.html');
-const precache=new Set(['./','./index.html','./app.js','./styles.css',...['pip','arc','nova','bram','rook'].map(id=>'./assets/'+id+'.webp')]);
+const precache=new Set(['./','./index.html','./app.js','./styles.css','./polish.css',...['pip','arc','nova','bram','rook'].map(id=>'./assets/'+id+'.webp')]);
 function includeImports(file){for(const dependency of result.metafile.outputs[file]?.imports||[]){if(dependency.kind==='dynamic-import'||dependency.external)continue;precache.add('./'+dependency.path.replace(/^dist\//,''));includeImports(dependency.path)}}
 includeImports('dist/app.js');
 for(const file of Object.keys(result.metafile.outputs).filter(f=>f.endsWith('.woff2')))precache.add('./'+file.replace(/^dist\//,''));

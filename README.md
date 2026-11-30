@@ -33,6 +33,7 @@ Tests include deterministic circuit mathematics, invalid-input boundaries, model
 - Character state controller with 16 allowed states, animated sprite transforms and props, transitions, queues, cooldowns and reduced motion. Workshop activities vary by companion and stored simulated schedule. No AI calls occur while closed.
 - Clickable workbench equipment with equivalent accessible controls, character projects advanced by engineering decisions, a study-together timer, and time-of-day room lighting.
 - Guest progress migration from EE Friend, local persistence, assessment evidence, deduplicated XP, spaced review, optional foundation diagnostic, notes, formula shelf and configurable companion behavior.
+- Automatic lesson resume preserves the current step, experiment settings and reflection draft. Notebook entries can be edited in place.
 - Inspectable, editable, deletable memories; AI-proposed memories require confirmation. Fictional project state is separate from learner memories.
 - Context-aware tutor drawer in every learning destination. Eight tutoring modes. Sanitized Markdown, KaTeX equations, code blocks, tables, controlled diagram specifications, source metadata and save-to-notebook.
 - Real server-side AI provider adapter, streamed structured output, timeout/retry, validation, bounds, token caps, persistent quotas and explicit unavailable/error handling. A clearly labelled prepared local guide is available without credentials.

@@ -2,7 +2,7 @@
 
 ## Executed successfully
 
-- `npm test`: **27 tests passed, 0 failed**. Final recorded run: approximately 9.2 seconds.
+- `npm test`: **32 tests passed, 0 failed**. Final recorded run: approximately 12.1 seconds.
 - `npm run build`: production frontend generated successfully with 80 unique course records and three showcase lessons.
 - `node --check src/app.js` and `node --check backend/api.js`: syntax checks passed.
 - `node scripts/smoke.mjs`: HTTP 200 for the app, JavaScript, CSS, service worker, manifest and API configuration. Missing AI credentials correctly returned a labelled HTTP 503 for live tutoring.
@@ -21,7 +21,9 @@ Backend tests verify bounded context, recalculation of client simulation results
 
 The real local app was opened successfully in the in-app browser. Welcome/onboarding rendering and a 1440-pixel desktop layout were inspected. This revealed an atlas-fragment issue and narrow-screen welcome overflow; individual optimized character assets and layout fixes were implemented afterward.
 
-Browser automation later timed out while reopening the final build. **Final real-browser mobile, tablet, desktop and animation walkthroughs are not fully verified.** DOM tests do not substitute for visual layout or assistive-technology testing. Final artwork loading was verified by HTTP checks, not a complete final screenshot review.
+The refined welcome screen was subsequently inspected in the real browser at 390×844, 768×1024 and 1440×1000. All three companions were fully visible, with no horizontal page overflow at these sizes. Complete animation and assistive-technology walkthroughs remain unverified.
+
+Additional tests verify validated lesson checkpoints, unfinished-lesson ordering, restoring the experiment step and parameters after reload, restarting a lesson, and editing a notebook entry without duplicating it. Reflection drafts are included in checkpoint round-trip tests.
 
 No live provider credentials or Supabase project were configured. The real AI adapter was tested with a mocked upstream response; actual model quality, billing, email OTP delivery, authenticated cross-device backup and deployed RLS isolation remain integration checks for the configured environment. PDF worker delivery was checked, but full PDF extraction across browser types was not visually verified. Browser speech recognition and audio output were not exercised.
 
