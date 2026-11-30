@@ -1,0 +1,23 @@
+# Ohmies architecture
+
+The app keeps the original browser-native stack, split into focused ES modules and built with esbuild. This avoids a framework migration that would not improve the core learning loop. `src/types.d.ts` defines the integration contracts; this is JavaScript with runtime validation, not a fully TypeScript-checked app.
+
+`src/data`: the supplied 80-course reference curriculum, five companion identities, and three authored showcase lessons. Course → prerequisite edges are suggestions, never locks. Detailed material is explicitly pending for catalog-only entries.
+
+`src/lib/engineering.js`: pure deterministic calculations in SI units. The two-node solver is a 2×2 conductance-matrix solve. The ideal buck model verifies CCM and refuses DCM output and waveform predictions. The simulator registry is the extension point for the remaining roadmap categories.
+
+`src/lib/world.js`: an allowed-state animation controller, bounded queues, cooldowns and a deterministic weighted activity schedule. Activities are simulated and timestamped locally; there is no AI loop when the app is closed. The scheduler considers companion, prior activity, time slot, completed sessions, optional equipment and course topic. Fictional projects use separate state from learner memories.
+
+`src/lib/state.js`: guest migration, local persistence, explicit educational memories, correction/deletion tombstones, assessment attempts, deduplicated XP and spaced review. One lesson cannot establish mastery. Multiple days of correct assessment evidence are required. Current quiz items are fixed, so the mastery estimate remains narrow.
+
+`src/lib/documents.js`: local file validation, PDF text extraction adapter, text chunking and lexical retrieval. Source names and page numbers remain attached. This is not semantic embedding search. Scanned PDFs and image OCR are not implemented. The student explicitly enables excerpt sharing with the configured AI service.
+
+`backend/api.js`: input bounds, origin allowlist, per-principal minute/day quotas, verified optional Supabase session, recomputed simulation context and NDJSON streaming. `backend/provider.js` uses an environment-configured OpenAI-compatible chat-completions provider, token caps, one bounded retry for transient HTTP failures and request timeout. The provider must support streamed JSON responses. No model-issued code or tool actions execute.
+
+`backend/store.js`: persistent SQLite usage counters and feedback, intended for a single Node service on a persistent volume. Horizontal deployments need a shared transactional quota store. Unauthenticated users behind the same IP share guest limits. Use `REQUIRE_AUTH=true` for a paid public AI deployment. No untrusted forwarded IP headers are used; the Node adapter derives the address from the socket. Configure an authenticated reverse-proxy adapter deliberately before changing this.
+
+Optional Supabase auth supports email OTP and explicit guest backup/restore. RLS restricts snapshots to `auth.uid()`. Uploads and conversations are deliberately excluded from cloud snapshots. The app never contains a service-role key. Account deletion is managed in the Supabase deployment; browser-side deletion only clears device data.
+
+The frontend sanitizes Markdown using DOMPurify, disables HTML images in tutor output, and uses KaTeX with `trust:false`. Retrieved documents are untrusted context, not instructions. This is a defense-in-depth prompt boundary, not a guarantee against all model prompt injection.
+
+Static hosting deploys `dist/`. A separate Node service provides AI, account config and feedback endpoints; configure its URL in Profile. The same Node service can serve both the frontend and backend. GitHub Pages and the current static Sites preview cannot run `server.mjs`.

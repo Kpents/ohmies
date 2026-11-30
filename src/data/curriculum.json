@@ -1,0 +1,1782 @@
+[
+  {
+    "title": "Calculus I",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Limits",
+      "derivatives",
+      "applications"
+    ],
+    "id": "calculus-i",
+    "description": "Explore Limits, derivatives, applications.",
+    "outcomes": [
+      "Develop understanding of limits.",
+      "Develop understanding of derivatives.",
+      "Develop understanding of applications."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Calculus II",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Integration",
+      "sequences",
+      "series"
+    ],
+    "id": "calculus-ii",
+    "description": "Explore Integration, sequences, series.",
+    "outcomes": [
+      "Develop understanding of integration.",
+      "Develop understanding of sequences.",
+      "Develop understanding of series."
+    ],
+    "prerequisites": [
+      "calculus-i"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Linear Algebra",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Matrices",
+      "linear systems",
+      "vectors",
+      "eigenvalues"
+    ],
+    "id": "linear-algebra",
+    "description": "Explore Matrices, linear systems, vectors, eigenvalues.",
+    "outcomes": [
+      "Develop understanding of matrices.",
+      "Develop understanding of linear systems.",
+      "Develop understanding of vectors.",
+      "Develop understanding of eigenvalues."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Physics I: Mechanics",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Motion",
+      "forces",
+      "energy",
+      "momentum"
+    ],
+    "id": "physics-i-mechanics",
+    "description": "Explore Motion, forces, energy, momentum.",
+    "outcomes": [
+      "Develop understanding of motion.",
+      "Develop understanding of forces.",
+      "Develop understanding of energy.",
+      "Develop understanding of momentum."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Physics II: Electricity and Magnetism",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Charge",
+      "fields",
+      "potential",
+      "magnetic forces",
+      "induction"
+    ],
+    "id": "physics-ii-electricity-and-magnetism",
+    "description": "Explore Charge, fields, potential, magnetic forces, induction.",
+    "outcomes": [
+      "Develop understanding of charge.",
+      "Develop understanding of fields.",
+      "Develop understanding of potential.",
+      "Develop understanding of magnetic forces."
+    ],
+    "prerequisites": [
+      "calculus-i"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "General Chemistry and Laboratory",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Atomic structure",
+      "bonding",
+      "materials foundations"
+    ],
+    "id": "general-chemistry-and-laboratory",
+    "description": "Explore Atomic structure, bonding, materials foundations.",
+    "outcomes": [
+      "Develop understanding of atomic structure.",
+      "Develop understanding of bonding.",
+      "Develop understanding of materials foundations."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Introduction to Electrical Engineering",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Voltage",
+      "current",
+      "energy",
+      "basic circuits",
+      "engineering applications"
+    ],
+    "id": "introduction-to-electrical-engineering",
+    "description": "Explore Voltage, current, energy, basic circuits, engineering applications.",
+    "outcomes": [
+      "Develop understanding of voltage.",
+      "Develop understanding of current.",
+      "Develop understanding of energy.",
+      "Develop understanding of basic circuits."
+    ],
+    "prerequisites": [],
+    "lessons": [
+      "ohm"
+    ],
+    "verification": "Showcase lesson · calculation-tested",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Introduction to Programming",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Variables",
+      "functions",
+      "algorithms",
+      "debugging; Python or C"
+    ],
+    "id": "introduction-to-programming",
+    "description": "Explore Variables, functions, algorithms, debugging; Python or C.",
+    "outcomes": [
+      "Develop understanding of variables.",
+      "Develop understanding of functions.",
+      "Develop understanding of algorithms.",
+      "Develop understanding of debugging; python or c."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Engineering Design and Technical Communication",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Design process",
+      "teamwork",
+      "reports",
+      "presentations"
+    ],
+    "id": "engineering-design-and-technical-communication",
+    "description": "Explore Design process, teamwork, reports, presentations.",
+    "outcomes": [
+      "Develop understanding of design process.",
+      "Develop understanding of teamwork.",
+      "Develop understanding of reports.",
+      "Develop understanding of presentations."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Introductory Engineering Laboratory",
+    "year": 1,
+    "specialization": null,
+    "topics": [
+      "Breadboards",
+      "multimeters",
+      "basic measurements",
+      "experimental practice"
+    ],
+    "id": "introductory-engineering-laboratory",
+    "description": "Explore Breadboards, multimeters, basic measurements, experimental practice.",
+    "outcomes": [
+      "Develop understanding of breadboards.",
+      "Develop understanding of multimeters.",
+      "Develop understanding of basic measurements.",
+      "Develop understanding of experimental practice."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Calculus III / Multivariable Calculus",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Partial derivatives",
+      "multiple integrals",
+      "vector calculus"
+    ],
+    "id": "calculus-iii-multivariable-calculus",
+    "description": "Explore Partial derivatives, multiple integrals, vector calculus.",
+    "outcomes": [
+      "Develop understanding of partial derivatives.",
+      "Develop understanding of multiple integrals.",
+      "Develop understanding of vector calculus."
+    ],
+    "prerequisites": [
+      "calculus-ii"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Differential Equations",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "First- and second-order equations",
+      "systems",
+      "engineering models"
+    ],
+    "id": "differential-equations",
+    "description": "Explore First- and second-order equations, systems, engineering models.",
+    "outcomes": [
+      "Develop understanding of first- and second-order equations.",
+      "Develop understanding of systems.",
+      "Develop understanding of engineering models."
+    ],
+    "prerequisites": [
+      "calculus-ii",
+      "linear-algebra"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Probability and Statistics for Engineers",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Random variables",
+      "distributions",
+      "estimation",
+      "uncertainty"
+    ],
+    "id": "probability-and-statistics-for-engineers",
+    "description": "Explore Random variables, distributions, estimation, uncertainty.",
+    "outcomes": [
+      "Develop understanding of random variables.",
+      "Develop understanding of distributions.",
+      "Develop understanding of estimation.",
+      "Develop understanding of uncertainty."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Circuit Analysis I",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Kirchhoff's laws",
+      "nodal and mesh analysis",
+      "circuit theorems"
+    ],
+    "id": "circuit-analysis-i",
+    "description": "Explore Kirchhoff's laws, nodal and mesh analysis, circuit theorems.",
+    "outcomes": [
+      "Develop understanding of kirchhoff's laws.",
+      "Develop understanding of nodal and mesh analysis.",
+      "Develop understanding of circuit theorems."
+    ],
+    "prerequisites": [
+      "introduction-to-electrical-engineering",
+      "linear-algebra"
+    ],
+    "lessons": [
+      "nodal"
+    ],
+    "verification": "Showcase lesson · calculation-tested",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Circuit Analysis II",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Capacitors",
+      "inductors",
+      "transients",
+      "AC analysis",
+      "resonance"
+    ],
+    "id": "circuit-analysis-ii",
+    "description": "Explore Capacitors, inductors, transients, AC analysis, resonance.",
+    "outcomes": [
+      "Develop understanding of capacitors.",
+      "Develop understanding of inductors.",
+      "Develop understanding of transients.",
+      "Develop understanding of ac analysis."
+    ],
+    "prerequisites": [
+      "circuit-analysis-i",
+      "differential-equations"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Signals and Systems",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Continuous and discrete signals",
+      "convolution",
+      "Fourier and Laplace methods"
+    ],
+    "id": "signals-and-systems",
+    "description": "Explore Continuous and discrete signals, convolution, Fourier and Laplace methods.",
+    "outcomes": [
+      "Develop understanding of continuous and discrete signals.",
+      "Develop understanding of convolution.",
+      "Develop understanding of fourier and laplace methods."
+    ],
+    "prerequisites": [
+      "differential-equations",
+      "calculus-ii"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Electronic Devices / Semiconductor Physics",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Diodes",
+      "transistors",
+      "semiconductor operation"
+    ],
+    "id": "electronic-devices-semiconductor-physics",
+    "description": "Explore Diodes, transistors, semiconductor operation.",
+    "outcomes": [
+      "Develop understanding of diodes.",
+      "Develop understanding of transistors.",
+      "Develop understanding of semiconductor operation."
+    ],
+    "prerequisites": [
+      "physics-ii-electricity-and-magnetism"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Analog Electronics I",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Biasing",
+      "transistor amplifiers",
+      "operational amplifiers"
+    ],
+    "id": "analog-electronics-i",
+    "description": "Explore Biasing, transistor amplifiers, operational amplifiers.",
+    "outcomes": [
+      "Develop understanding of biasing.",
+      "Develop understanding of transistor amplifiers.",
+      "Develop understanding of operational amplifiers."
+    ],
+    "prerequisites": [
+      "circuit-analysis-i",
+      "electronic-devices-semiconductor-physics"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Digital Logic Design",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Boolean algebra",
+      "combinational logic",
+      "sequential logic",
+      "state machines"
+    ],
+    "id": "digital-logic-design",
+    "description": "Explore Boolean algebra, combinational logic, sequential logic, state machines.",
+    "outcomes": [
+      "Develop understanding of boolean algebra.",
+      "Develop understanding of combinational logic.",
+      "Develop understanding of sequential logic.",
+      "Develop understanding of state machines."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Computer Systems and Programming",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Memory",
+      "processor fundamentals",
+      "low-level programming"
+    ],
+    "id": "computer-systems-and-programming",
+    "description": "Explore Memory, processor fundamentals, low-level programming.",
+    "outcomes": [
+      "Develop understanding of memory.",
+      "Develop understanding of processor fundamentals.",
+      "Develop understanding of low-level programming."
+    ],
+    "prerequisites": [
+      "introduction-to-programming",
+      "digital-logic-design"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Circuits and Electronics Laboratory",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Circuit construction",
+      "oscilloscopes",
+      "measurements",
+      "troubleshooting"
+    ],
+    "id": "circuits-and-electronics-laboratory",
+    "description": "Explore Circuit construction, oscilloscopes, measurements, troubleshooting.",
+    "outcomes": [
+      "Develop understanding of circuit construction.",
+      "Develop understanding of oscilloscopes.",
+      "Develop understanding of measurements.",
+      "Develop understanding of troubleshooting."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Digital Design Laboratory",
+    "year": 2,
+    "specialization": null,
+    "topics": [
+      "Logic implementation",
+      "HDL introduction",
+      "FPGA experiments"
+    ],
+    "id": "digital-design-laboratory",
+    "description": "Explore Logic implementation, HDL introduction, FPGA experiments.",
+    "outcomes": [
+      "Develop understanding of logic implementation.",
+      "Develop understanding of hdl introduction.",
+      "Develop understanding of fpga experiments."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Engineering Mathematics / Numerical Methods",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Numerical solution",
+      "computation",
+      "mathematical modeling"
+    ],
+    "id": "engineering-mathematics-numerical-methods",
+    "description": "Explore Numerical solution, computation, mathematical modeling.",
+    "outcomes": [
+      "Develop understanding of numerical solution.",
+      "Develop understanding of computation.",
+      "Develop understanding of mathematical modeling."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Electromagnetic Fields and Waves",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Maxwell's equations",
+      "wave propagation",
+      "transmission lines"
+    ],
+    "id": "electromagnetic-fields-and-waves",
+    "description": "Explore Maxwell's equations, wave propagation, transmission lines.",
+    "outcomes": [
+      "Develop understanding of maxwell's equations.",
+      "Develop understanding of wave propagation.",
+      "Develop understanding of transmission lines."
+    ],
+    "prerequisites": [
+      "physics-ii-electricity-and-magnetism",
+      "calculus-iii-multivariable-calculus"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Analog Electronics II",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Frequency response",
+      "feedback",
+      "stability",
+      "amplifier design"
+    ],
+    "id": "analog-electronics-ii",
+    "description": "Explore Frequency response, feedback, stability, amplifier design.",
+    "outcomes": [
+      "Develop understanding of frequency response.",
+      "Develop understanding of feedback.",
+      "Develop understanding of stability.",
+      "Develop understanding of amplifier design."
+    ],
+    "prerequisites": [
+      "analog-electronics-i",
+      "signals-and-systems"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Microprocessors and Embedded Systems",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Microcontrollers",
+      "interrupts",
+      "peripherals",
+      "hardware interfaces"
+    ],
+    "id": "microprocessors-and-embedded-systems",
+    "description": "Explore Microcontrollers, interrupts, peripherals, hardware interfaces.",
+    "outcomes": [
+      "Develop understanding of microcontrollers.",
+      "Develop understanding of interrupts.",
+      "Develop understanding of peripherals.",
+      "Develop understanding of hardware interfaces."
+    ],
+    "prerequisites": [
+      "computer-systems-and-programming",
+      "digital-logic-design"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Digital Signal Processing",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Sampling",
+      "discrete Fourier transform",
+      "digital filters"
+    ],
+    "id": "digital-signal-processing",
+    "description": "Explore Sampling, discrete Fourier transform, digital filters.",
+    "outcomes": [
+      "Develop understanding of sampling.",
+      "Develop understanding of discrete fourier transform.",
+      "Develop understanding of digital filters."
+    ],
+    "prerequisites": [
+      "signals-and-systems",
+      "linear-algebra"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Control Systems",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Feedback",
+      "transfer functions",
+      "stability",
+      "controller design"
+    ],
+    "id": "control-systems",
+    "description": "Explore Feedback, transfer functions, stability, controller design.",
+    "outcomes": [
+      "Develop understanding of feedback.",
+      "Develop understanding of transfer functions.",
+      "Develop understanding of stability.",
+      "Develop understanding of controller design."
+    ],
+    "prerequisites": [
+      "differential-equations",
+      "signals-and-systems"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Communication Systems",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Modulation",
+      "demodulation",
+      "noise",
+      "introductory digital communication"
+    ],
+    "id": "communication-systems",
+    "description": "Explore Modulation, demodulation, noise, introductory digital communication.",
+    "outcomes": [
+      "Develop understanding of modulation.",
+      "Develop understanding of demodulation.",
+      "Develop understanding of noise.",
+      "Develop understanding of introductory digital communication."
+    ],
+    "prerequisites": [
+      "signals-and-systems",
+      "probability-and-statistics-for-engineers"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Electrical Machines",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Transformers",
+      "induction machines",
+      "synchronous machines",
+      "DC machines"
+    ],
+    "id": "electrical-machines",
+    "description": "Explore Transformers, induction machines, synchronous machines, DC machines.",
+    "outcomes": [
+      "Develop understanding of transformers.",
+      "Develop understanding of induction machines.",
+      "Develop understanding of synchronous machines.",
+      "Develop understanding of dc machines."
+    ],
+    "prerequisites": [
+      "physics-ii-electricity-and-magnetism",
+      "circuit-analysis-ii"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Power Systems I",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Three-phase systems",
+      "generation",
+      "transmission",
+      "per-unit analysis"
+    ],
+    "id": "power-systems-i",
+    "description": "Explore Three-phase systems, generation, transmission, per-unit analysis.",
+    "outcomes": [
+      "Develop understanding of three-phase systems.",
+      "Develop understanding of generation.",
+      "Develop understanding of transmission.",
+      "Develop understanding of per-unit analysis."
+    ],
+    "prerequisites": [
+      "electrical-machines",
+      "circuit-analysis-ii"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Power Electronics",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Rectifiers",
+      "converters",
+      "inverters",
+      "switching devices"
+    ],
+    "id": "power-electronics",
+    "description": "Explore Rectifiers, converters, inverters, switching devices.",
+    "outcomes": [
+      "Develop understanding of rectifiers.",
+      "Develop understanding of converters.",
+      "Develop understanding of inverters.",
+      "Develop understanding of switching devices."
+    ],
+    "prerequisites": [
+      "circuit-analysis-i",
+      "electronic-devices-semiconductor-physics"
+    ],
+    "lessons": [
+      "buck"
+    ],
+    "verification": "Showcase lesson · calculation-tested",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Instrumentation and Measurement",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Sensors",
+      "signal conditioning",
+      "data acquisition",
+      "measurement error"
+    ],
+    "id": "instrumentation-and-measurement",
+    "description": "Explore Sensors, signal conditioning, data acquisition, measurement error.",
+    "outcomes": [
+      "Develop understanding of sensors.",
+      "Develop understanding of signal conditioning.",
+      "Develop understanding of data acquisition.",
+      "Develop understanding of measurement error."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Engineering Design Project",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Requirements",
+      "prototyping",
+      "testing",
+      "documentation"
+    ],
+    "id": "engineering-design-project",
+    "description": "Explore Requirements, prototyping, testing, documentation.",
+    "outcomes": [
+      "Develop understanding of requirements.",
+      "Develop understanding of prototyping.",
+      "Develop understanding of testing.",
+      "Develop understanding of documentation."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Specialist Laboratories",
+    "year": 3,
+    "specialization": null,
+    "topics": [
+      "Experiments in electronics",
+      "embedded systems",
+      "control",
+      "power",
+      "or communications"
+    ],
+    "id": "specialist-laboratories",
+    "description": "Explore Experiments in electronics, embedded systems, control, power, or communications.",
+    "outcomes": [
+      "Develop understanding of experiments in electronics.",
+      "Develop understanding of embedded systems.",
+      "Develop understanding of control.",
+      "Develop understanding of power."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Power Systems II",
+    "year": 4,
+    "specialization": "Power and Energy",
+    "topics": [],
+    "id": "power-systems-ii",
+    "description": "An advanced elective in Power and Energy. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of power systems ii."
+    ],
+    "prerequisites": [
+      "power-systems-i"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Power System Protection",
+    "year": 4,
+    "specialization": "Power and Energy",
+    "topics": [],
+    "id": "power-system-protection",
+    "description": "An advanced elective in Power and Energy. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of power system protection."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "High Voltage Engineering",
+    "year": 4,
+    "specialization": "Power and Energy",
+    "topics": [],
+    "id": "high-voltage-engineering",
+    "description": "An advanced elective in Power and Energy. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of high voltage engineering."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Renewable Energy Systems",
+    "year": 4,
+    "specialization": "Power and Energy",
+    "topics": [],
+    "id": "renewable-energy-systems",
+    "description": "An advanced elective in Power and Energy. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of renewable energy systems."
+    ],
+    "prerequisites": [
+      "power-electronics",
+      "power-systems-i"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Smart Grids",
+    "year": 4,
+    "specialization": "Power and Energy",
+    "topics": [],
+    "id": "smart-grids",
+    "description": "An advanced elective in Power and Energy. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of smart grids."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Electric Drives",
+    "year": 4,
+    "specialization": "Power and Energy",
+    "topics": [],
+    "id": "electric-drives",
+    "description": "An advanced elective in Power and Energy. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of electric drives."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Energy Storage",
+    "year": 4,
+    "specialization": "Power and Energy",
+    "topics": [],
+    "id": "energy-storage",
+    "description": "An advanced elective in Power and Energy. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of energy storage."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Analog Integrated Circuit Design",
+    "year": 4,
+    "specialization": "Electronics and Chip Design",
+    "topics": [],
+    "id": "analog-integrated-circuit-design",
+    "description": "An advanced elective in Electronics and Chip Design. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of analog integrated circuit design."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Digital Integrated Circuit Design",
+    "year": 4,
+    "specialization": "Electronics and Chip Design",
+    "topics": [],
+    "id": "digital-integrated-circuit-design",
+    "description": "An advanced elective in Electronics and Chip Design. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of digital integrated circuit design."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "VLSI Design",
+    "year": 4,
+    "specialization": "Electronics and Chip Design",
+    "topics": [],
+    "id": "vlsi-design",
+    "description": "An advanced elective in Electronics and Chip Design. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of vlsi design."
+    ],
+    "prerequisites": [
+      "digital-logic-design",
+      "electronic-devices-semiconductor-physics"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Mixed-Signal Circuits",
+    "year": 4,
+    "specialization": "Electronics and Chip Design",
+    "topics": [],
+    "id": "mixed-signal-circuits",
+    "description": "An advanced elective in Electronics and Chip Design. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of mixed-signal circuits."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Advanced Semiconductor Devices",
+    "year": 4,
+    "specialization": "Electronics and Chip Design",
+    "topics": [],
+    "id": "advanced-semiconductor-devices",
+    "description": "An advanced elective in Electronics and Chip Design. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of advanced semiconductor devices."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Microfabrication",
+    "year": 4,
+    "specialization": "Electronics and Chip Design",
+    "topics": [],
+    "id": "microfabrication",
+    "description": "An advanced elective in Electronics and Chip Design. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of microfabrication."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Digital Communications",
+    "year": 4,
+    "specialization": "Communications and RF",
+    "topics": [],
+    "id": "digital-communications",
+    "description": "An advanced elective in Communications and RF. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of digital communications."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Wireless Communications",
+    "year": 4,
+    "specialization": "Communications and RF",
+    "topics": [],
+    "id": "wireless-communications",
+    "description": "An advanced elective in Communications and RF. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of wireless communications."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Information Theory and Coding",
+    "year": 4,
+    "specialization": "Communications and RF",
+    "topics": [],
+    "id": "information-theory-and-coding",
+    "description": "An advanced elective in Communications and RF. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of information theory and coding."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "RF and Microwave Engineering",
+    "year": 4,
+    "specialization": "Communications and RF",
+    "topics": [],
+    "id": "rf-and-microwave-engineering",
+    "description": "An advanced elective in Communications and RF. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of rf and microwave engineering."
+    ],
+    "prerequisites": [
+      "electromagnetic-fields-and-waves"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Antenna Design",
+    "year": 4,
+    "specialization": "Communications and RF",
+    "topics": [],
+    "id": "antenna-design",
+    "description": "An advanced elective in Communications and RF. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of antenna design."
+    ],
+    "prerequisites": [
+      "electromagnetic-fields-and-waves"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Communication Networks",
+    "year": 4,
+    "specialization": "Communications and RF",
+    "topics": [],
+    "id": "communication-networks",
+    "description": "An advanced elective in Communications and RF. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of communication networks."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Digital Control",
+    "year": 4,
+    "specialization": "Control and Robotics",
+    "topics": [],
+    "id": "digital-control",
+    "description": "An advanced elective in Control and Robotics. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of digital control."
+    ],
+    "prerequisites": [
+      "control-systems",
+      "digital-signal-processing"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "State-Space Control",
+    "year": 4,
+    "specialization": "Control and Robotics",
+    "topics": [],
+    "id": "state-space-control",
+    "description": "An advanced elective in Control and Robotics. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of state-space control."
+    ],
+    "prerequisites": [
+      "control-systems",
+      "linear-algebra"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Nonlinear Control",
+    "year": 4,
+    "specialization": "Control and Robotics",
+    "topics": [],
+    "id": "nonlinear-control",
+    "description": "An advanced elective in Control and Robotics. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of nonlinear control."
+    ],
+    "prerequisites": [
+      "control-systems",
+      "differential-equations"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Robotics",
+    "year": 4,
+    "specialization": "Control and Robotics",
+    "topics": [],
+    "id": "robotics",
+    "description": "An advanced elective in Control and Robotics. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of robotics."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "System Identification",
+    "year": 4,
+    "specialization": "Control and Robotics",
+    "topics": [],
+    "id": "system-identification",
+    "description": "An advanced elective in Control and Robotics. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of system identification."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Industrial Automation",
+    "year": 4,
+    "specialization": "Control and Robotics",
+    "topics": [],
+    "id": "industrial-automation",
+    "description": "An advanced elective in Control and Robotics. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of industrial automation."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Advanced DSP",
+    "year": 4,
+    "specialization": "Signal Processing",
+    "topics": [],
+    "id": "advanced-dsp",
+    "description": "An advanced elective in Signal Processing. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of advanced dsp."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Image Processing",
+    "year": 4,
+    "specialization": "Signal Processing",
+    "topics": [],
+    "id": "image-processing",
+    "description": "An advanced elective in Signal Processing. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of image processing."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Audio and Speech Processing",
+    "year": 4,
+    "specialization": "Signal Processing",
+    "topics": [],
+    "id": "audio-and-speech-processing",
+    "description": "An advanced elective in Signal Processing. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of audio and speech processing."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Statistical Signal Processing",
+    "year": 4,
+    "specialization": "Signal Processing",
+    "topics": [],
+    "id": "statistical-signal-processing",
+    "description": "An advanced elective in Signal Processing. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of statistical signal processing."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Machine Learning for Signals",
+    "year": 4,
+    "specialization": "Signal Processing",
+    "topics": [],
+    "id": "machine-learning-for-signals",
+    "description": "An advanced elective in Signal Processing. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of machine learning for signals."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Advanced Embedded Systems",
+    "year": 4,
+    "specialization": "Embedded and Computer Systems",
+    "topics": [],
+    "id": "advanced-embedded-systems",
+    "description": "An advanced elective in Embedded and Computer Systems. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of advanced embedded systems."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Real-Time Systems",
+    "year": 4,
+    "specialization": "Embedded and Computer Systems",
+    "topics": [],
+    "id": "real-time-systems",
+    "description": "An advanced elective in Embedded and Computer Systems. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of real-time systems."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Computer Architecture",
+    "year": 4,
+    "specialization": "Embedded and Computer Systems",
+    "topics": [],
+    "id": "computer-architecture",
+    "description": "An advanced elective in Embedded and Computer Systems. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of computer architecture."
+    ],
+    "prerequisites": [
+      "computer-systems-and-programming"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "FPGA Design",
+    "year": 4,
+    "specialization": "Embedded and Computer Systems",
+    "topics": [],
+    "id": "fpga-design",
+    "description": "An advanced elective in Embedded and Computer Systems. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of fpga design."
+    ],
+    "prerequisites": [
+      "digital-logic-design"
+    ],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Internet of Things",
+    "year": 4,
+    "specialization": "Embedded and Computer Systems",
+    "topics": [],
+    "id": "internet-of-things",
+    "description": "An advanced elective in Embedded and Computer Systems. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of internet of things."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Hardware Security",
+    "year": 4,
+    "specialization": "Embedded and Computer Systems",
+    "topics": [],
+    "id": "hardware-security",
+    "description": "An advanced elective in Embedded and Computer Systems. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of hardware security."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Optoelectronics",
+    "year": 4,
+    "specialization": "Photonics and Devices",
+    "topics": [],
+    "id": "optoelectronics",
+    "description": "An advanced elective in Photonics and Devices. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of optoelectronics."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Photonics",
+    "year": 4,
+    "specialization": "Photonics and Devices",
+    "topics": [],
+    "id": "photonics",
+    "description": "An advanced elective in Photonics and Devices. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of photonics."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Optical Communications",
+    "year": 4,
+    "specialization": "Photonics and Devices",
+    "topics": [],
+    "id": "optical-communications",
+    "description": "An advanced elective in Photonics and Devices. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of optical communications."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "MEMS",
+    "year": 4,
+    "specialization": "Photonics and Devices",
+    "topics": [],
+    "id": "mems",
+    "description": "An advanced elective in Photonics and Devices. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of mems."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Nanotechnology",
+    "year": 4,
+    "specialization": "Photonics and Devices",
+    "topics": [],
+    "id": "nanotechnology",
+    "description": "An advanced elective in Photonics and Devices. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of nanotechnology."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Biomedical Instrumentation",
+    "year": 4,
+    "specialization": "Biomedical Engineering",
+    "topics": [],
+    "id": "biomedical-instrumentation",
+    "description": "An advanced elective in Biomedical Engineering. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of biomedical instrumentation."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Biosignal Processing",
+    "year": 4,
+    "specialization": "Biomedical Engineering",
+    "topics": [],
+    "id": "biosignal-processing",
+    "description": "An advanced elective in Biomedical Engineering. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of biosignal processing."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Medical Imaging",
+    "year": 4,
+    "specialization": "Biomedical Engineering",
+    "topics": [],
+    "id": "medical-imaging",
+    "description": "An advanced elective in Biomedical Engineering. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of medical imaging."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  },
+  {
+    "title": "Bioelectronics",
+    "year": 4,
+    "specialization": "Biomedical Engineering",
+    "topics": [],
+    "id": "bioelectronics",
+    "description": "An advanced elective in Biomedical Engineering. Detailed teaching material is being developed.",
+    "outcomes": [
+      "Explore the principles and applications of bioelectronics."
+    ],
+    "prerequisites": [],
+    "lessons": [],
+    "verification": "Catalog only · detailed content pending",
+    "references": [],
+    "workedExamples": [],
+    "assessments": [],
+    "laboratories": []
+  }
+]

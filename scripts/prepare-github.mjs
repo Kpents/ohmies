@@ -1,0 +1,11 @@
+import {cp,mkdir,readFile,writeFile,access} from 'node:fs/promises';
+import path from 'node:path';
+const destination=path.resolve('../github/ohmies');
+if(!destination.startsWith(path.resolve('..')+path.sep))throw new Error('Export must remain inside the project workspace.');
+await mkdir(destination,{recursive:true});
+const files=['src','backend','public','scripts','tests','database','.github','.env.example','package.json','package-lock.json','server.mjs','README.md','README-architecture.md','TEST-RESULTS.md','Dockerfile','.dockerignore','Start Ohmies.cmd'];
+for(const file of files)await cp(file,path.join(destination,file),{recursive:true,force:true});
+const ignore=await readFile('.gitignore','utf8');
+await writeFile(path.join(destination,'.gitignore'),ignore+'\n/dist/\n/.openai/\n');
+console.log('GitHub source export: '+destination);
+console.log('Excluded: Sites configuration, Git history, provider credentials, local user data, dependencies, generated build output.');

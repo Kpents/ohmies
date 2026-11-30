@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ohm,series,parallel,divider,nodal,buck} from '../src/lib/engineering.js';
+const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+test('Ohm and power identities hold, including negative source orientation',()=>{near(ohm({voltage:12,resistance:4}).current,3);near(ohm({voltage:12,resistance:4}).power,36);near(ohm({voltage:-12,resistance:4}).power,36)});
+test('series, parallel and loaded divider respect topology',()=>{near(series([10,20]),30);near(parallel([10,10]),5);near(divider({voltage:12,r1:1000,r2:1000}).output,6);near(divider({voltage:12,r1:1000,r2:1000,load:1000}).output,4)});
+test('two-node solution, KCL, KVL and power conservation',()=>{for(const voltage of [1,12,24])for(const r1 of [100,1000,10000]){const r=nodal({voltage,r1,r2:2000,r3:1000,r4:2000});near(r.kclA,0);near(r.kclB,0);near(r.kvl,0);near(r.powerSource,r.powerResistors);assert.ok(r.va>=r.vb&&r.va<voltage&&r.vb>0)}const r=nodal({voltage:12,r1:1000,r2:2000,r3:1000,r4:2000});near(r.va,72/11);near(r.vb,48/11)});
+test('buck CCM volt-second balance and ripple, refuse DCM outputs',()=>{const r=buck({vin:24,duty:.5,frequency:50000,inductance:.001,load:10});assert.equal(r.ccm,true);near(r.output,12);near(r.ripple,.12);near(r.minimum,1.14);const d=buck({vin:24,duty:.2,frequency:10000,inductance:.00001,load:100});assert.equal(d.ccm,false);assert.equal(d.output,null);assert.equal(d.ripple,null);assert.ok(d.warning)});
+test('invalid engineering inputs fail instead of producing misleading results',()=>{for(const resistance of [0,-1,NaN,Infinity])assert.throws(()=>ohm({voltage:6,resistance}));assert.throws(()=>ohm({voltage:Infinity,resistance:3}));assert.throws(()=>parallel([]));assert.throws(()=>nodal({voltage:12,r1:0,r2:2,r3:3,r4:4}));for(const duty of [0,1,-.1,NaN])assert.throws(()=>buck({vin:12,duty,frequency:1000,inductance:.001,load:10}))});
