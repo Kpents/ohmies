@@ -6,6 +6,8 @@ create table if not exists public.student_snapshots (
   constraint payload_size check (octet_length(payload::text) < 1000000)
 );
 alter table public.student_snapshots enable row level security;
+revoke all on public.student_snapshots from anon;
+grant select, insert, update, delete on public.student_snapshots to authenticated;
 create policy "Students read their own snapshot" on public.student_snapshots for select to authenticated using ((select auth.uid()) = user_id);
 create policy "Students insert their own snapshot" on public.student_snapshots for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "Students update their own snapshot" on public.student_snapshots for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);

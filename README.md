@@ -8,15 +8,18 @@ An African-inspired engineering learning companion for university students. Five
 
 ## Run locally
 
-Use Node.js 24 LTS and npm. From this directory:
+Use Python 3.12+, Node.js 24 LTS and npm. Create a Python virtual environment and install the pinned backend requirements, then build the browser app:
 
 ```sh
+python -m venv .venv
+# Windows: .venv\Scripts\python -m pip install -r requirements.txt
+# macOS/Linux: .venv/bin/python -m pip install -r requirements.txt
 npm ci
 npm run build
 npm start
 ```
 
-Open `http://localhost:4173`. The frontend and secure API are served together. `npm run dev` starts the same server; run the build after source changes. `Start Ohmies.cmd` builds and launches on Windows. No API key is needed for guest learning.
+Open `http://localhost:4173`. The frontend and Python FastAPI service are served together. `npm run dev` starts the same server; run the build after source changes. `Start Ohmies.cmd` builds and launches on Windows. No API key is needed for guest learning.
 
 ```sh
 npm test
@@ -50,7 +53,7 @@ Copy `.env.example` to `.env` **on the backend host**. Choose your provider's su
 
 Never put private credentials in `src/`, `public/`, `dist/`, browser storage, or a public repository. The Profile backend-URL setting contains only a public endpoint, never an API key. `/api/config` returns capability flags and the public Supabase key, not provider secrets. No live AI key is currently supplied with this repository.
 
-Set `AI_DAILY_LIMIT`, `AI_MAX_OUTPUT_TOKENS`, `AI_TIMEOUT_MS` and `ALLOWED_ORIGINS` to your budget and deployment. Origin checks are not authentication. For public paid AI, configure Supabase and `REQUIRE_AUTH=true`. Guest limits are shared by socket IP; configure your reverse proxy deliberately. A single Node instance uses a persistent SQLite volume for quotas and feedback. Multiple instances need a shared transactional store.
+Set `AI_DAILY_LIMIT`, `AI_MAX_OUTPUT_TOKENS`, `AI_TIMEOUT_MS` and `ALLOWED_ORIGINS` to your budget and deployment. Origin checks are not authentication. For public paid AI, configure Supabase and `REQUIRE_AUTH=true`. Guest limits are shared by socket IP; configure your reverse proxy deliberately. A single Python instance uses a persistent SQLite volume for quotas and feedback. Multiple instances need a shared transactional store.
 
 ## Optional accounts and persistence
 
@@ -65,9 +68,9 @@ The guest experience remains useful without accounts. Account configuration and 
 
 **Static frontend:** `npm run build` creates `dist/`, compatible with GitHub Pages subpaths and the existing private Sites project. `.github/workflows/pages.yml` provides a manual Pages build/deploy workflow when this app directory is the repository root. A repository nested in another project needs its workflow working directory adjusted. The static frontend runs guest lessons and local guide mode.
 
-**Full stack:** deploy the Node service on a host with Node 24 and a persistent `data/` volume, or use the supplied Dockerfile. Set backend environment variables through the host's secret manager. Use TLS and exact allowed frontend origins. Set the public backend URL in Profile when hosting frontend and API separately. GitHub Pages and the current static Sites deployment cannot execute the backend.
+**Full stack:** deploy the Python FastAPI service on a host with Python 3.12+ and a persistent data volume, or use the supplied multistage Dockerfile. Node is used only to build frontend assets. Set backend environment variables through the host's secret manager. Use TLS and exact allowed frontend origins. Set the public backend URL in Profile when hosting frontend and API separately. GitHub Pages and the current static Sites deployment cannot execute the Python backend. A prepared `render.yaml` provides a reviewed deployment starting point; it has not created a paid service.
 
-The public guest beta is hosted at https://kpents.github.io/ohmies/ from https://github.com/Kpents/ohmies. Live AI and accounts are not configured. See LAUNCH-READINESS.md for the release checks and remaining full-launch gates.
+The public guest beta is hosted at https://kpents.github.io/ohmies/ from https://github.com/Kpents/ohmies. Live AI and public account access are not connected. A separate Ohmies Supabase project has been provisioned; the Python backend is configured locally, with provider credentials still empty. See LAUNCH-READINESS.md for the release checks and remaining full-launch gates.
 
 ## Extend the product
 

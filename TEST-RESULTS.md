@@ -1,3 +1,12 @@
+# Python backend migration — 1 December 2026
+
+- 43 JavaScript checks and 12 Python tests pass. Python API tests cover body limits, malformed JSON, origin rejection, auth verification, user quotas, provider NDJSON streaming/errors, feedback and SQLite persistence. Core tests cover all 40 voice/mode combinations and cross-language solver vectors at defaults and input boundaries.
+- Production build/artifact checks pass; the frontend contract is unchanged.
+- Live local Python HTTP smoke serves the app/assets/pages, health/config and returns 401 for unsigned chat when auth is required.
+- Pinned Python dependency audit: no known vulnerabilities found; pip check passes.
+- Dedicated Supabase project created healthy in Frankfurt at the quoted $0/month creation cost. Schema applied; RLS enabled, four policies, anon SELECT denied, authenticated CRUD granted, stored snapshots zero. Synthetic two-user role tests pass and roll back. Security advisor: no findings.
+- No real model key, model-quality review, deployed Python host, real student OTP flow or Docker build is verified. Private credentials remain absent from committed source.
+
 # Guest beta launch checks — 1 December 2026
 
 - `npm run launch-check`: syntax checks, 43 tests, production build and artifact checks passed. Six public HTML pages, local links, CSP, install icons, brand identity and offline-page inclusion verified. Initial entry JS/CSS: 545 KiB raw (not total transfer).

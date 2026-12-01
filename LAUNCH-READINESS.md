@@ -21,8 +21,8 @@ Reviewed 1 December 2026. Scope: the existing free guest beta at https://kpents.
 | Gate | Owner / action | Current state |
 | --- | --- | --- |
 | Provider and budget | Create provider account, select supported model, set key only in host secrets and set spending cap | Not configured |
-| Backend operations | Provision HTTPS Node host, persistent disk, stable session secret, backups, health monitoring and an operator alert destination | Not configured |
-| Authentication | Configure production Supabase, OTP delivery, required-auth limits and verify two-user isolation | Not configured |
+| Backend operations | Provision HTTPS Python host, persistent disk, stable session secret, backups, health monitoring and an operator alert destination | Not configured |
+| Authentication | Configure OTP delivery and validate live sessions | Dedicated Ohmies project and RLS provisioned; transactional role-isolation checks pass; email/session checks pending |
 | Deletion and retention | Implement full authentication-account deletion; define and enforce retention for production feedback/logs/backups | Snapshot deletion only |
 | Operator and privacy | Confirm operator identity, private support/privacy contact and actual processors; review applicable Ghana data-protection requirements | Contact requested; review pending |
 | Educational quality | Independent EE instructor reviews the three labs and their assessment explanations | Not performed |
@@ -44,3 +44,9 @@ Ghana’s Data Protection Commission publishes [guidance for organisations](http
 Recruit a small group directly, with their agreement. Ask each to choose a partner, finish Ohm’s law, explain why current changes, save a note and restore a test backup. Observe confusion, recovery and phone access. Use the interview script in `replica/launch/launch-plan.md`; do not collect private learning backups in public issues.
 
 No paid plan, store release, institution endorsement, full-degree teaching coverage or live AI service is promised by this release.
+
+## Python backend update — 1 December 2026
+
+The canonical backend is now Python/FastAPI, with the same frontend contract and recalculated circuit models. A dedicated free-tier Supabase project is healthy. Its snapshot schema has RLS, four ownership policies and explicit authenticated grants; anonymous access is denied. Transactional SQL ownership checks passed with no test users/data retained, and the security advisor reported no findings. This is database-policy evidence, not an end-to-end email/login test.
+
+55 checks pass (43 existing JavaScript checks plus 12 Python tests). Pinned Python requirements pass the dependency audit. Backend hosting and model credentials remain unconfigured; no paid service was created. See AI-SETUP.md for the prepared deployment.

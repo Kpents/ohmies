@@ -1,0 +1,44 @@
+# Prepared configuration only. Creating this service incurs Render charges.
+# Review current pricing and approve deployment in your own Render account.
+services:
+  - type: web
+    name: ohmies-api
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    disk:
+      name: ohmies-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIRECTORY
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: OpenAI-compatible
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: REQUIRE_AUTH
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        value: https://kpents.github.io
+      - key: AI_DAILY_LIMIT
+        value: "10"
+      - key: AI_MAX_OUTPUT_TOKENS
+        value: "1200"
+      - key: AI_TIMEOUT_MS
+        value: "45000"

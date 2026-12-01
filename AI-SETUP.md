@@ -1,29 +1,42 @@
-# Connect live Ohmies tutoring
+# Connect the Python Ohmies tutor
 
-The GitHub Pages app continues to work without a provider. Live tutoring needs a separate Node backend; private provider keys must never be added to GitHub Pages or entered into the app.
+The canonical backend is now Python 3.12+ with FastAPI and HTTPX. It calls an existing language model directly; there is no agent framework or model-training pipeline. The browser app and GitHub Pages URL stay the same.
 
-## Local connection first
+## What is already prepared
 
-1. Create your own provider account and API key. This adapter uses a streaming OpenAI-compatible Chat Completions endpoint with JSON output. Choose a model your account can access that supports these features.
-2. Copy `.env.example` to `.env` in this checkout. Set `AI_API_KEY`, `AI_MODEL`, and a random `SESSION_SECRET`. Keep `.env` private and untracked. Configure a spending limit with the provider.
-3. Run `npm ci`, `npm test`, `npm run build`, then `npm start` using Node 24. Open `http://localhost:4173`.
-4. Profile should show **LIVE AI AVAILABLE**. Ask the same question with two different Ohmies. Test Guide me, then open a lab and ask about its current results. Confirm the reply uses the displayed numbers and assumptions.
+- Dedicated Supabase project: **ohmies**, Frankfurt, project reference `ziqrhwdeuoyhgezpdioa`. [Open the project](https://supabase.com/dashboard/project/ziqrhwdeuoyhgezpdioa).
+- Learning snapshots table with RLS and four ownership policies. SQL role tests confirmed own-row access and cross-user protection; synthetic records were rolled back. Anonymous table access is revoked.
+- An ignored local `.env` connects the Python service to Supabase using its publishable key. It contains a generated local session secret, and **no model key**. Never commit it.
+- A pinned Python requirements file, multistage Docker image, `render.yaml`, startup checks and model-verification command.
 
-## Host the backend
+## Run locally
 
-Use a service supporting a long-running Node 24 process, HTTPS, streamed HTTP responses, environment secrets and a persistent disk. This repository includes a Dockerfile, or use build command `npm ci && npm run build` and start command `npm start`.
+Create `.venv` with Python 3.12+ and install `requirements.txt` using that environment’s Python. Run `npm ci`, `npm run build`, then `npm start`. The npm helper selects the local virtual environment. Open http://localhost:4173.
 
-- Put the provider key and other `.env.example` settings in the host's secret manager, not in source files.
-- Set `ALLOWED_ORIGINS=https://kpents.github.io` (origins have no `/ohmies/` path).
-- Mount a writable persistent directory and set `DATA_DIRECTORY` to it. SQLite stores quota counters and submitted feedback. A single instance with persistent disk is the current supported topology.
-- Set a stable random `SESSION_SECRET`, `AI_DAILY_LIMIT` and `AI_MAX_OUTPUT_TOKENS`. The provider's account spending cap remains essential; CORS alone does not prevent external callers.
-- Before a public AI launch, configure Supabase using the existing migration and set `REQUIRE_AUTH=true`. With authentication disabled, guest usage is limited by the connection address; reverse proxies can group guests under one address. Never trust arbitrary forwarded-IP headers.
-- The host should pass its assigned `PORT` and allow response streaming. Do not enable proxy buffering for `/api/chat`.
+For a different checkout, copy `.env.example` to `.env` and fill your project’s public URL/key. Use `SUPABASE_ANON_KEY` for the new publishable key too; the name is retained for compatibility with the frontend. No service-role key is needed.
 
-In the GitHub Pages app, open **Profile → AI service & account**, enter the backend's HTTPS base URL, and choose **Check connection**. The frontend fetches public configuration and sends tutoring requests there. It never receives the provider key. Backend URL selection is per browser.
+## Add the model
 
-## Verify before inviting students
+Create your own provider account and key. The adapter uses streaming OpenAI-compatible Chat Completions with JSON output, so select a model supporting those features. Put `AI_API_KEY` and `AI_MODEL` only in the local environment or host secret manager. Do not send keys through chat or put them into the browser app. Set a provider spending cap.
 
-Check that `/api/config` reveals no private key, an unapproved Origin receives 403, signed-out live chat receives 401 when authentication is required, and an exhausted quota receives 429. Try a provider failure and confirm the question and local lessons remain available. Test a real streamed answer on the hosted service; mocked tests do not establish model quality or production connectivity.
+`npm run deployment-check` reports configuration without revealing values. When production live AI is requested, startup refuses incomplete authentication, origin, session-secret or persistent-directory settings. Local development can use localhost origins; the production check expects HTTPS origins.
 
-The five personalities share engineering accuracy requirements. Lesson IDs and stages resolve to authored material on the server, simulation outputs are recalculated, memory is shared only when enabled, and proposed memories require confirmation. Uploaded excerpts remain optional untrusted data.
+`npm run verify-live` makes **up to five billable provider requests**, one per companion, capped at 1200 output tokens each. It sends synthetic examples and writes a local ignored review artifact under `outputs/`. Review factual accuracy, distinctive teaching, analogy limits, hint restraint and fabricated memories yourself. A valid structured reply is not proof of educational quality. This command was tested with mocked providers, not a real model key.
+
+## Host on Render
+
+[Review the prepared deployment](https://render.com/deploy?repo=https://github.com/Kpents/ohmies). This link opens a deployment review; it does not mean a service has been created. The blueprint specifies a paid compute instance and 1 GB persistent disk. Review current [Render pricing](https://render.com/pricing) before approving any charges.
+
+The blueprint builds frontend assets with Node and runs only the Python service. It uses a generated session secret, Frankfurt region, `/var/data`, required sign-in, ten daily AI requests per verified user and a 1200-token output cap. Enter the provider key/model and Supabase URL/publishable key in Render’s environment setup. Keep the provider key secret. Automatic deployments are off.
+
+The supported topology is one Python instance with one persistent SQLite disk. Confirm disk write permissions, restart persistence and backups on the actual host. Docker and live Render validation have not been executed in this Windows session.
+
+After deployment, check `/api/health` (it should identify runtime `python`) and enter the actual HTTPS backend base URL in **Profile → AI service & account → Check connection** on GitHub Pages. CORS must allow `https://kpents.github.io`, without a path.
+
+## Finish account and production checks
+
+Configure Supabase’s email OTP template/delivery for the app’s code-entry flow; real email delivery and student login have not been tested. Keep `REQUIRE_AUTH=true` for public live AI. Verify signed-out chat returns 401, invalid origins return 403, exhausted quotas return 429, and a signed-in streamed answer uses current lab values.
+
+Full authentication-account deletion, private operator contact, retention/backups, instructor review and physical-device access checks remain in `LAUNCH-READINESS.md`. The public site remains the guest beta until a real backend/model is connected and those gates are satisfied.
+
+References: [FastAPI deployment](https://fastapi.tiangolo.com/deployment/manually/), [HTTPX async streaming](https://www.python-httpx.org/async/), [Render Blueprint spec](https://render.com/docs/blueprint-spec), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security).
