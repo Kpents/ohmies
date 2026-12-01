@@ -11,3 +11,5 @@
 .lesson-save-row .text-button{font-size:.75rem;min-height:32px}
 .notes-list .section-heading h3{margin-right:auto}
 @media(max-width:600px){.welcome-art{max-width:360px;padding-inline:8px}.welcome-art .welcome-animals{gap:6px;margin:0}.welcome-art .firefly-scene{height:90px;margin-bottom:0}.welcome-art .character.medium,.welcome-art .character.large{width:100%;height:auto;margin:0;transform:none}.lesson-save-row{align-items:flex-start;font-size:.7rem}.lesson-save-row .text-button{font-size:.7rem;text-align:right;padding-top:0;max-width:125px}.notes-list .section-heading{gap:10px}}
+
+.tutor-starters{display:flex;flex-direction:column;gap:10px;margin-top:20px}.tutor-starters .secondary{white-space:normal;text-align:left}

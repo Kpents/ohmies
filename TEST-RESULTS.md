@@ -1,3 +1,10 @@
+# Tutor personality update — 1 December 2026
+
+- `npm test`: 36 passed, 0 failed.
+- Syntax checks and production build passed.
+- Added coverage for all five teaching voices, all eight mode instructions, server-resolved lesson stages, omitted answer keys, recalculated provider context, and conversation-starter submission with honest local-source labels.
+- Live provider quality and hosted AI connectivity remain unverified: no provider account/key or backend host is configured. Docker build was not executed. The small starter-button UI change was checked through DOM interactions, not a new real-browser visual pass.
+
 # Ohmies verification — 30 November 2026
 
 ## Executed successfully

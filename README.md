@@ -2,6 +2,8 @@
 
 **Stay curious. Stay connected.**
 
+For live tutoring, follow [AI-SETUP.md](AI-SETUP.md). The GitHub Pages frontend connects to a separately hosted backend; provider keys stay on that server. A Docker recipe is included.
+
 An African-inspired engineering learning companion for university students. Five distinct Ohmies inhabit a small simulated workshop, accompany students through experiments, and remember educational preferences under the student's control.
 
 ## Run locally
