@@ -1,3 +1,14 @@
+# Guest beta launch checks — 1 December 2026
+
+- `npm run launch-check`: syntax checks, 43 tests, production build and artifact checks passed. Six public HTML pages, local links, CSP, install icons, brand identity and offline-page inclusion verified. Initial entry JS/CSS: 545 KiB raw (not total transfer).
+- `npm audit --omit=dev --audit-level=moderate`: 0 known production vulnerabilities reported.
+- Local HTTP smoke: app, CSS/JS, service worker, manifest, four information pages, install icon, API health/config all returned 200. Unconfigured live chat correctly returned 503.
+- Real in-app browser: completed all eight onboarding answers, accepted Nova, opened workshop and Ohm lab, resumed after reload, typed resistance 6 ohms at 6 V and verified 1 A / 6 W in both calculator and local tutor. Profile restore controls are present. No captured console errors during the inspected flow.
+- Visual checks: phone 390×844 lab/tutor/privacy, tablet 768×1024 Help and desktop 1440×1000 About. No horizontal overflow observed. A dark-mode information-page contrast defect and numerical-input update defect were found and fixed before this final pass.
+- Restore tests cover valid records, invalid JSON/types, size limits, injected IDs/prototypes, deleted memories, preserving current connection/documents/conversations, and UI submission. Service-worker regression protects other projects’ caches.
+- Cache outage check: stopped the isolated preview server, independently confirmed it was unavailable, then navigated back to the cached app and resumed Ohm’s law at the saved 6 Ω / 6 V settings. This is a server-outage check, not a physical phone airplane-mode test.
+- Limits: no physical-device/screen-reader certification, physical phone offline walkthrough, live AI, real Supabase two-user test, complete account deletion, instructor content review, production backend or monitoring configured. See LAUNCH-READINESS.md.
+
 # Tutor personality update — 1 December 2026
 
 - `npm test`: 36 passed, 0 failed.

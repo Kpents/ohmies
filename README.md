@@ -34,7 +34,7 @@ Tests include deterministic circuit mathematics, invalid-input boundaries, model
 - Ohm’s law current/power and I–V plot; nodal voltages, branch currents, generated KCL equations, intermediate calculation and conservation residuals; ideal buck inductor-current and switch-node waveforms. DCM and boundary operation are detected and explicitly not solved.
 - Character state controller with 16 allowed states, animated sprite transforms and props, transitions, queues, cooldowns and reduced motion. Workshop activities vary by companion and stored simulated schedule. No AI calls occur while closed.
 - Clickable workbench equipment with equivalent accessible controls, character projects advanced by engineering decisions, a study-together timer, and time-of-day room lighting.
-- Guest progress migration from EE Friend, local persistence, assessment evidence, deduplicated XP, spaced review, optional foundation diagnostic, notes, formula shelf and configurable companion behavior.
+- Guest progress migration from EE Friend, local persistence, assessment evidence, deduplicated XP, spaced review, optional foundation diagnostic, notes, formula shelf and configurable companion behavior. Validated learning-backup restore is available in Profile; current materials, conversations and connection settings are preserved.
 - Automatic lesson resume preserves the current step, experiment settings and reflection draft. Notebook entries can be edited in place.
 - Inspectable, editable, deletable memories; AI-proposed memories require confirmation. Fictional project state is separate from learner memories.
 - Context-aware tutor drawer in every learning destination. Eight tutoring modes. Sanitized Markdown, KaTeX equations, code blocks, tables, controlled diagram specifications, source metadata and save-to-notebook.
@@ -67,7 +67,7 @@ The guest experience remains useful without accounts. Account configuration and 
 
 **Full stack:** deploy the Node service on a host with Node 24 and a persistent `data/` volume, or use the supplied Dockerfile. Set backend environment variables through the host's secret manager. Use TLS and exact allowed frontend origins. Set the public backend URL in Profile when hosting frontend and API separately. GitHub Pages and the current static Sites deployment cannot execute the backend.
 
-The existing Site remains private. This update does not create a public beta or change access permissions. No repository has been created on GitHub automatically.
+The public guest beta is hosted at https://kpents.github.io/ohmies/ from https://github.com/Kpents/ohmies. Live AI and accounts are not configured. See LAUNCH-READINESS.md for the release checks and remaining full-launch gates.
 
 ## Extend the product
 
@@ -85,6 +85,8 @@ The 80-course **catalog** is complete; the whole degree's lesson content is not.
 Live AI, email delivery and cloud backup need external configuration; this release does not pretend they are running. Image OCR, image-based reasoning, scanned-PDF extraction, semantic embeddings, server-side document storage, fully articulated animation, external reminders, analytics and the rest of the simulation roadmap remain future work. Optional browser voice support varies and recognition may be provided by the browser vendor.
 
 Local notes use browser storage and can fill its quota; export data from Profile. Clearing device data does not delete an already uploaded Supabase account backup. Remove the account snapshot in Profile while signed in or manage the account in the configured backend. AI explanations are model-generated and require verification, especially outside the tested showcase material.
+
+Run `npm run launch-check` before a release. It runs syntax checks, all tests, the production build and launch-artifact checks.
 
 See `README-architecture.md` for module boundaries, data flow and security tradeoffs. `TEST-RESULTS.md` records the actual checks performed for this release.
 
