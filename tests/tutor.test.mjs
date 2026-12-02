@@ -6,7 +6,7 @@ test('invalid structured actions and HTML are never executed as app commands',()
 
 const simulation=id=>({id,parameters:{voltage:6,resistance:3},results:{current:123.456,power:789.123,va:123.456,vb:789.123,kclA:0,ccm:true,output:123.456,minimum:789.123,ripple:123.456}});
 test('guided and challenge modes withhold solved results across companions and labs',()=>{
- for(const partner of ['pip','arc','nova','bram','rook'])for(const id of ['ohm','nodal','buck'])for(const mode of ['Guide me','Challenge me','Exam preparation','Teach it back','Check my work']){
+ for(const partner of ['pip','arc','nova','bram','rook'])for(const id of ['ohm','nodal','buck','calculus','linear','capacitor'])for(const mode of ['Guide me','Challenge me','Exam preparation','Teach it back','Check my work']){
   const response=demoResponse('Help',{partner,mode,simulation:simulation(id)});
   assert.doesNotMatch(response.explanation,/123\.456|789\.123|calculator gives|solver gives/);
   assert.ok(response.followUp);assert.ok(response.explanation);

@@ -2,7 +2,7 @@
 
 The app keeps the original browser-native stack, split into focused ES modules and built with esbuild. This avoids a framework migration that would not improve the core learning loop. `src/types.d.ts` defines the integration contracts; this is JavaScript with runtime validation, not a fully TypeScript-checked app.
 
-`src/data`: the supplied 80-course reference curriculum, five companion identities, and three authored showcase lessons. Course → prerequisite edges are suggestions, never locks. Detailed material is explicitly pending for catalog-only entries.
+`src/data`: the supplied 80-course reference curriculum, five companion identities, and six authored starter lessons. Course → prerequisite edges are suggestions, never locks. Detailed material is explicitly pending for catalog-only entries.
 
 `src/lib/engineering.js`: pure deterministic calculations in SI units. The two-node solver is a 2×2 conductance-matrix solve. The ideal buck model verifies CCM and refuses DCM output and waveform predictions. The simulator registry is the extension point for the remaining roadmap categories.
 
@@ -22,6 +22,6 @@ The frontend sanitizes Markdown using DOMPurify, disables HTML images in tutor o
 
 Static hosting deploys `dist/`. A separate Python service provides AI, account config and feedback endpoints; configure its URL in Profile. The same Python service can serve both the frontend and backend. GitHub Pages and the current static Sites preview cannot run Python server processes.
 
-Shared tutoring metadata is generated from the frontend’s authored source by `scripts/export-tutor-data.mjs`; assessment answer keys are excluded. Python independently recalculates the three circuit models. Cross-language fixtures exercise defaults and minimum/maximum supported parameters. The runtime calls an existing language model directly; there is no agent framework and no model-training pipeline.
+Shared tutoring metadata is generated from the frontend’s authored source by `scripts/export-tutor-data.mjs`; assessment answer keys are excluded. Python independently recalculates the six mathematical/engineering models. Cross-language fixtures exercise defaults and minimum/maximum supported parameters. The runtime calls an existing language model directly; there is no agent framework and no model-training pipeline.
 
 Free hosting uses `backend_py/remote_store.py`: usage consumption is atomic in Supabase and scoped to the verified student JWT. No service-role key is required. The SQL helper owns fixed ten/day and per-minute limits and is kept in a private schema; the public wrapper is SECURITY INVOKER. Feedback has ownership RLS. Remote storage failure blocks model calls; it never falls back to local counters. The old SQLite store remains a local option.

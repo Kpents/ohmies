@@ -74,3 +74,22 @@ test('switching tutor modes preserves a draft and shows hint-specific starters',
  assert.match(d.window.document.querySelector('.tutor-message.assistant').textContent,/first step/);
  }finally{d.window.close()}
 });
+
+for(const lesson of [
+ {id:'calculus',course:'calculus-i',prediction:0,answers:{current:.012,average:.015},parameter:'interval',value:.1,expected:/Instantaneous current/},
+ {id:'linear',course:'linear-algebra',prediction:1,answers:{x:8,y:6},parameter:'difference',value:-10,expected:/Sum residual/},
+ {id:'capacitor',course:'physics-ii-electricity-and-magnetism',prediction:2,answers:{charge:.001,energy:.005},parameter:'voltage',value:0,expected:/Stored energy/}
+])test(`first-year ${lesson.id} lesson is discoverable, adjustable and completable`,async()=>{
+ const state=initialState();state.onboarded=true;state.reducedMotion=true;const d=await browser(state);
+ try{click(d,'[data-action=learn]');click(d,`[data-course="${lesson.course}"]`);assert.match(d.window.document.querySelector('a[target="_blank"]').href,/openstax/);
+ click(d,`[data-action=open-lesson][data-lesson="${lesson.id}"]`);click(d,'[data-action=next-step]');click(d,'[data-action=next-step]');
+ click(d,`[data-action=prediction][data-index="${lesson.prediction}"]`);click(d,'[data-action=check-prediction]');click(d,'[data-action=next-step]');
+ assert.match(d.window.document.querySelector('.metrics').textContent,lesson.expected);
+ const input=d.window.document.querySelector('#number-'+lesson.parameter);input.value=lesson.value;input.dispatchEvent(new d.window.Event('input',{bubbles:true}));
+ assert.ok(d.window.document.querySelector('.engineering-diagram'));assert.ok(d.window.document.querySelector('.plot'));
+ click(d,'[data-action=next-step]');click(d,'[data-action=next-step]');
+ for(const [id,value]of Object.entries(lesson.answers))d.window.document.querySelector('#answer-'+id).value=value;
+ submit(d,'#assessment-form');click(d,'#assessment-feedback button');d.window.document.querySelector('#reflection').value='I checked the relationship and its assumptions.';submit(d,'#reflection-form');
+ const result=JSON.parse(d.window.localStorage.getItem('ohmies-v2'));assert.equal(result.progress[lesson.id].completed,true);assert.equal(result.xp,60);assert.equal(result.notes.length,1);
+ }finally{d.window.close()}
+});

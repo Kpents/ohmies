@@ -178,9 +178,114 @@
       "title": "The buck converter",
       "concept": "An ideal buck converter switches an input into an inductor and output capacitor. In steady-state continuous conduction, the average inductor voltage is zero. This yields Vout = D Vin. The inductor stores and releases energy; its current has triangular ripple.",
       "question": "How can switching deliver a lower DC voltage without a series resistor wasting the difference?"
+    },
+    "calculus": {
+      "id": "calculus",
+      "title": "From charge to current",
+      "concept": "For the prescribed charge function q(t) = a t², average current over a time interval h is [q(t+h) − q(t)]/h. As h approaches zero, this approaches the instantaneous current i(t) = dq/dt = 2at. Charge is in coulombs, time in seconds, and current in amperes.",
+      "question": "Can the slope of a charge graph tell us the current at one instant?"
+    },
+    "linear": {
+      "id": "linear",
+      "title": "Two equations, one solution",
+      "concept": "A solution to simultaneous linear equations satisfies every equation in the system. In this lab, x + y = s and x − y = d have a fixed invertible coefficient matrix. Adding the equations eliminates y, giving x = (s+d)/2. Subtracting gives y = (s−d)/2. Substitute both values back to verify the solution.",
+      "question": "How can one pair of unknowns satisfy two different equations at once?"
+    },
+    "capacitor": {
+      "id": "capacitor",
+      "title": "Charge and stored energy",
+      "concept": "For an ideal linear capacitor with constant capacitance C, the charge magnitude on either plate is Q = CV. The two plates carry equal and opposite charge. Stored electric-field energy is U = ½CV². At fixed capacitance, doubling voltage doubles charge but quadruples energy. This static model does not describe a charging transient or physical component ratings.",
+      "question": "If we double a capacitor’s voltage, do we double its stored energy?"
     }
   },
   "simulations": {
+    "calculus": {
+      "name": "From charge to current",
+      "defaults": {
+        "rate": 0.001,
+        "time": 3,
+        "interval": 1
+      },
+      "inputs": [
+        [
+          "rate",
+          "Charge coefficient",
+          "C/s²",
+          0.0001,
+          0.01,
+          0.0001
+        ],
+        [
+          "time",
+          "Time",
+          "s",
+          1,
+          10,
+          0.1
+        ],
+        [
+          "interval",
+          "Forward interval",
+          "s",
+          0.01,
+          2,
+          0.01
+        ]
+      ],
+      "assumptions": "Prescribed q(t) = a t² with a > 0 and t ≥ 0. This is a mathematical charge model, not a capacitor charging circuit. The tangent line is a local approximation, not the charge curve."
+    },
+    "linear": {
+      "name": "Two equations, one solution",
+      "defaults": {
+        "sum": 10,
+        "difference": 4
+      },
+      "inputs": [
+        [
+          "sum",
+          "Sum s",
+          "",
+          0,
+          20,
+          1
+        ],
+        [
+          "difference",
+          "Difference d",
+          "",
+          -10,
+          10,
+          1
+        ]
+      ],
+      "assumptions": "Fixed equations x + y = s and x − y = d with determinant −2. This lab illustrates a uniquely solvable system; it does not model arbitrary, singular or inconsistent matrices."
+    },
+    "capacitor": {
+      "name": "Charge and stored energy",
+      "defaults": {
+        "capacitance": 0.0002,
+        "voltage": 5
+      },
+      "inputs": [
+        [
+          "capacitance",
+          "Capacitance",
+          "F",
+          0.00001,
+          0.001,
+          0.00001
+        ],
+        [
+          "voltage",
+          "Voltage",
+          "V",
+          0,
+          24,
+          1
+        ]
+      ],
+      "assumptions": "Ideal linear capacitor with constant capacitance and nonnegative applied voltage. Static charge magnitude and electric-field energy only; no leakage, ESR, charging transient, breakdown or hardware safety rating is modelled."
+    },
     "ohm": {
       "name": "Ohm’s law",
       "defaults": {

@@ -8,6 +8,9 @@ const lenses={
   rook:'Make a prediction you can defend before reaching for a number.'
 };
 const prompts={
+  calculus:{hint:'Write the charge function and identify the instant or interval of interest. Differentiate for instantaneous current; use a difference quotient for an interval.',question:'Are you finding a tangent slope or a secant slope?',challenge:'Charge is q(t) = 0.004t² C. Find the instantaneous current at 3 s and state its units.',experiment:'Hold the coefficient and time fixed. Reduce the forward interval and compare average and instantaneous current.',teach:'Explain why average current and instantaneous current need not be equal.',check:'Check that charge is in coulombs and time in seconds. Distinguish differentiation from dividing a charge difference by elapsed time.'},
+  linear:{hint:'Add the two equations and look for the variable that cancels. Keep both original equations for verification.',question:'Which variable disappears when you add these equations?',challenge:'Solve x + y = 12 and x − y = 6, then verify the pair in both equations.',experiment:'Hold the difference fixed and increase the sum. Predict how the intersection moves before changing the slider.',teach:'Explain why a solution must satisfy both equations at once.',check:'Check the sign before y in the second equation. Substitute your pair into each original equation separately.'},
+  capacitor:{hint:'Convert capacitance to farads. Identify whether you need plate charge or stored energy before choosing a relationship.',question:'Does the requested quantity depend linearly or quadratically on voltage?',challenge:'An ideal 50 µF capacitor is at 4 V. Find plate-charge magnitude in coulombs and stored energy in joules.',experiment:'Hold capacitance fixed and double voltage. Compare the changes in plate charge and energy.',teach:'Explain why doubling voltage affects charge and energy by different factors.',check:'Convert microfarads to farads, and include the factor one half when calculating stored energy.'},
   ohm:{
     hint:'Keep voltage and resistance separate. Choose the relationship connecting them to current before substituting any numbers.',
     question:'Which quantity are you solving for, and how would you rearrange the relationship?',
@@ -53,7 +56,7 @@ export function localLearningResponse(context){
     explanation=`${lens}\n\n${prompt?.check||'Show the original question, your assumptions, and one line of working with units.'}\n\nThe local guide offers a prepared checklist; it cannot grade a free-form solution.`;
     followUp='Can you share the first step you are unsure about?';
   }else if(mode==='Teach it back'){
-    explanation=prompt?.teach||'Choose an idea from one of the three labs. Explain it in your own words, using an example and one model assumption.';
+    explanation=prompt?.teach||'Choose an idea from one of the available labs. Explain it in your own words, using an example and one model assumption.';
     followUp='How would you explain that to a course mate?';
   }else if(mode==='Study together'){
     explanation=`${lens}\n\nChoose one small goal: make a prediction, run an experiment, or explain a result. The workshop timer is optional; the local guide does not monitor you while you work.`;

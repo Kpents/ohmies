@@ -1,3 +1,12 @@
+# First-year course expansion — 2 December 2026
+
+- Added three complete starter units: Calculus I (quadratic charge, derivative and finite-interval current), Linear Algebra (a fixed invertible two-equation system), and Physics II (ideal capacitor charge and energy). These are introductory units, not complete courses.
+- Each uses the existing seven-step lesson loop, adjustable numerical models, SVG diagrams/plots, model limits, two independent checks, reflection, notes and resumable state. Existing student progress and the initial Ohm's law route are preserved.
+- Course pages link to relevant OpenStax sections. Lesson text and practice examples were authored for Ohmies. Catalog status distinguishes authored starter content from course-level coverage and instructor review.
+- Python independently recalculates all three models; exported metadata excludes assessment keys. Generated parity fixtures now include the new models' default and slider-bound cases. Prepared tutor explanations/hints support all six models.
+- 58 JavaScript and 16 Python tests (74 total), production build and launch-artifact checks passed. New tests verify derivative finite differences, average-current convergence, simultaneous-equation residuals including negative solutions, capacitor unit/scaling/zero-voltage behavior, and full lesson completion for all three new units.
+- Browser inspection verified the new calculus concept/equation, prediction feedback and experiment with 9 mC charge, 6 mA instantaneous current and 7 mA forward average at default parameters. No real AI call was used to validate teaching quality; instructor review is pending.
+
 # Prepared tutoring modes — 2 December 2026
 
 - Fixed the local guide's Guide me and Challenge me behavior: previously these appended a hint/challenge to an already solved explanation. Prepared hints, challenges, teach-back, study goals and checking checklists are now separate responses; Explain and Lab partner retain grounded calculator results outside assessments.

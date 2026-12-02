@@ -1,5 +1,228 @@
 [
   {
+    "id": "calculus",
+    "parameters": {
+      "rate": 0.001,
+      "time": 3,
+      "interval": 1
+    },
+    "expected": {
+      "charge": 0.009000000000000001,
+      "current": 0.006,
+      "average": 0.007,
+      "gap": 0.001
+    }
+  },
+  {
+    "id": "calculus",
+    "parameters": {
+      "rate": 0.0001,
+      "time": 3,
+      "interval": 1
+    },
+    "expected": {
+      "charge": 0.0009000000000000001,
+      "current": 0.0006000000000000001,
+      "average": 0.0007000000000000001,
+      "gap": 0.0001
+    }
+  },
+  {
+    "id": "calculus",
+    "parameters": {
+      "rate": 0.01,
+      "time": 3,
+      "interval": 1
+    },
+    "expected": {
+      "charge": 0.09,
+      "current": 0.06,
+      "average": 0.06999999999999999,
+      "gap": 0.01
+    }
+  },
+  {
+    "id": "calculus",
+    "parameters": {
+      "rate": 0.001,
+      "time": 1,
+      "interval": 1
+    },
+    "expected": {
+      "charge": 0.001,
+      "current": 0.002,
+      "average": 0.003,
+      "gap": 0.001
+    }
+  },
+  {
+    "id": "calculus",
+    "parameters": {
+      "rate": 0.001,
+      "time": 10,
+      "interval": 1
+    },
+    "expected": {
+      "charge": 0.1,
+      "current": 0.02,
+      "average": 0.021,
+      "gap": 0.001
+    }
+  },
+  {
+    "id": "calculus",
+    "parameters": {
+      "rate": 0.001,
+      "time": 3,
+      "interval": 0.01
+    },
+    "expected": {
+      "charge": 0.009000000000000001,
+      "current": 0.006,
+      "average": 0.00601,
+      "gap": 0.00001
+    }
+  },
+  {
+    "id": "calculus",
+    "parameters": {
+      "rate": 0.001,
+      "time": 3,
+      "interval": 2
+    },
+    "expected": {
+      "charge": 0.009000000000000001,
+      "current": 0.006,
+      "average": 0.008,
+      "gap": 0.002
+    }
+  },
+  {
+    "id": "linear",
+    "parameters": {
+      "sum": 10,
+      "difference": 4
+    },
+    "expected": {
+      "x": 7,
+      "y": 3,
+      "residualSum": 0,
+      "residualDifference": 0,
+      "determinant": -2
+    }
+  },
+  {
+    "id": "linear",
+    "parameters": {
+      "sum": 0,
+      "difference": 4
+    },
+    "expected": {
+      "x": 2,
+      "y": -2,
+      "residualSum": 0,
+      "residualDifference": 0,
+      "determinant": -2
+    }
+  },
+  {
+    "id": "linear",
+    "parameters": {
+      "sum": 20,
+      "difference": 4
+    },
+    "expected": {
+      "x": 12,
+      "y": 8,
+      "residualSum": 0,
+      "residualDifference": 0,
+      "determinant": -2
+    }
+  },
+  {
+    "id": "linear",
+    "parameters": {
+      "sum": 10,
+      "difference": -10
+    },
+    "expected": {
+      "x": 0,
+      "y": 10,
+      "residualSum": 0,
+      "residualDifference": 0,
+      "determinant": -2
+    }
+  },
+  {
+    "id": "linear",
+    "parameters": {
+      "sum": 10,
+      "difference": 10
+    },
+    "expected": {
+      "x": 10,
+      "y": 0,
+      "residualSum": 0,
+      "residualDifference": 0,
+      "determinant": -2
+    }
+  },
+  {
+    "id": "capacitor",
+    "parameters": {
+      "capacitance": 0.0002,
+      "voltage": 5
+    },
+    "expected": {
+      "charge": 0.001,
+      "energy": 0.0025
+    }
+  },
+  {
+    "id": "capacitor",
+    "parameters": {
+      "capacitance": 0.00001,
+      "voltage": 5
+    },
+    "expected": {
+      "charge": 0.00005,
+      "energy": 0.000125
+    }
+  },
+  {
+    "id": "capacitor",
+    "parameters": {
+      "capacitance": 0.001,
+      "voltage": 5
+    },
+    "expected": {
+      "charge": 0.005,
+      "energy": 0.0125
+    }
+  },
+  {
+    "id": "capacitor",
+    "parameters": {
+      "capacitance": 0.0002,
+      "voltage": 0
+    },
+    "expected": {
+      "charge": 0,
+      "energy": 0
+    }
+  },
+  {
+    "id": "capacitor",
+    "parameters": {
+      "capacitance": 0.0002,
+      "voltage": 24
+    },
+    "expected": {
+      "charge": 0.0048000000000000004,
+      "energy": 0.057600000000000005
+    }
+  },
+  {
     "id": "ohm",
     "parameters": {
       "voltage": 6,

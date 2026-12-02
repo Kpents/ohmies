@@ -8,6 +8,15 @@ CONTENT = json.loads(Path(__file__).with_name('content.json').read_text(encoding
 
 
 def solve(model, p):
+    if model == 'calculus':
+        rate, time, interval = (p[k] for k in ('rate','time','interval'))
+        return dict(charge=rate*time*time,current=2*rate*time,average=2*rate*time+rate*interval,gap=rate*interval)
+    if model == 'linear':
+        total, difference = p['sum'], p['difference']
+        x, y = (total+difference)/2, (total-difference)/2
+        return dict(x=x,y=y,residualSum=x+y-total,residualDifference=x-y-difference,determinant=-2)
+    if model == 'capacitor':
+        return dict(charge=p['capacitance']*p['voltage'],energy=.5*p['capacitance']*p['voltage']*p['voltage'])
     if model == 'ohm':
         current = p['voltage'] / p['resistance']
         return dict(current=current, power=p['voltage'] * current, conductance=1 / p['resistance'])

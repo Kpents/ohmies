@@ -16,8 +16,10 @@
       "Develop understanding of applications."
     ],
     "prerequisites": [],
-    "lessons": [],
-    "verification": "Catalog only · detailed content pending",
+    "lessons": [
+      "calculus"
+    ],
+    "verification": "Starter lesson · calculation-tested · instructor review pending",
     "references": [],
     "workedExamples": [],
     "assessments": [],
@@ -68,8 +70,10 @@
       "Develop understanding of eigenvalues."
     ],
     "prerequisites": [],
-    "lessons": [],
-    "verification": "Catalog only · detailed content pending",
+    "lessons": [
+      "linear"
+    ],
+    "verification": "Starter lesson · calculation-tested · instructor review pending",
     "references": [],
     "workedExamples": [],
     "assessments": [],
@@ -123,8 +127,10 @@
     "prerequisites": [
       "calculus-i"
     ],
-    "lessons": [],
-    "verification": "Catalog only · detailed content pending",
+    "lessons": [
+      "capacitor"
+    ],
+    "verification": "Starter lesson · calculation-tested · instructor review pending",
     "references": [],
     "workedExamples": [],
     "assessments": [],
