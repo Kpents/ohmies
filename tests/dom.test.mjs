@@ -4,7 +4,7 @@ import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
 import {initialState} from '../src/lib/state.js';
 let code;
-async function browser(saved=null,backendConfig=null){code||=(await build({entryPoints:['src/app.js'],bundle:true,write:false,format:'iife',platform:'browser',target:'es2022',logLevel:'silent'})).outputFiles[0].text;const dom=new JSDOM('<!doctype html><div id="app"></div>',{url:'http://localhost:4173',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;w.matchMedia=()=>({matches:false,addEventListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollTo=()=>{};w.confirm=()=>true;w.fetch=async()=>new Response(JSON.stringify(backendConfig||{}),{status:backendConfig?200:404});w.AbortSignal=AbortSignal;w.TextEncoder=TextEncoder;w.URL.createObjectURL=()=>'';w.URL.revokeObjectURL=()=>{};if(saved)w.localStorage.setItem('ohmies-v2',JSON.stringify(saved));w.eval(code);await new Promise(r=>setTimeout(r,20));return dom}
+async function browser(saved=null,backendConfig=null,account=null,fetchImpl=null){code||=(await build({entryPoints:['src/app.js'],bundle:true,write:false,format:'iife',platform:'browser',target:'es2022',logLevel:'silent'})).outputFiles[0].text;const dom=new JSDOM('<!doctype html><div id="app"></div>',{url:'http://localhost:4173',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;w.matchMedia=()=>({matches:false,addEventListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollTo=()=>{};w.confirm=()=>true;w.fetch=fetchImpl|| (async()=>new Response(JSON.stringify(backendConfig||{}),{status:backendConfig?200:404}));if(account)w.sessionStorage.setItem('ohmies-session',JSON.stringify(account));w.AbortSignal=AbortSignal;w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.URL.createObjectURL=()=>'';w.URL.revokeObjectURL=()=>{};if(saved)w.localStorage.setItem('ohmies-v2',JSON.stringify(saved));w.eval(code);await new Promise(r=>setTimeout(r,20));return dom}
 const click=(d,s)=>{const el=d.window.document.querySelector(s);assert.ok(el,`Missing ${s}`);el.click()};
 const submit=(d,s)=>d.window.document.querySelector(s).dispatchEvent(new d.window.Event('submit',{bubbles:true,cancelable:true}));
 test('guest onboarding, all companion previews, choice and persisted profile',async()=>{const d=await browser();try{click(d,'[data-action=begin]');const answers=['Allen','Year 2','Circuit Analysis I','Knowing where to start','Understand my courses','Visual analogies','Theory and the reasons why','Steady'];for(const a of answers){d.window.document.querySelector('#onboarding-answer').value=a;submit(d,'#onboarding-form')}assert.match(d.window.document.body.textContent,/I have someone/);click(d,'[data-action=reveal]');for(const id of ['pip','arc','nova','bram','rook']){click(d,`[data-partner=${id}]`);assert.match(d.window.document.querySelector('h1').textContent,new RegExp(id,'i'))}click(d,'[data-partner=arc]');click(d,'[data-action=select-partner]');const s=JSON.parse(d.window.localStorage.getItem('ohmies-v2'));assert.equal(s.partner,'arc');assert.equal(s.profile.name,'Allen');assert.equal(s.profile.year,2);assert.ok(d.window.document.querySelector('.room'));assert.equal(d.window.document.querySelectorAll('.navigation button').length,5)}finally{d.window.close()}});
@@ -48,4 +48,17 @@ test('first workshop discovery opens the full guest lesson and disappears after 
  }finally{d.window.close()}
  s.progress.ohm={completed:true};d=await browser(s);
  try{click(d,'[data-action=workshop]');assert.equal(d.window.document.querySelector('.first-discovery'),null)}finally{d.window.close()}
+});
+
+test('expired accounts renew before a hosted question without requesting another email',async()=>{
+ const state=initialState();state.onboarded=true;let renewals=0,chats=0;
+ const config={authConfigured:true,aiConfigured:true,requireAuth:true,supabaseUrl:'https://project.supabase.co',supabaseAnonKey:'public'};
+ const account={access_token:'old',refresh_token:'refresh',expires_at:1,user:{id:'student'}};
+ const d=await browser(state,config,account,async(url,options)=>{
+ if(url.endsWith('/api/config'))return new Response(JSON.stringify(config));
+ if(url.includes('/auth/v1/token')){renewals++;return new Response(JSON.stringify({access_token:'renewed',refresh_token:'rotated',expires_at:Date.now()/1000+3600,user:{id:'student'}}))}
+ if(url.endsWith('/api/chat')){chats++;assert.equal(options.headers.Authorization,'Bearer renewed');return new Response(JSON.stringify({type:'result',value:{dialogue:'The renewed session works.',animation:'speaking'}})+'\n')}
+ throw Error('Unexpected request');
+ });
+ try{click(d,'[data-action=tutor]');d.window.document.querySelector('#tutor-input').value='Explain voltage';submit(d,'#tutor-form');await new Promise(r=>setTimeout(r,50));assert.equal(renewals,1);assert.equal(chats,1);assert.match(d.window.document.querySelector('.dialogue').textContent,/renewed session works/)}finally{d.window.close()}
 });

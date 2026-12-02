@@ -1,3 +1,11 @@
+# Session renewal — 2 December 2026
+
+- 48 JavaScript and 16 Python tests (64 total), production build and launch-artifact checks passed.
+- Email callbacks retain expiry metadata after URL credential removal. Near-expired sessions renew at startup or before chat, account backup/deletion and authenticated feedback. Renewal saves the rotated token pair in per-tab session storage; no new email request or background polling is involved.
+- Synthetic tests cover one renewal shared by concurrent actions, no renewal for a fresh session, temporary offline/429/503 failures retaining credentials, permanent token rejection clearing the session, owner mismatch rejection, and sign-out during a pending request preventing session resurrection.
+- A DOM integration test starts with an expired synthetic session and confirms that a chat request uses the renewed access token and renders its response. The test harness required the browser-standard TextDecoder to exercise the real streaming parser; that missing harness API was fixed.
+- Supabase changelog, session docs and auth-js refresh endpoint implementation were checked. No server auth settings, database policies or real student credentials were changed. Real authenticated hosted chat remains unverified until the user completes a successful sign-in.
+
 # Duplication and efficiency cleanup — 2 December 2026
 
 - Removed the retired Node API/provider/storage, its standalone server, and the obsolete one-time GitHub export script. Python remains the sole backend. Removed tests that exercised only retired code; retained browser response validation and assessment starter checks, and expanded the Python provider test to verify grounded context and personality instructions.

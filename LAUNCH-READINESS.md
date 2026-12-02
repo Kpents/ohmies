@@ -1,12 +1,12 @@
 # Ohmies release readiness
 
-Reviewed 1 December 2026. Scope: the existing free guest beta at https://kpents.github.io/ohmies/.
+Reviewed 2 December 2026. Scope: the free beta at https://kpents.github.io/ohmies/.
 
 **The guest beta is prepared for a small supervised student pilot. The full public AI companion launch is not ready.** The product must continue to describe three authored labs and an 80-course catalog, with a labelled local guide.
 
 ## Completed in this release
 
-- 43 automated tests, syntax checks, production build and launch-artifact checks.
+- 64 automated tests, syntax checks, production build and launch-artifact checks.
 - Browser guest onboarding, companion selection, workshop, resumed experiment and grounded local reply.
 - Phone lab/tutor/privacy, tablet Help and desktop About layout checks.
 - Learning backup restore with input validation, preview/confirmation, no connection changes and preserved memory deletions. Materials and conversation imports are intentionally excluded and disclosed.
@@ -20,14 +20,14 @@ Reviewed 1 December 2026. Scope: the existing free guest beta at https://kpents.
 
 | Gate | Owner / action | Current state |
 | --- | --- | --- |
-| Provider and budget | Create provider account, select supported model, set key only in host secrets and set spending cap | Not configured |
-| Backend operations | Provision HTTPS Python host, persistent disk, stable session secret, backups, health monitoring and an operator alert destination | Not configured |
-| Authentication | Configure OTP delivery and validate live sessions | Dedicated Ohmies project and RLS provisioned; transactional role-isolation checks pass; email/session checks pending |
+| Provider and budget | Create provider account, select supported model, set key only in host secrets and set spending cap | Groq free preset configured and synthetic samples checked; no paid budget authorized |
+| Backend operations | Maintain HTTPS Python host, shared persistence, backups, health monitoring and an operator alert destination | Render Free is live; Supabase persists quotas/feedback; monitoring and operator contact remain pending |
+| Authentication | Configure OTP delivery and validate live sessions | Dedicated project/RLS and email delivery verified; public redirect configured; email-limit recovery and token renewal tested with mocks; real authenticated hosted chat pending |
 | Deletion and retention | Implement full authentication-account deletion; define and enforce retention for production feedback/logs/backups | Snapshot deletion only |
 | Operator and privacy | Confirm operator identity, private support/privacy contact and actual processors; review applicable Ghana data-protection requirements | Contact requested; review pending |
 | Educational quality | Independent EE instructor reviews the three labs and their assessment explanations | Not performed |
 | Device/access testing | Test on real Android/iOS phones, slower connections, offline reload, keyboard and screen readers | Browser viewport checks only |
-| Real AI quality | Exercise each voice/mode, arithmetic grounding, provider errors, quotas, memory consent and hostile uploaded text with the real model | Mocked upstream tests only |
+| Real AI quality | Exercise each voice/mode, arithmetic grounding, provider errors, quotas, memory consent and hostile uploaded text with the real model | Five real-model synthetic samples per round; 120B selected after a smaller-model arithmetic error; instructor review and hosted authenticated flow pending |
 
 Ghana’s Data Protection Commission publishes [guidance for organisations](https://dpc.gov.gh/for-organisations/) and a [registration portal](https://app.dpc.gov.gh/). Confirm the requirements applicable to the actual operator before collecting student data through a production backend. This checklist does not establish legal compliance.
 
