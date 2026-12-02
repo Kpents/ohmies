@@ -53,7 +53,7 @@ Copy `.env.example` to `.env` **on the backend host**. Choose your provider's su
 
 Never put private credentials in `src/`, `public/`, `dist/`, browser storage, or a public repository. The Profile backend-URL setting contains only a public endpoint, never an API key. `/api/config` returns capability flags and the public Supabase key, not provider secrets. No live AI key is currently supplied with this repository.
 
-Set `AI_DAILY_LIMIT`, `AI_MAX_OUTPUT_TOKENS`, `AI_TIMEOUT_MS` and `ALLOWED_ORIGINS` to your budget and deployment. Origin checks are not authentication. For public paid AI, configure Supabase and `REQUIRE_AUTH=true`. Guest limits are shared by socket IP; configure your reverse proxy deliberately. A single Python instance uses a persistent SQLite volume for quotas and feedback. Multiple instances need a shared transactional store.
+Set `AI_DAILY_LIMIT`, `AI_MAX_OUTPUT_TOKENS`, `AI_TIMEOUT_MS` and `ALLOWED_ORIGINS` to your budget and deployment. Origin checks are not authentication. For public paid AI, configure Supabase and `REQUIRE_AUTH=true`. Guest limits are shared by socket IP; configure your reverse proxy deliberately. Local development uses SQLite. The free-hosting preset uses a shared Supabase quota RPC and ownership-protected feedback so restarts do not reset limits; it requires verified sign-in. Persistent SQLite is an alternative for an explicitly selected disk-backed host.
 
 ## Optional accounts and persistence
 

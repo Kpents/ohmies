@@ -57,6 +57,15 @@ class CoreTests(unittest.TestCase):
         self.assertNotIn('private-test-secret',str(error.exception))
         assert_production({})
 
+    def test_free_host_uses_authenticated_durable_storage_without_a_disk(self):
+        env={'NODE_ENV':'production','STORE_BACKEND':'supabase','AI_API_KEY':'test','AI_MODEL':'test','AI_DAILY_LIMIT':'10',
+             'SUPABASE_URL':'https://test.supabase.co','SUPABASE_ANON_KEY':'public','REQUIRE_AUTH':'true',
+             'ALLOWED_ORIGINS':'https://kpents.github.io','SESSION_SECRET':'a-random-test-session-secret-longer-than-32'}
+        self.assertTrue(deployment_report(env)['ready'])
+        assert_production(env)
+        for change in [{'REQUIRE_AUTH':'false'},{'AI_DAILY_LIMIT':'99'},{'SUPABASE_ANON_KEY':''}]:
+            with self.assertRaises(ValueError):assert_production({**env,**change})
+
 
 class LiveCheckTests(unittest.IsolatedAsyncioTestCase):
     async def test_five_companion_review_uses_bounded_synthetic_requests(self):
@@ -93,7 +102,7 @@ class APITests(unittest.TestCase):
 
     def client(self,env=None,transport=None):
         upstream=httpx.AsyncClient(transport=httpx.MockTransport(transport)) if transport else None
-        app=create_app(env or {},store=self.store,client=upstream)
+        app=create_app(env or {},store=None if (env or {}).get('STORE_BACKEND')=='supabase' else self.store,client=upstream)
         client=TestClient(app); self.clients.append(client); return client
 
     def test_health_config_no_secrets_and_cors(self):
@@ -149,6 +158,42 @@ class APITests(unittest.TestCase):
         reopened=Store(self.directory.name)
         try:self.assertFalse(reopened.consume('test-quota',1))
         finally:reopened.close()
+
+    def test_remote_quota_survives_new_backend_instances_and_uses_student_token(self):
+        hits=[]
+        def remote(request):
+            self.assertEqual(request.headers.get('Authorization'),'Bearer student-token')
+            if request.url.path.endswith('/auth/v1/user'):return httpx.Response(200,json={'id':'student-A'})
+            self.assertTrue(request.url.path.endswith('/rpc/consume_ohmies_usage'))
+            self.assertEqual(json.loads(request.content),{'p_kind':'chat'})
+            hits.append(1)
+            return httpx.Response(200,json=len(hits)<=1)
+        env={'STORE_BACKEND':'supabase','REQUIRE_AUTH':'true','SUPABASE_URL':'https://test.supabase.co','SUPABASE_ANON_KEY':'public'}
+        headers={'Authorization':'Bearer student-token'}
+        first=self.client(env,remote);second=self.client(env,remote)
+        self.assertEqual(first.post('/api/chat',headers=headers,json={'message':'Help'}).status_code,503)
+        self.assertEqual(second.post('/api/chat',headers=headers,json={'message':'Help'}).status_code,429)
+
+    def test_remote_storage_failure_never_falls_back_or_calls_provider(self):
+        calls=[]
+        def remote(request):
+            calls.append(str(request.url))
+            if request.url.path.endswith('/auth/v1/user'):return httpx.Response(200,json={'id':'student-A'})
+            return httpx.Response(503,text='Private database diagnostic')
+        env={'STORE_BACKEND':'supabase','REQUIRE_AUTH':'true','SUPABASE_URL':'https://test.supabase.co','SUPABASE_ANON_KEY':'public','AI_API_KEY':'test','AI_MODEL':'test'}
+        response=self.client(env,remote).post('/api/chat',headers={'Authorization':'Bearer student-token'},json={'message':'Help'})
+        self.assertEqual(response.status_code,503);self.assertNotIn('Private database',response.text)
+        self.assertFalse(any('/chat/completions' in url for url in calls))
+
+    def test_remote_feedback_is_owned_by_verified_user(self):
+        def remote(request):
+            if request.url.path.endswith('/auth/v1/user'):return httpx.Response(200,json={'id':'student-A'})
+            if request.url.path.endswith('/rpc/consume_ohmies_usage'):return httpx.Response(200,json=True)
+            self.assertEqual(json.loads(request.content)['user_id'],'student-A')
+            return httpx.Response(201,json=[{'id':'saved-feedback'}])
+        env={'STORE_BACKEND':'supabase','REQUIRE_AUTH':'true','SUPABASE_URL':'https://test.supabase.co','SUPABASE_ANON_KEY':'public'}
+        response=self.client(env,remote).post('/api/feedback',headers={'Authorization':'Bearer student-token'},json={'type':'experience','text':'The lab was helpful.','user_id':'another-student'})
+        self.assertEqual(response.json(),{'id':'saved-feedback','submitted':True})
 
 
 if __name__=='__main__': unittest.main()

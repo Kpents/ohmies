@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from .core import assert_production, validate_chat
 from .provider import generate_events
 from .store import Store
+from .remote_store import SupabaseStore
 
 
 def create_app(env=None, store=None, client=None):
@@ -24,8 +25,9 @@ def create_app(env=None, store=None, client=None):
     assert_production(env)
     owned_store = store is None
     owned_client = client is None
-    store = store or Store(env.get('DATA_DIRECTORY','data'))
     client = client or httpx.AsyncClient(timeout=45,follow_redirects=False)
+    remote = env.get('STORE_BACKEND') == 'supabase'
+    store = store or (SupabaseStore(client,env) if remote else Store(env.get('DATA_DIRECTORY','data')))
     secret = env.get('SESSION_SECRET') or secrets.token_hex(32)
 
     @asynccontextmanager
@@ -37,6 +39,14 @@ def create_app(env=None, store=None, client=None):
             store.close()
 
     app = FastAPI(lifespan=lifespan,docs_url=None,redoc_url=None,openapi_url=None)
+
+    @app.exception_handler(ValueError)
+    async def storage_value_error(request,error):
+        return JSONResponse({'error':'Usage or feedback storage is temporarily unavailable. Your local work is safe.'},503)
+
+    @app.exception_handler(httpx.HTTPError)
+    async def storage_network_error(request,error):
+        return JSONResponse({'error':'Usage or feedback storage is temporarily unavailable. Your local work is safe.'},503)
 
     @app.middleware('http')
     async def headers_and_origins(request, call_next):
@@ -97,7 +107,9 @@ def create_app(env=None, store=None, client=None):
         principal = user or hmac.new(secret.encode(),address.encode(),hashlib.sha256).hexdigest()
         return body,principal,None
 
-    def quota(principal,kind):
+    async def quota(request,principal,kind):
+        if remote:
+            return await store.consume(request.headers.get('authorization'),kind)
         day = datetime.now(timezone.utc).strftime('%Y-%m-%d')
         limit = int(env.get('AI_DAILY_LIMIT','30')) if kind == 'chat' else 10
         return store.consume(f'{principal}:{kind}:{day}',max(1,limit)) and store.consume(f'{principal}:{kind}:minute:{int(time.time()//60)}',6 if kind == 'chat' else 3)
@@ -107,11 +119,14 @@ def create_app(env=None, store=None, client=None):
         body,principal,error = await body_and_principal(request)
         if error is not None:
             return error
-        if not quota(principal,'feedback'):
+        if not await quota(request,principal,'feedback'):
             return JSONResponse({'error':'Usage limit reached. Please try later.'},429)
         if body.get('type') not in ('bug','accuracy','experience') or not isinstance(body.get('text'),str) or not 5 <= len(body['text'].strip()) <= 4000:
             return JSONResponse({'error':'Choose a report type and write 5–4000 characters.'},400)
-        record = store.feedback(body['type'],body['text'].strip(),str(body.get('course',''))[:150],int(time.time()*1000))
+        if remote:
+            record = await store.feedback(request.headers.get('authorization'),principal,body['type'],body['text'].strip(),str(body.get('course',''))[:150])
+        else:
+            record = store.feedback(body['type'],body['text'].strip(),str(body.get('course',''))[:150],int(time.time()*1000))
         return dict(id=record,submitted=True)
 
     @app.post('/api/chat')
@@ -123,7 +138,7 @@ def create_app(env=None, store=None, client=None):
             input_data = validate_chat(body)
         except (ValueError,TypeError):
             return JSONResponse({'error':'Invalid question or learning context. Check the question and supported experiment bounds.'},400)
-        if not quota(principal,'chat'):
+        if not await quota(request,principal,'chat'):
             return JSONResponse({'error':'Usage limit reached. Please try later; the labs and notebook remain available.'},429)
         if not env.get('AI_API_KEY') or not env.get('AI_MODEL'):
             return JSONResponse({'error':'Live AI is not configured. Use the labelled local guide.'},503)

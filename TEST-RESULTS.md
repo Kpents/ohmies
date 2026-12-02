@@ -1,3 +1,11 @@
+# Free-hosting persistence — 2 December 2026
+
+- 43 JavaScript checks plus 16 Python tests (59 total). New tests cover shared quotas across backend instances, caller JWT forwarding, fail-closed storage and verified feedback ownership.
+- Hosted SQL role tests: six/minute and ten/day chat caps, second-user independence, direct counter access denial, unknown-kind denial, feedback ownership, and anonymous RPC denial passed; synthetic records were rolled back.
+- Actual anonymous REST call to consume_ohmies_usage returned 401.
+- Security advisor: one intentional INFO notice for policy-less private counter table; all direct grants revoked and RLS enabled. No higher-severity findings returned.
+- No free provider account/key or Render service is connected yet. Model output and actual free-host cold-start behavior remain unverified.
+
 # Python backend migration — 1 December 2026
 
 - 43 JavaScript checks and 12 Python tests pass. Python API tests cover body limits, malformed JSON, origin rejection, auth verification, user quotas, provider NDJSON streaming/errors, feedback and SQLite persistence. Core tests cover all 40 voice/mode combinations and cross-language solver vectors at defaults and input boundaries.

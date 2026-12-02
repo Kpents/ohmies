@@ -50,3 +50,7 @@ No paid plan, store release, institution endorsement, full-degree teaching cover
 The canonical backend is now Python/FastAPI, with the same frontend contract and recalculated circuit models. A dedicated free-tier Supabase project is healthy. Its snapshot schema has RLS, four ownership policies and explicit authenticated grants; anonymous access is denied. Transactional SQL ownership checks passed with no test users/data retained, and the security advisor reported no findings. This is database-policy evidence, not an end-to-end email/login test.
 
 55 checks pass (43 existing JavaScript checks plus 12 Python tests). Pinned Python requirements pass the dependency audit. Backend hosting and model credentials remain unconfigured; no paid service was created. See AI-SETUP.md for the prepared deployment.
+
+## Zero-cost pilot update — 2 December 2026
+
+The user selected a $0 budget. The Render template now uses its free plan without a disk, and the model preset is Groq Free (`openai/gpt-oss-20b`). Supabase stores durable authenticated counters and feedback. SQL cap/isolation checks and anonymous REST denial passed. Hosting and an AI provider key remain absent; no paid service or real AI request was created. Follow AI-SETUP.md without enabling paid billing. Cold starts and free-tier quota limits apply.

@@ -1,35 +1,31 @@
-# Prepared configuration only. Creating this service incurs Render charges.
-# Review current pricing and approve deployment in your own Render account.
+# Free-tier pilot configuration. Do not upgrade plans or enable paid billing.
+# Free instances sleep when idle; durable runtime data lives in Supabase.
 services:
   - type: web
     name: ohmies-api
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     region: frankfurt
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeployTrigger: off
-    disk:
-      name: ohmies-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DATA_DIRECTORY
-        value: /var/data
+      - key: STORE_BACKEND
+        value: supabase
       - key: SESSION_SECRET
         generateValue: true
       - key: AI_PROVIDER
-        value: OpenAI-compatible
+        value: Groq
       - key: AI_BASE_URL
-        value: https://api.openai.com/v1
+        value: https://api.groq.com/openai/v1
       - key: AI_API_KEY
         sync: false
       - key: AI_MODEL
-        sync: false
+        value: openai/gpt-oss-20b
       - key: SUPABASE_URL
-        sync: false
+        value: https://ziqrhwdeuoyhgezpdioa.supabase.co
       - key: SUPABASE_ANON_KEY
         sync: false
       - key: REQUIRE_AUTH

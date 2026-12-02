@@ -114,7 +114,7 @@ def deployment_report(env):
                   session=len(env.get('SESSION_SECRET','')) >= 32 and not any(s in env.get('SESSION_SECRET','').lower() for s in ('replace-with','example','changeme')),
                   authentication=env.get('REQUIRE_AUTH') == 'true' and secure_url(env.get('SUPABASE_URL')) and bool(env.get('SUPABASE_ANON_KEY')),
                   origins=bool(env.get('ALLOWED_ORIGINS')) and all(secure_url(v.strip()) and urlsplit(v.strip()).path == '' for v in env.get('ALLOWED_ORIGINS','').split(',')),
-                  storage=env.get('DATA_DIRECTORY','').startswith('/') or Path(env.get('DATA_DIRECTORY','')).is_absolute())
+                  storage=(env.get('STORE_BACKEND') == 'supabase' and env.get('REQUIRE_AUTH') == 'true' and secure_url(env.get('SUPABASE_URL')) and bool(env.get('SUPABASE_ANON_KEY')) and env.get('AI_DAILY_LIMIT','10') == '10') or (env.get('STORE_BACKEND','sqlite') == 'sqlite' and (env.get('DATA_DIRECTORY','').startswith('/') or Path(env.get('DATA_DIRECTORY','')).is_absolute())))
     return dict(mode='live-ai-requested' if live else 'local-guide',ready=not live or all(checks.values()),checks=checks)
 
 
