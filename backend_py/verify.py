@@ -1,4 +1,4 @@
-"""Opt-in billable provider check using only synthetic student examples."""
+"""Opt-in provider quota check using only synthetic student examples."""
 import asyncio
 import json
 import os
@@ -30,7 +30,7 @@ async def run_checks(env,client):
 
 async def main():
     load_dotenv()
-    print('Live verification: up to five billable provider requests, each capped at 1200 output tokens. Synthetic examples only.')
+    print('Live verification: up to five provider requests using your configured account quota, each capped at 1200 output tokens. Synthetic examples only.')
     try:
         async with httpx.AsyncClient(timeout=45,follow_redirects=False) as client:
             report=await run_checks(dict(os.environ),client)

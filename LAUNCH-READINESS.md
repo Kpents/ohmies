@@ -53,4 +53,8 @@ The canonical backend is now Python/FastAPI, with the same frontend contract and
 
 ## Zero-cost pilot update — 2 December 2026
 
-The user selected a $0 budget. The Render template now uses its free plan without a disk, and the model preset is Groq Free (`openai/gpt-oss-20b`). Supabase stores durable authenticated counters and feedback. SQL cap/isolation checks and anonymous REST denial passed. Hosting and an AI provider key remain absent; no paid service or real AI request was created. Follow AI-SETUP.md without enabling paid billing. Cold starts and free-tier quota limits apply.
+The user selected a $0 budget. The Render template now uses its free plan without a disk, and the model preset is Groq Free (`openai/gpt-oss-120b`). Supabase stores durable authenticated counters and feedback. SQL cap/isolation checks and anonymous REST denial passed. Hosting and an AI provider key remain absent; no paid service or real AI request was created. Follow AI-SETUP.md without enabling paid billing. Cold starts and free-tier quota limits apply.
+
+## Real model key verified — 2 December 2026
+
+All five companions returned structured replies to synthetic questions using the user-provided Groq key. The smaller 20B model failed one arithmetic explanation, so the selected free preset is 120B. Its checked sample gave the correct current and power; prompt adherence and educational quality remain under review. The private key stays only in the ignored local environment. 60 regression checks pass. The public Python service and real student sign-in are still not deployed/verified.

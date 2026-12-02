@@ -6,7 +6,7 @@ The canonical backend is now Python 3.12+ with FastAPI and HTTPX. It calls an ex
 
 - Dedicated Supabase project: **ohmies**, Frankfurt, project reference `ziqrhwdeuoyhgezpdioa`. [Open the project](https://supabase.com/dashboard/project/ziqrhwdeuoyhgezpdioa).
 - Learning snapshots table with RLS and four ownership policies. SQL role tests confirmed own-row access and cross-user protection; synthetic records were rolled back. Anonymous table access is revoked.
-- An ignored local `.env` connects the Python service to Supabase using its publishable key. It contains a generated local session secret, and **no model key**. Never commit it.
+- An ignored local `.env` connects the Python service to Supabase using its publishable key. It contains a generated local session secret and the user-provided model key. Never commit it.
 - A pinned Python requirements file, multistage Docker image, `render.yaml`, startup checks and model-verification command.
 
 ## Run locally
@@ -21,13 +21,13 @@ Create your own provider account and key. The adapter uses streaming OpenAI-comp
 
 `npm run deployment-check` reports configuration without revealing values. When production live AI is requested, startup refuses incomplete authentication, origin, session-secret or persistent-directory settings. Local development can use localhost origins; the production check expects HTTPS origins.
 
-`npm run verify-live` makes **up to five provider requests that count toward the provider’s quota**, one per companion, capped at 1200 output tokens each. It sends synthetic examples and writes a local ignored review artifact under `outputs/`. Review factual accuracy, distinctive teaching, analogy limits, hint restraint and fabricated memories yourself. A valid structured reply is not proof of educational quality. This command was tested with mocked providers, not a real model key.
+`npm run verify-live` makes **up to five provider requests that count toward the provider’s quota**, one per companion, capped at 1200 output tokens each. It sends synthetic examples and writes a local ignored review artifact under `outputs/`. Review factual accuracy, distinctive teaching, analogy limits, hint restraint and fabricated memories yourself. A valid structured reply is not proof of educational quality. On 2 December 2026 the real Groq key was verified with synthetic questions for all five companions. The selected 120B sample passed the checked arithmetic; model teaching quality still needs review.
 
 ## Free hosted pilot
 
 The current budget is **$0**. The prepared [Render deployment review](https://render.com/deploy?repo=https://github.com/Kpents/ohmies) now specifies `plan: free`, no disk and no automatic deployments. Do not upgrade plans, add paid resources or enable paid AI billing. If a service asks for payment, stop and revisit the setup. No hosting service has been created yet.
 
-The selected provider preset is **Groq Free**, base URL `https://api.groq.com/openai/v1`, model `openai/gpt-oss-20b`, with a 1200-output-token cap. The official [free-plan limits](https://console.groq.com/docs/rate-limits) currently list this model. Account-specific availability and limits can change; confirm Free tier in your console before using it. Do not upgrade to Developer tier. Model quality on EE teaching is still unverified.
+The selected provider preset is **Groq Free**, base URL `https://api.groq.com/openai/v1`, model `openai/gpt-oss-120b`, with a 1200-output-token cap. The official [free-plan limits](https://console.groq.com/docs/rate-limits) currently list this model. Account-specific availability and limits can change; confirm Free tier in your console before using it. Do not upgrade to Developer tier. Model quality on EE teaching is still unverified.
 
 1. Create a free Groq account and [API key](https://console.groq.com/keys). Keep it out of chat/source/browser storage. In Render’s deployment review, enter it as the server secret `AI_API_KEY`.
 2. Keep Render’s service plan **Free** and its workspace on a free plan. The generated blueprint supplies the model, public Supabase URL and safe defaults. Enter the Supabase publishable key under `SUPABASE_ANON_KEY`; it is available from your project’s API settings. No service-role key is used.

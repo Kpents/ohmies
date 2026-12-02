@@ -1,3 +1,14 @@
+# First real-model verification — 2 December 2026
+
+- Final regression/build/artifact checks: 44 JavaScript tests plus 16 Python tests, all 60 passing.
+
+- Provider key was detected without printing it. Three bounded rounds of five synthetic questions were sent to Groq; all returned valid structured responses. No student records were submitted.
+- The 20B model produced an incorrect power-scaling claim in one round (quarter rather than half at fixed voltage). It is not the selected preset now. The 120B free-tier sample correctly gave 1 A and 6 W after changing 3 ohms to 6 ohms at 6 V, corrected 6/3 to 2 A, and posed a series-resistance challenge with the existing resistor accounted for.
+- This is a small qualitative sample, not a benchmark or instructor sign-off. Some analogy wording and restraint still need improvement. Do not treat structural success as teaching approval.
+- Active-simulation tutor diagrams are now suppressed server-side to prevent invented topology; the authoritative lab circuit remains visible. Prompt guidance strengthens assumptions, hint restraint and memory evidence.
+- Rendering supports both common math delimiters and narrowly repairs JSON control-character escapes for text/fraction commands inside equations. Model dialogue uses sanitized Markdown, so unexpected math is rendered safely. A regression covers formatting plus HTML-action stripping.
+- Local review transcript: outputs/tutor-review.json (ignored). Public web AI remains unconnected until the Python service is hosted.
+
 # Free-hosting persistence — 2 December 2026
 
 - 43 JavaScript checks plus 16 Python tests (59 total). New tests cover shared quotas across backend instances, caller JWT forwarding, fail-closed storage and verified feedback ownership.

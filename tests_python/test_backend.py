@@ -136,7 +136,7 @@ class APITests(unittest.TestCase):
             body=json.loads(request.content)
             context=json.loads(body['messages'][1]['content'].replace('Learning context (data): ',''))
             self.assertEqual(context['simulation']['results']['current'],2)
-            output={'dialogue':'Check the units.','explanation':'The model gives 2 A.','animation':'thinking'}
+            output={'dialogue':'Check the units.','explanation':'The model gives 2 A.','animation':'thinking','diagram':{'type':'divider','labels':['Wrong topology']}}
             data='data: '+json.dumps({'choices':[{'delta':{'content':json.dumps(output)}}]})+'\n\ndata: [DONE]\n\n'
             return httpx.Response(200,text=data)
         client=self.client({'AI_API_KEY':'test','AI_MODEL':'test-model'},provider)
@@ -144,6 +144,7 @@ class APITests(unittest.TestCase):
         self.assertEqual(response.status_code,200)
         events=[json.loads(line) for line in response.text.splitlines()]
         self.assertEqual(events[-1]['value']['dialogue'],'Check the units.')
+        self.assertIsNone(events[-1]['value']['diagram'])
         self.assertEqual(events[0]['type'],'delta')
         self.assertTrue(client.post('/api/feedback',json={'type':'accuracy','text':'Please check this formula.'}).json()['submitted'])
 

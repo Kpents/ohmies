@@ -23,7 +23,7 @@ services:
       - key: AI_API_KEY
         sync: false
       - key: AI_MODEL
-        value: openai/gpt-oss-20b
+        value: openai/gpt-oss-120b
       - key: SUPABASE_URL
         value: https://ziqrhwdeuoyhgezpdioa.supabase.co
       - key: SUPABASE_ANON_KEY
