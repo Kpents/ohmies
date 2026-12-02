@@ -1,5 +1,70 @@
 [
   {
+    "id": "programming",
+    "parameters": {
+      "signal": 1.5,
+      "limit": 35
+    },
+    "expected": {
+      "temperature": 30,
+      "alarm": false,
+      "margin": -5,
+      "thresholdVoltage": 1.75
+    }
+  },
+  {
+    "id": "programming",
+    "parameters": {
+      "signal": 0,
+      "limit": 35
+    },
+    "expected": {
+      "temperature": 0,
+      "alarm": false,
+      "margin": -35,
+      "thresholdVoltage": 1.75
+    }
+  },
+  {
+    "id": "programming",
+    "parameters": {
+      "signal": 5,
+      "limit": 35
+    },
+    "expected": {
+      "temperature": 100,
+      "alarm": true,
+      "margin": 65,
+      "thresholdVoltage": 1.75
+    }
+  },
+  {
+    "id": "programming",
+    "parameters": {
+      "signal": 1.5,
+      "limit": 0
+    },
+    "expected": {
+      "temperature": 30,
+      "alarm": true,
+      "margin": 30,
+      "thresholdVoltage": 0
+    }
+  },
+  {
+    "id": "programming",
+    "parameters": {
+      "signal": 1.5,
+      "limit": 100
+    },
+    "expected": {
+      "temperature": 30,
+      "alarm": false,
+      "margin": -70,
+      "thresholdVoltage": 5
+    }
+  },
+  {
     "id": "calculus",
     "parameters": {
       "rate": 0.001,

@@ -1,3 +1,10 @@
+# Introduction to Programming starter — 2 December 2026
+
+- Added a complete seventh lesson: a fictional sensor-alarm decision using variables, arithmetic, Boolean comparison and if/else. It includes prediction, adjustable sensor/limit values, a decision diagram, threshold plot, fixed Python source trace, worked example, independent checks and saved completion/reflection.
+- The fixed example is traced by a deterministic calculator; no arbitrary Python is executed and no physical device is controlled. The fictional linear calibration, absence of noise/hysteresis and scope limits are explicit. Course reading links to the official Python if-statements tutorial.
+- JavaScript and Python independently compute the same temperature, Boolean decision and margin. Boundary tests verify below/equal/above behavior, including zero and full-range thresholds. Cross-language fixtures include all slider bounds.
+- 60 JavaScript and 16 Python tests (76 total), production build and launch-artifact checks passed. DOM verification changes the input to exactly the threshold, confirms the if branch and source trace update, and completes the independent assessment.
+
 # First-year course expansion — 2 December 2026
 
 - Added three complete starter units: Calculus I (quadratic charge, derivative and finite-interval current), Linear Algebra (a fixed invertible two-equation system), and Physics II (ideal capacitor charge and energy). These are introductory units, not complete courses.

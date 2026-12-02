@@ -196,9 +196,41 @@
       "title": "Charge and stored energy",
       "concept": "For an ideal linear capacitor with constant capacitance C, the charge magnitude on either plate is Q = CV. The two plates carry equal and opposite charge. Stored electric-field energy is U = ½CV². At fixed capacitance, doubling voltage doubles charge but quadruples energy. This static model does not describe a charging transient or physical component ratings.",
       "question": "If we double a capacitor’s voltage, do we double its stored energy?"
+    },
+    "programming": {
+      "id": "programming",
+      "title": "When a sensor makes a decision",
+      "concept": "A variable holds a value. An expression calculates a new value from existing ones. A comparison produces a Boolean: True or False. An if/else statement chooses a branch. In this fictional sensor model, temperature = voltage × 20 °C/V. The alarm is active when temperature is greater than or equal to a chosen limit. Trace assignment, calculation and comparison in that order.",
+      "question": "How can a few lines of code turn a sensor reading into an alarm decision?"
     }
   },
   "simulations": {
+    "programming": {
+      "name": "When a sensor makes a decision",
+      "defaults": {
+        "signal": 1.5,
+        "limit": 35
+      },
+      "inputs": [
+        [
+          "signal",
+          "Sensor voltage",
+          "V",
+          0,
+          5,
+          0.05
+        ],
+        [
+          "limit",
+          "Alarm limit",
+          "°C",
+          0,
+          100,
+          1
+        ]
+      ],
+      "assumptions": "Fictional perfectly linear sensor: 20 °C per volt, with no offset, noise, delay or hysteresis. A fixed if/else example is traced; no arbitrary Python is executed and no physical alarm is controlled."
+    },
     "calculus": {
       "name": "From charge to current",
       "defaults": {

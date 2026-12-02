@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ohm,series,parallel,divider,nodal,buck,calculus,linear,capacitor} from '../src/lib/engineering.js';
+import {ohm,series,parallel,divider,nodal,buck,calculus,linear,capacitor,programming} from '../src/lib/engineering.js';
 const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
 test('Ohm and power identities hold, including negative source orientation',()=>{near(ohm({voltage:12,resistance:4}).current,3);near(ohm({voltage:12,resistance:4}).power,36);near(ohm({voltage:-12,resistance:4}).power,36)});
 test('series, parallel and loaded divider respect topology',()=>{near(series([10,20]),30);near(parallel([10,10]),5);near(divider({voltage:12,r1:1000,r2:1000}).output,6);near(divider({voltage:12,r1:1000,r2:1000,load:1000}).output,4)});
@@ -24,4 +24,10 @@ test('capacitor charge and energy obey unit conversions, scaling and zero-voltag
  const r=capacitor({capacitance:200e-6,voltage:5});near(r.charge,.001);near(r.energy,.0025);
  const doubled=capacitor({capacitance:200e-6,voltage:10});near(doubled.charge/r.charge,2);near(doubled.energy/r.energy,4);
  assert.deepEqual(capacitor({capacitance:200e-6,voltage:0}),{charge:0,energy:0});assert.throws(()=>capacitor({capacitance:0,voltage:5}));
+});
+
+test('sensor program chooses the correct branch below, at and above the limit',()=>{
+ for(const [signal,alarm]of [[1.7,false],[1.75,true],[1.8,true]]){const r=programming({signal,limit:35});assert.equal(r.alarm,alarm);near(r.temperature,signal*20);near(r.thresholdVoltage,1.75)}
+ assert.equal(programming({signal:0,limit:0}).alarm,true);assert.equal(programming({signal:5,limit:100}).alarm,true);
+ for(const signal of [-1,6,NaN,Infinity])assert.throws(()=>programming({signal,limit:35}));
 });

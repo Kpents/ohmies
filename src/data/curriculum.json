@@ -208,8 +208,10 @@
       "Develop understanding of debugging; python or c."
     ],
     "prerequisites": [],
-    "lessons": [],
-    "verification": "Catalog only · detailed content pending",
+    "lessons": [
+      "programming"
+    ],
+    "verification": "Starter lesson · calculation-tested · instructor review pending",
     "references": [],
     "workedExamples": [],
     "assessments": [],

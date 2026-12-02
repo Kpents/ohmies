@@ -33,7 +33,7 @@ Tests include deterministic circuit mathematics, invalid-input boundaries, model
 
 - Firefly-led conversational onboarding: name, year, courses, difficulties, goals, teaching preferences, interests and pace. Transparent recommendation; all five companions can be previewed and chosen freely.
 - Home, searchable 80-course curriculum, eight specialization pathways, suggested prerequisite graph, living Workshop, Notebook and Profile. All courses are browsable, regardless of year.
-- Six end-to-end starter lessons: Ohm’s law, nodal analysis, ideal CCM buck conversion, charge derivatives (Calculus I), simultaneous equations (Linear Algebra), and capacitor charge/energy (Physics II). Each has a concept, prediction, parameter controls, diagram, calculated results, worked example, independent assessment, reflection and saved progress.
+- Seven end-to-end starter lessons: Ohm’s law, nodal analysis, ideal CCM buck conversion, charge derivatives (Calculus I), simultaneous equations (Linear Algebra), capacitor charge/energy (Physics II), and a fixed sensor-alarm program trace (Introduction to Programming). Each has a concept, prediction, parameter controls, diagram, calculated results, worked example, independent assessment, reflection and saved progress.
 - Ohm’s law current/power and I–V plot; nodal voltages, branch currents, generated KCL equations, intermediate calculation and conservation residuals; ideal buck inductor-current and switch-node waveforms. DCM and boundary operation are detected and explicitly not solved.
 - Character state controller with 16 allowed states, animated sprite transforms and props, transitions, queues, cooldowns and reduced motion. Workshop activities vary by companion and stored simulated schedule. No AI calls occur while closed.
 - Clickable workbench equipment with equivalent accessible controls, character projects advanced by engineering decisions, a study-together timer, and time-of-day room lighting.
@@ -83,7 +83,7 @@ The public guest beta is hosted at https://kpents.github.io/ohmies/ from https:/
 
 ## Limits and readiness
 
-The 80-course **catalog** is complete; the whole degree's lesson content is not. Six starter lessons are authored and calculation-tested; they are introductory units, not complete course coverage. The models are idealized, not SPICE or real-hardware safety validation. Course content has not received independent instructor sign-off. Workshop construction is fictional, not a claim that physical devices were built.
+The 80-course **catalog** is complete; the whole degree's lesson content is not. Seven starter lessons are authored and calculation-tested; they are introductory units, not complete course coverage. The models are idealized, not SPICE or real-hardware safety validation. Course content has not received independent instructor sign-off. Workshop construction is fictional, not a claim that physical devices were built.
 
 Live AI, email delivery and cloud backup need external configuration; this release does not pretend they are running. Image OCR, image-based reasoning, scanned-PDF extraction, semantic embeddings, server-side document storage, fully articulated animation, external reminders, analytics and the rest of the simulation roadmap remain future work. Optional browser voice support varies and recognition may be provided by the browser vendor.
 

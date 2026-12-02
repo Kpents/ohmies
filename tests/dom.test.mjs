@@ -93,3 +93,15 @@ for(const lesson of [
  const result=JSON.parse(d.window.localStorage.getItem('ohmies-v2'));assert.equal(result.progress[lesson.id].completed,true);assert.equal(result.xp,60);assert.equal(result.notes.length,1);
  }finally{d.window.close()}
 });
+
+test('programming lesson traces branches and records independent assessment evidence',async()=>{
+ const state=initialState();state.onboarded=true;const d=await browser(state);
+ try{click(d,'[data-action=learn]');click(d,'[data-course="introduction-to-programming"]');click(d,'[data-action=open-lesson][data-lesson="programming"]');
+ click(d,'[data-action=next-step]');click(d,'[data-action=next-step]');click(d,'[data-action=prediction][data-index="0"]');click(d,'[data-action=check-prediction]');click(d,'[data-action=next-step]');
+ assert.match(d.window.document.querySelector('.program-trace').textContent,/else → alarm = False/);
+ const input=d.window.document.querySelector('#number-signal');input.value='1.75';input.dispatchEvent(new d.window.Event('input',{bubbles:true}));
+ assert.match(d.window.document.querySelector('.program-trace').textContent,/if → alarm = True/);assert.match(d.window.document.querySelector('.program-trace code').textContent,/voltage = 1.75/);
+ click(d,'[data-action=next-step]');click(d,'[data-action=next-step]');d.window.document.querySelector('#answer-temperature').value='40';d.window.document.querySelector('#answer-alarm').value='1';submit(d,'#assessment-form');click(d,'#assessment-feedback button');submit(d,'#reflection-form');
+ const result=JSON.parse(d.window.localStorage.getItem('ohmies-v2'));assert.equal(result.progress.programming.completed,true);assert.equal(result.attempts.length,2);
+ }finally{d.window.close()}
+});

@@ -8,6 +8,9 @@ CONTENT = json.loads(Path(__file__).with_name('content.json').read_text(encoding
 
 
 def solve(model, p):
+    if model == 'programming':
+        temperature = p['signal']*20
+        return dict(temperature=temperature,alarm=temperature>=p['limit'],margin=temperature-p['limit'],thresholdVoltage=p['limit']/20)
     if model == 'calculus':
         rate, time, interval = (p[k] for k in ('rate','time','interval'))
         return dict(charge=rate*time*time,current=2*rate*time,average=2*rate*time+rate*interval,gap=rate*interval)
