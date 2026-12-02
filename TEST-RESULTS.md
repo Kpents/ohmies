@@ -1,3 +1,9 @@
+# Email-link callback repair — 2 December 2026
+
+- All 48 JavaScript and 16 Python tests passed, followed by the production build and launch artifact checks.
+- Account confirmation succeeded, but the app had no email-link callback handler. Added immediate URL credential removal, Supabase user verification before session creation, supported email token-hash verification, and explicit sign-in-link wording. Invalid and recovery callbacks cannot create sessions.
+- The outgoing email request now specifies the current app URL. Supabase dashboard redirect configuration and a fresh authenticated hosted conversation remain to be verified.
+
 # Hosted connection — 2 December 2026
 
 - Render dashboard confirmed Docker Free and Live on commit 4062861. Runtime URL https://ohmies-api.onrender.com.
