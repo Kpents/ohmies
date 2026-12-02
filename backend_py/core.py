@@ -3,11 +3,14 @@ import json
 import math
 from pathlib import Path
 from urllib.parse import urlsplit
+from .circuits import solve as solve_circuit
 
 CONTENT = json.loads(Path(__file__).with_name('content.json').read_text(encoding='utf-8'))
 
 
 def solve(model, p):
+    if model not in ('ohm','nodal','buck','calculus','linear','capacitor','programming'):
+        return solve_circuit(model,p)
     if model == 'programming':
         temperature = p['signal']*20
         return dict(temperature=temperature,alarm=temperature>=p['limit'],margin=temperature-p['limit'],thresholdVoltage=p['limit']/20)

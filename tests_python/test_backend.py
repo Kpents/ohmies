@@ -14,7 +14,7 @@ from backend_py.verify import run_checks
 
 class CoreTests(unittest.TestCase):
     def test_solver_matches_frontend_vectors(self):
-        fixtures=json.loads(Path('tests_python/solver-fixtures.json').read_text())
+        fixtures=json.loads(Path('tests_python/solver-fixtures.json').read_text(encoding='utf-8'))
         def compare(actual,expected):
             if isinstance(expected,bool) or expected is None or isinstance(expected,str): self.assertEqual(actual,expected)
             elif isinstance(expected,(int,float)): self.assertTrue(math.isclose(actual,expected,rel_tol=1e-10,abs_tol=1e-10),(actual,expected))
@@ -39,6 +39,17 @@ class CoreTests(unittest.TestCase):
         for bad in [0,-1,True,float('nan'),1000]:
             body['context']['simulation']['parameters']['resistance']=bad
             with self.assertRaises(ValueError): validate_chat(body)
+
+    def test_course_units_use_authored_context_without_assessment_keys(self):
+        units={key:value for key,value in CONTENT['lessons'].items() if key.startswith('ce-')}
+        self.assertEqual(len(units),46)
+        for key,lesson in units.items():
+            model=lesson['simulation'];definition=CONTENT['simulations'][model]
+            data=validate_chat({'message':'Help with the next step','context':{'lesson':{'id':key,'step':5,'answer':'forged'},'simulation':{'id':model,'parameters':definition['defaults'],'results':{'answer':'forged'}}}})
+            self.assertEqual(data['context']['lesson']['stage'],'Check understanding')
+            self.assertNotIn('assessment',data['context']['lesson'])
+            self.assertNotIn('answer',data['context']['lesson'])
+            self.assertNotIn('forged',json.dumps(data))
 
     def test_five_voices_eight_modes_and_bounded_response(self):
         prompts=set()

@@ -1,3 +1,4 @@
+import {circuitsModels} from './circuits.js';
 /** Deterministic ideal-circuit models. SI units at the API boundary. */
 function positive(value,name){if(!Number.isFinite(value)||value<=0)throw new RangeError(`${name} must be a finite positive number.`);return value}
 function finite(value,name){if(!Number.isFinite(value))throw new RangeError(`${name} must be finite.`);return value}
@@ -14,6 +15,7 @@ export function linear({sum,difference}){finite(sum,'Sum');finite(difference,'Di
 export function capacitor({capacitance,voltage}){positive(capacitance,'Capacitance');finite(voltage,'Voltage');return {charge:capacitance*voltage,energy:.5*capacitance*voltage*voltage}}
 export function programming({signal,limit}){finite(signal,'Signal');finite(limit,'Limit');if(signal<0||signal>5||limit<0||limit>100)throw new RangeError('Use a signal from 0 to 5 V and a limit from 0 to 100 °C.');const temperature=signal*20;return {temperature,alarm:temperature>=limit,margin:temperature-limit,thresholdVoltage:limit/20}}
 export const simulations={
+...circuitsModels,
 programming:{name:'When a sensor makes a decision',defaults:{signal:1.5,limit:35},inputs:[['signal','Sensor voltage','V',0,5,.05],['limit','Alarm limit','°C',0,100,1]],calculate:programming,assumptions:'Fictional perfectly linear sensor: 20 °C per volt, with no offset, noise, delay or hysteresis. A fixed if/else example is traced; no arbitrary Python is executed and no physical alarm is controlled.'},
 calculus:{name:'From charge to current',defaults:{rate:.001,time:3,interval:1},inputs:[['rate','Charge coefficient','C/s²',.0001,.01,.0001],['time','Time','s',1,10,.1],['interval','Forward interval','s',.01,2,.01]],calculate:calculus,assumptions:'Prescribed q(t) = a t² with a > 0 and t ≥ 0. This is a mathematical charge model, not a capacitor charging circuit. The tangent line is a local approximation, not the charge curve.'},
 linear:{name:'Two equations, one solution',defaults:{sum:10,difference:4},inputs:[['sum','Sum s','',0,20,1],['difference','Difference d','',-10,10,1]],calculate:linear,assumptions:'Fixed equations x + y = s and x − y = d with determinant −2. This lab illustrates a uniquely solvable system; it does not model arbitrary, singular or inconsistent matrices.'},

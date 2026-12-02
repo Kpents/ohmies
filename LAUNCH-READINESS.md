@@ -2,11 +2,11 @@
 
 Reviewed 2 December 2026. Scope: the free beta at https://kpents.github.io/ohmies/.
 
-**The guest beta is prepared for a small supervised student pilot. The full public AI companion launch is not ready.** The product must continue to describe seven authored starter labs and an 80-course catalog, with a labelled local guide.
+**The guest beta is prepared for a small supervised student pilot. The full public AI companion launch is not ready.** The product must continue to describe seven foundation labs, the original Circuits and Electronics course pack, and an 80-course reference catalog, with a labelled local guide.
 
 ## Completed in this release
 
-- 76 automated tests, syntax checks, production build and launch-artifact checks.
+- 88 automated tests, syntax checks, production build and launch-artifact checks.
 - Browser guest onboarding, companion selection, workshop, resumed experiment and grounded local reply.
 - Phone lab/tutor/privacy, tablet Help and desktop About layout checks.
 - Learning backup restore with input validation, preview/confirmation, no connection changes and preserved memory deletions. Materials and conversation imports are intentionally excluded and disclosed.

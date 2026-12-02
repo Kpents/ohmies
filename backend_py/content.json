@@ -165,46 +165,2114 @@
       "id": "ohm",
       "title": "Ohm’s law",
       "concept": "Voltage is energy transferred per unit charge. Current is charge flow per unit time. For an ohmic resistor at fixed temperature, voltage is proportional to current: V = IR.",
-      "question": "Can we make a desk lamp draw exactly the current we intend?"
+      "question": "Can we make a desk lamp draw exactly the current we intend?",
+      "simulation": "ohm"
     },
     "nodal": {
       "id": "nodal",
       "title": "Kirchhoff & nodal analysis",
       "concept": "KCL expresses conservation of charge at a node. Choose ground, label unknown node voltages, write each branch current using Ohm’s law, then solve the simultaneous equations. KVL expresses zero net voltage around a closed loop in this lumped DC circuit.",
-      "question": "Can the currents entering and leaving a junction tell us its voltage?"
+      "question": "Can the currents entering and leaving a junction tell us its voltage?",
+      "simulation": "nodal"
     },
     "buck": {
       "id": "buck",
       "title": "The buck converter",
       "concept": "An ideal buck converter switches an input into an inductor and output capacitor. In steady-state continuous conduction, the average inductor voltage is zero. This yields Vout = D Vin. The inductor stores and releases energy; its current has triangular ripple.",
-      "question": "How can switching deliver a lower DC voltage without a series resistor wasting the difference?"
+      "question": "How can switching deliver a lower DC voltage without a series resistor wasting the difference?",
+      "simulation": "buck"
     },
     "calculus": {
       "id": "calculus",
       "title": "From charge to current",
       "concept": "For the prescribed charge function q(t) = a t², average current over a time interval h is [q(t+h) − q(t)]/h. As h approaches zero, this approaches the instantaneous current i(t) = dq/dt = 2at. Charge is in coulombs, time in seconds, and current in amperes.",
-      "question": "Can the slope of a charge graph tell us the current at one instant?"
+      "question": "Can the slope of a charge graph tell us the current at one instant?",
+      "simulation": "calculus"
     },
     "linear": {
       "id": "linear",
       "title": "Two equations, one solution",
       "concept": "A solution to simultaneous linear equations satisfies every equation in the system. In this lab, x + y = s and x − y = d have a fixed invertible coefficient matrix. Adding the equations eliminates y, giving x = (s+d)/2. Subtracting gives y = (s−d)/2. Substitute both values back to verify the solution.",
-      "question": "How can one pair of unknowns satisfy two different equations at once?"
+      "question": "How can one pair of unknowns satisfy two different equations at once?",
+      "simulation": "linear"
     },
     "capacitor": {
       "id": "capacitor",
       "title": "Charge and stored energy",
       "concept": "For an ideal linear capacitor with constant capacitance C, the charge magnitude on either plate is Q = CV. The two plates carry equal and opposite charge. Stored electric-field energy is U = ½CV². At fixed capacitance, doubling voltage doubles charge but quadruples energy. This static model does not describe a charging transient or physical component ratings.",
-      "question": "If we double a capacitor’s voltage, do we double its stored energy?"
+      "question": "If we double a capacitor’s voltage, do we double its stored energy?",
+      "simulation": "capacitor"
     },
     "programming": {
       "id": "programming",
       "title": "When a sensor makes a decision",
       "concept": "A variable holds a value. An expression calculates a new value from existing ones. A comparison produces a Boolean: True or False. An if/else statement chooses a branch. In this fictional sensor model, temperature = voltage × 20 °C/V. The alarm is active when temperature is greater than or equal to a chosen limit. Trace assignment, calculation and comparison in that order.",
-      "question": "How can a few lines of code turn a sensor reading into an alarm decision?"
+      "question": "How can a few lines of code turn a sensor reading into an alarm decision?",
+      "simulation": "programming"
+    },
+    "ce-signs": {
+      "id": "ce-signs",
+      "title": "Voltage, current and passive sign convention",
+      "concept": "Choose a voltage polarity and current reference before calculating. When reference current enters the positive-labelled terminal, p = vi is absorbed power; a negative result means delivery under those references. An ideal resistor absorbs i²R. A negative reference current describes direction, not negative resistance.",
+      "question": "A resistor’s current reference reverses while its physical state stays the same. Does its dissipated power change?",
+      "simulation": "ohm"
+    },
+    "ce-divider": {
+      "id": "ce-divider",
+      "title": "Series, parallel and a loaded divider",
+      "concept": "Series resistors carry the same current; parallel resistors share the same terminal voltage. A divider’s load is in parallel with its bottom resistor, so it changes both the division ratio and source current. An unloaded ratio is not a universal regulated output.",
+      "question": "A finite load is placed across the bottom resistor of a positive divider. What happens to output?",
+      "simulation": "network"
+    },
+    "ce-nodes": {
+      "id": "ce-nodes",
+      "title": "Node-voltage equations and KCL",
+      "concept": "Select a reference node, label the remaining node voltages and express each resistor current as a voltage difference divided by resistance. Sum signed currents at every independent node. After solving, verify KCL residuals and power balance rather than trusting a plausible-looking voltage.",
+      "question": "A branch current calculated from A to B is negative. What does that mean?",
+      "simulation": "nodal"
+    },
+    "ce-meshes": {
+      "id": "ce-meshes",
+      "title": "Mesh currents and a shared resistor",
+      "concept": "For a planar circuit choose mesh-current references and apply KVL. In a shared resistor the physical branch current is the difference of two equally oriented mesh currents. Mesh currents are mathematical loop variables; a shared branch does not carry both currents in the same direction.",
+      "question": "Two clockwise mesh currents are equal. What is their shared-resistor current?",
+      "simulation": "mesh"
+    },
+    "ce-constraints": {
+      "id": "ce-constraints",
+      "title": "Supernodes, supermeshes and controlled sources",
+      "concept": "An ideal voltage source between two non-reference nodes creates a supernode: write KCL around its boundary plus its voltage constraint. A current source between meshes similarly supplies a current constraint and a supermesh KVL equation. Dependent sources stay active and require an explicit controlling-variable relationship.",
+      "question": "When finding port resistance with a dependent source, should the dependent source be deactivated?",
+      "simulation": "twoeq"
+    },
+    "ce-thevenin": {
+      "id": "ce-thevenin",
+      "title": "Thévenin and Norton equivalents",
+      "concept": "A linear one-port can be represented by open-circuit voltage Vth and series resistance Rth, or Norton current In = Vth/Rth in parallel with Rth. The equivalent preserves terminal behavior, not every internal current or internal power loss. For the divider model, Rth = R1 || R2 after shorting its independent voltage source.",
+      "question": "Two networks have the same Vth and Rth. Must every internal resistor dissipate the same power?",
+      "simulation": "network"
+    },
+    "ce-superposition": {
+      "id": "ce-superposition",
+      "title": "Source transformations and superposition",
+      "concept": "In a linear network, signed voltage and current responses add across independent-source contributions. Deactivate other independent voltage sources by shorting them and independent current sources by opening them. Keep dependent sources. Do not superpose powers, because power is quadratic in voltage or current.",
+      "question": "Can resistor powers from individual source contributions simply be added to obtain total power?",
+      "simulation": "mesh"
+    },
+    "ce-maxpower": {
+      "id": "ce-maxpower",
+      "title": "Resistive maximum power and efficiency",
+      "concept": "For a fixed real Thévenin source with Rth > 0, load power is Vth² RL/(Rth + RL)². It is maximized at RL = Rth. At that match the source resistance and load dissipate equal power; maximum transferred power is not maximum efficiency.",
+      "question": "At resistive maximum-power matching, what fraction of source-resistor-plus-load dissipation is in the load?",
+      "simulation": "network"
+    },
+    "ce-inverting": {
+      "id": "ce-inverting",
+      "title": "Inverting gain and virtual ground",
+      "concept": "With ideal negative feedback in the linear range, op-amp input currents are zero and the two input voltages are equal. A grounded non-inverting input makes the inverting input a virtual ground, not a physical ground connection. KCL gives the negative resistor-ratio gain. Check the rails before using the linear result.",
+      "question": "Increase feedback resistance with the input resistor fixed. What happens to inverting gain magnitude?",
+      "simulation": "amp_inv"
+    },
+    "ce-noninverting": {
+      "id": "ce-noninverting",
+      "title": "Non-inverting gain and the buffer",
+      "concept": "A non-inverting amplifier applies the signal to the positive input and feeds a divided output to the negative input. Ideal negative feedback makes that divider voltage equal the input. The gain is 1 + Rf/Rg; the voltage follower is the limiting unity-gain case. Input current is ideally zero.",
+      "question": "Can this standard non-inverting resistor network give a linear voltage gain of 0.5?",
+      "simulation": "amp_noninv"
+    },
+    "ce-summing": {
+      "id": "ce-summing",
+      "title": "Weighted summing and signed inputs",
+      "concept": "An inverting summer adds input currents at a virtual-ground node. Each input gets a weight −Rf/Ri. Equal input resistors give equal weights; the output is the negative weighted sum. All input contributions share the same finite output rails.",
+      "question": "Two equal-weight inputs are equal in magnitude and opposite in sign. What is the ideal sum output?",
+      "simulation": "amp_sum"
+    },
+    "ce-difference": {
+      "id": "ce-difference",
+      "title": "Difference amplification and resistor matching",
+      "concept": "A matched-ratio difference amplifier produces a scaled difference of its two inputs. Equal changes at both inputs ideally cancel. This cancellation requires matching the two resistor ratios, not just choosing four individually plausible resistances. The displayed model assumes those ratios match exactly.",
+      "question": "Add the same voltage to both inputs of an ideal matched difference amplifier. Does output change?",
+      "simulation": "amp_diff"
+    },
+    "ce-cmrr": {
+      "id": "ce-cmrr",
+      "title": "Common-mode rejection and instrumentation",
+      "concept": "Differential gain amplifies V2 − V1; common-mode gain amplifies their average. CMRR is the magnitude ratio Ad/Acm, often expressed as 20 log10 of that ratio. Instrumentation amplifiers add high-input-impedance front stages. The lab explores only the ideal matched difference stage, not a complete instrumentation amplifier.",
+      "question": "An amplifier has a large differential gain but also large common-mode gain. Is high CMRR guaranteed?",
+      "simulation": "amp_diff"
+    },
+    "ce-integrator": {
+      "id": "ce-integrator",
+      "title": "Ideal op-amp integration",
+      "concept": "An ideal inverting integrator sends input-resistor current into a feedback capacitor. Its output is the initial output minus the time integral of input divided by RC. A constant input produces a ramp until a rail is reached. Real integrators require attention to offsets, leakage, drift and stabilization.",
+      "question": "Apply a positive constant input to an ideal inverting integrator starting at zero. What direction is the output ramp?",
+      "simulation": "integrator"
+    },
+    "ce-differentiator": {
+      "id": "ce-differentiator",
+      "title": "Ideal differentiation and its limits",
+      "concept": "In the ideal inverting differentiator, input capacitor current is C dVi/dt and the feedback resistor converts that current to output voltage. A constant-slope ramp produces a constant output. Abrupt changes and high-frequency noise challenge the ideal model; the lab accepts a smooth ramp slope, not arbitrary waveforms.",
+      "question": "The input ramp slope doubles with R and C unchanged. What happens to ideal output magnitude?",
+      "simulation": "differentiator"
+    },
+    "ce-amp-limits": {
+      "id": "ce-amp-limits",
+      "title": "Gain in dB, bandwidth and slew rate",
+      "concept": "Voltage gain magnitude in dB is 20 log10|Av|. A dominant-pole amplifier approximately trades closed-loop gain for bandwidth at fixed gain-bandwidth product. A sine output also needs sufficient slew rate: its maximum slope is 2πfVpeak. Bandwidth loss, rail clipping and slew limitation are distinct effects.",
+      "question": "With fixed GBW, doubling the closed-loop low-frequency gain approximately does what to its corner frequency?",
+      "simulation": "amp_limits"
+    },
+    "ce-diode": {
+      "id": "ce-diode",
+      "title": "Ideal and constant-drop diode models",
+      "concept": "Select a diode model before analyzing a circuit. An ideal conducting diode has zero voltage drop; a constant-drop model uses a stated forward voltage. In either case solve the assumed state, then check that its voltage and current signs are consistent. Reverse breakdown is outside this series-diode model.",
+      "question": "A reverse-oriented bias is applied within this no-breakdown model. What is the diode current?",
+      "simulation": "diode_dc"
+    },
+    "ce-diode-exp": {
+      "id": "ce-diode-exp",
+      "title": "Exponential law and incremental resistance",
+      "concept": "The exponential diode law and the external circuit must be satisfied together. A series resistor provides a load-line equation; its intersection with the diode characteristic sets the operating point. The small-signal resistance is the reciprocal slope at that point, not VD/I. This model fixes thermal voltage at 25 mV.",
+      "question": "At fixed n and thermal voltage, higher forward bias current generally does what to incremental resistance?",
+      "simulation": "diode_exp"
+    },
+    "ce-zener": {
+      "id": "ce-zener",
+      "title": "Zener regulation and load current",
+      "concept": "A shunt Zener regulator shares source-resistor current between the load and the reverse-biased diode. The regulated-state assumption requires nonnegative available Zener current; a heavier load can remove that margin. A practical design also needs knee-current, tolerance, dynamic-resistance and power-rating checks.",
+      "question": "Decrease load resistance with source and series resistor fixed. What happens to Zener-current margin?",
+      "simulation": "zener"
+    },
+    "ce-half-wave": {
+      "id": "ce-half-wave",
+      "title": "Half-wave rectification",
+      "concept": "A half-wave rectifier passes one input polarity to its load. With a smoothing capacitor, recharge occurs once per source period and load current discharges the capacitor between peaks. A constant-drop and small-ripple approximation can estimate DC output; it does not reproduce diode conduction spikes or transformer behavior.",
+      "question": "A 50 Hz sine drives a half-wave rectifier. What is its recharge frequency?",
+      "simulation": "rect_half"
+    },
+    "ce-bridge-ripple": {
+      "id": "ce-bridge-ripple",
+      "title": "Bridge rectifiers and smoothing ripple",
+      "concept": "A bridge uses two conducting diodes per current path and recharges its smoothing capacitor twice per sine period. For small ripple, ΔV ≈ Iload/(fripple C). With a resistor load and VDC ≈ Vpeak − ΔV/2, solve these approximate relationships consistently. Large ripple invalidates the estimate rather than merely reducing precision.",
+      "question": "With source, load current and frequency fixed, doubling smoothing capacitance does what to approximate ripple?",
+      "simulation": "rect_full"
+    },
+    "ce-rc": {
+      "id": "ce-rc",
+      "title": "RC steps and natural response",
+      "concept": "An ideal capacitor voltage is continuous through a finite-current switching event. A stable first-order RC circuit moves exponentially from its initial voltage to its final voltage with τ = Rth C. The initial and final values come from the pre-switch and long-time circuits; they are not automatically zero and the source voltage.",
+      "question": "At one time constant, what fraction of a zero-to-final RC step has been completed?",
+      "simulation": "rc_step"
+    },
+    "ce-rl": {
+      "id": "ce-rl",
+      "title": "RL steps and inductor-current continuity",
+      "concept": "An ideal inductor current is continuous under finite voltage. In a first-order RL network, τ = L/Rth, so increasing resistance speeds the current transient rather than slowing it. The state is current; do not reuse the RC time-constant formula or confuse the final current with a voltage.",
+      "question": "Keep inductance fixed and double the resistance seen by the inductor. What happens to τ?",
+      "simulation": "rl_step"
+    },
+    "ce-rms": {
+      "id": "ce-rms",
+      "title": "Sinusoids, RMS and phase references",
+      "concept": "A sinusoid needs amplitude, angular frequency and phase. Use a consistent cosine reference and state whether phasor magnitudes are peak or RMS. For a sine or cosine, RMS equals peak/√2, and ω = 2πf. Phase comparisons are meaningful only between signals at the same frequency.",
+      "question": "A sinusoid’s peak doubles at fixed frequency. What happens to RMS magnitude?",
+      "simulation": "ac_rlc"
+    },
+    "ce-impedance": {
+      "id": "ce-impedance",
+      "title": "Complex impedance and resonance",
+      "concept": "In sinusoidal steady state a resistor has impedance R, an inductor jωL and a capacitor 1/(jωC). Series impedances add as complex quantities. In a series RLC circuit the reactances cancel at resonance; positive resistance keeps the impedance finite. A current phase lead or lag follows the impedance angle.",
+      "question": "At series resonance with positive R, is current infinite?",
+      "simulation": "ac_rlc"
+    },
+    "ce-ac-nodes": {
+      "id": "ce-ac-nodes",
+      "title": "KCL with complex admittances",
+      "concept": "KCL and node-voltage methods still apply after the sinusoidal phasor transform. Replace each component with its complex admittance, use RMS phasors consistently and solve the complex system. Node voltage magnitudes are not bounded by the source as in a passive DC resistor divider; resonant magnification is possible.",
+      "question": "A phasor KCL equation contains both resistor and capacitor branches. May their currents be added by magnitude alone?",
+      "simulation": "ac_nodal"
+    },
+    "ce-complex-power": {
+      "id": "ce-complex-power",
+      "title": "Real, reactive and apparent power",
+      "concept": "With RMS phasors and passive references, complex power is S = V I*, so P is its real part and Q its imaginary part. Apparent power magnitude is Vrms Irms. Positive Q denotes net inductive absorption under this convention; capacitive Q is negative. The power factor magnitude is P/|S| for the passive load model.",
+      "question": "A passive load has negative Q under this reference. Is it net inductive or capacitive?",
+      "simulation": "ac_rlc"
+    },
+    "ce-compensation": {
+      "id": "ce-compensation",
+      "title": "Correcting a lagging power factor",
+      "concept": "An ideal shunt capacitor can provide local leading reactive current to offset a lagging load. At fixed real power and supply voltage, line current falls as displacement power factor improves. The load’s real power does not disappear. This model targets unity at a single frequency and excludes harmonics and switching transients.",
+      "question": "Correct a lagging load to unity power factor while real power and voltage stay fixed. Does the ideal load real power fall?",
+      "simulation": "pf_correct"
+    },
+    "ce-ac-match": {
+      "id": "ce-ac-match",
+      "title": "Conjugate matching in AC",
+      "concept": "For a Thévenin source with positive resistance and an unconstrained complex load, maximum real load power occurs when the load impedance is the complex conjugate of the source impedance. Resistance matches while reactance cancels. If the load is constrained, such as purely resistive, a different optimization is required.",
+      "question": "The source impedance is 10 + j5 Ω. Which unconstrained load conjugately matches it?",
+      "simulation": "ac_match"
+    },
+    "ce-wye": {
+      "id": "ce-wye",
+      "title": "Sequence and wye line quantities",
+      "concept": "A balanced three-phase set contains equal-amplitude same-frequency sinusoids separated by 120°. Positive sequence is abc. In a balanced wye load the line current equals branch current and line-to-line voltage magnitude is √3 times phase-to-neutral magnitude. A neutral, if present, carries zero current only under ideal balance.",
+      "question": "For a balanced ideal wye load, what is the neutral-current sum?",
+      "simulation": "three_wye"
+    },
+    "ce-delta": {
+      "id": "ce-delta",
+      "title": "Delta branches versus line currents",
+      "concept": "A balanced delta load puts each branch directly across a line-to-line voltage. A line current is the phasor difference of two branch currents, giving a √3 magnitude factor and a sequence-dependent 30° shift. Do not apply the wye line/phase relations to a delta winding.",
+      "question": "A balanced delta branch carries 2 A RMS. What is line-current magnitude?",
+      "simulation": "three_delta"
+    },
+    "ce-three-power": {
+      "id": "ce-three-power",
+      "title": "Total balanced power and line losses",
+      "concept": "Balanced total real power is √3 VLL IL cosφ, equivalently three times phase real power. Reactive power uses sinφ with its sign. Line resistance dissipates 3 IL² Rline; that loss must be distinguished from load power. The simulator assumes zero line impedance, so line loss is a separate calculation.",
+      "question": "At fixed load current, doubling per-line resistance does what to resistive line loss?",
+      "simulation": "three_wye"
+    },
+    "ce-bjt-regions": {
+      "id": "ce-bjt-regions",
+      "title": "NPN regions and a DC load line",
+      "concept": "An NPN device can be in cutoff, forward-active operation or saturation. In an approximate active model IC = βIB and VCE follows the collector load line. Check the resulting junction biases; if they contradict the assumed region, do not keep the active-region answer. A saturated transistor does not generally obey IC = βIB.",
+      "question": "An active-region calculation demands a collector current beyond the load-line ceiling. What should you do?",
+      "simulation": "bjt_dc"
+    },
+    "ce-bjt-bias": {
+      "id": "ce-bjt-bias",
+      "title": "Loaded divider bias and emitter feedback",
+      "concept": "A base-bias divider has a Thévenin voltage and resistance, but base current loads it. With an emitter resistor and active operation, IB = (Vth − VBE)/(Rth + (β+1)RE). Emitter feedback makes the operating point less sensitive to β than an un-degenerated fixed-base bias, but does not eliminate device or temperature variation.",
+      "question": "If base current is appreciable, may the unloaded divider voltage be used as the exact base voltage?",
+      "simulation": "bjt_divider"
+    },
+    "ce-bjt-ce": {
+      "id": "ce-bjt-ce",
+      "title": "Common-emitter small-signal gain",
+      "concept": "Separate the DC bias point from incremental signals. At a valid forward-active bias, gm = IC/VT and rπ = β/gm. An unbypassed emitter resistor reduces gain magnitude and increases base input resistance. The small-signal model is local to the bias point; it cannot establish that bias or predict large clipping excursions.",
+      "question": "At fixed β, increasing DC collector bias current does what to gm?",
+      "simulation": "bjt_ce"
+    },
+    "ce-bjt-follower": {
+      "id": "ce-bjt-follower",
+      "title": "Emitter followers and impedance transformation",
+      "concept": "An emitter follower takes output at the emitter, giving a positive voltage gain below one in this low-frequency model. Its useful role is impedance transformation rather than large voltage gain. The base input resistance contains (β+1) times the effective emitter load. Bias current and output-current capacity still constrain practical use.",
+      "question": "Does a voltage gain slightly below one make an emitter follower useless?",
+      "simulation": "bjt_follower"
+    },
+    "ce-laplace-pairs": {
+      "id": "ce-laplace-pairs",
+      "title": "Unilateral Laplace transform pairs",
+      "concept": "The unilateral Laplace transform turns suitable causal time functions into functions of s. A causal decaying exponential A exp(−at) transforms to A/(s+a). Its pole is at −a. The region of convergence matters; the lab evaluates only stable decay with a > 0 on nonnegative real s, rather than performing arbitrary symbolic transforms.",
+      "question": "For A exp(−2t)u(t), where is the transform pole?",
+      "simulation": "laplace"
+    },
+    "ce-laplace-initial": {
+      "id": "ce-laplace-initial",
+      "title": "Initial conditions, inverse transforms and endpoint checks",
+      "concept": "A unilateral transform of a derivative includes the initial state: L{dv/dt} = sV(s) − v(0−). Initial energy cannot be silently discarded. After solving in s, use inverse transforms to recover the transient and forced response. Initial/final value theorems have conditions; check the relevant poles before applying them.",
+      "question": "A capacitor is initially charged. May its initial-condition term be removed when transforming its equation?",
+      "simulation": "rc_step"
+    },
+    "ce-second-order": {
+      "id": "ce-second-order",
+      "title": "RLC poles and damping",
+      "concept": "A series RLC capacitor step response has natural frequency ω0 = 1/√LC and damping α = R/(2L). The ratio ζ = α/ω0 distinguishes underdamped, critically damped and overdamped behavior. The complete response also needs initial conditions and the forcing. This lab uses zero initial energy and an ideal source step.",
+      "question": "A stable series RLC step is underdamped. Can its capacitor voltage exceed its final value temporarily?",
+      "simulation": "rlc_step"
+    },
+    "ce-filters": {
+      "id": "ce-filters",
+      "title": "Transfer functions and an RC low-pass filter",
+      "concept": "A transfer function relates output to input under stated zero-initial-condition assumptions. For an unloaded RC low-pass output across C, H(s) = 1/(1+sRC). Evaluating at s = jω gives magnitude and phase. At the corner frequency, magnitude is 1/√2 and phase is −45°; a load can change this transfer function.",
+      "question": "At an ideal RC low-pass corner, is the output magnitude half the input?",
+      "simulation": "rc_frequency"
+    },
+    "ce-oscillation": {
+      "id": "ce-oscillation",
+      "title": "Feedback poles and the ideal Wien condition",
+      "concept": "For an equal-R equal-C Wien positive-feedback network, the center frequency is 1/(2πRC) and the network gain there is one third. With an ideal non-inverting stage A, the characteristic polynomial is (sRC)² + (3−A)sRC + 1. A = 3 gives marginal ideal oscillation; A above three produces linear instability. A practical oscillator needs amplitude stabilization.",
+      "question": "In this ideal model, amplifier gain rises above three. Is a bounded steady oscillation amplitude predicted?",
+      "simulation": "wien"
+    },
+    "ce-bridge": {
+      "id": "ce-bridge",
+      "title": "Wheatstone bridge balance and detector loading",
+      "concept": "A Wheatstone bridge compares the midpoint voltages of two dividers. With an ideal nonloading detector, each midpoint can be calculated separately. Balance means the two midpoint potentials are equal, which is a ratio condition. A real detector or meter draws current and can change those voltages.",
+      "question": "Both divider resistor ratios match. What does the ideal detector read?",
+      "simulation": "bridge"
+    },
+    "ce-delta-wye": {
+      "id": "ce-delta-wye",
+      "title": "Delta-to-wye resistor transformations",
+      "concept": "A delta and a wye network can be equivalent at three external terminals even though their internal branches differ. For a delta-to-wye conversion, each wye arm is the product of the two delta resistors touching that terminal divided by the sum of all three delta resistors. Verify by comparing terminal resistances with the third terminal open.",
+      "question": "All three delta resistors equal R. What is each equivalent wye arm?",
+      "simulation": "delta_wye"
+    },
+    "ce-diode-or": {
+      "id": "ce-diode-or",
+      "title": "Positive diode OR logic",
+      "concept": "In a positive diode OR network, input anodes feed diodes whose cathodes share an output pulled down by a resistor. An ideal high input can raise the output. Constant forward drops reduce that high level. This passive network provides no gain or restoration; loading and the next stage’s thresholds matter in hardware.",
+      "question": "With ideal zero-drop diodes, one input is 5 V and the other 0 V. What is the unloaded OR output?",
+      "simulation": "diode_or"
+    },
+    "ce-diode-and": {
+      "id": "ce-diode-and",
+      "title": "Positive diode AND logic",
+      "concept": "In a positive diode AND network, the output is pulled toward a fixed 5 V supply and connects through forward-oriented clamp paths to the inputs. A low input can hold the output low. Reversing diode direction changes the function; a truth table alone does not identify the underlying circuit or its loading limits.",
+      "question": "With ideal zero-drop diodes, one AND input is 0 V and the other 5 V. What is the unloaded output?",
+      "simulation": "diode_and"
+    },
+    "ce-limiting": {
+      "id": "ce-limiting",
+      "title": "Diode limiting and current control",
+      "concept": "A clamp restricts output excursion while a series resistor limits current from the input source. In a symmetric constant-drop model, output follows input inside the clamp levels and is limited outside them. The resistor must absorb the remaining voltage. Real diode recovery, capacitance, references and power ratings are outside this static model.",
+      "question": "An input exceeds the positive clamp level while the output is held there. Where does the extra input voltage appear?",
+      "simulation": "limiter"
     }
   },
   "simulations": {
+    "network": {
+      "name": "Loaded divider and port equivalent",
+      "defaults": {
+        "voltage": 12,
+        "r1": 1000,
+        "r2": 1000,
+        "load": 1000
+      },
+      "inputs": [
+        [
+          "voltage",
+          "Source",
+          "V",
+          1,
+          24,
+          1
+        ],
+        [
+          "r1",
+          "Top resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "r2",
+          "Bottom resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "load",
+          "Load resistor",
+          "Ω",
+          100,
+          100000,
+          100
+        ]
+      ],
+      "assumptions": "Positive ideal resistors and an independent DC voltage source. The load is connected across R2. Maximum power refers to a freely adjustable positive resistive load, not a hardware rating."
+    },
+    "mesh": {
+      "name": "Two clockwise mesh currents",
+      "defaults": {
+        "v1": 12,
+        "v2": 0,
+        "r1": 1000,
+        "r2": 1000,
+        "shared": 1000
+      },
+      "inputs": [
+        [
+          "v1",
+          "Left mesh source",
+          "V",
+          -12,
+          12,
+          1
+        ],
+        [
+          "v2",
+          "Right mesh source",
+          "V",
+          -12,
+          12,
+          1
+        ],
+        [
+          "r1",
+          "Left-only resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "r2",
+          "Right-only resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "shared",
+          "Shared resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ]
+      ],
+      "assumptions": "The signed source voltages are rises in each clockwise mesh direction. Shared-branch reference current is i1 − i2. Ideal linear DC network."
+    },
+    "twoeq": {
+      "name": "Circuit equation workspace",
+      "defaults": {
+        "a": 2,
+        "b": -1,
+        "c": -1,
+        "d": 2,
+        "e": 12,
+        "f": 0
+      },
+      "inputs": [
+        [
+          "a",
+          "Coefficient a",
+          "",
+          -10,
+          10,
+          0.1
+        ],
+        [
+          "b",
+          "Coefficient b",
+          "",
+          -10,
+          10,
+          0.1
+        ],
+        [
+          "c",
+          "Coefficient c",
+          "",
+          -10,
+          10,
+          0.1
+        ],
+        [
+          "d",
+          "Coefficient d",
+          "",
+          -10,
+          10,
+          0.1
+        ],
+        [
+          "e",
+          "Right side e",
+          "",
+          -24,
+          24,
+          1
+        ],
+        [
+          "f",
+          "Right side f",
+          "",
+          -24,
+          24,
+          1
+        ]
+      ],
+      "assumptions": "Two displayed linear equations; coefficients must be normalized consistently before entry. This is an equation workspace, not an arbitrary circuit editor. Singular systems are refused."
+    },
+    "diode_dc": {
+      "name": "Series diode and resistor",
+      "defaults": {
+        "source": 5,
+        "resistance": 1000,
+        "drop": 0.7
+      },
+      "inputs": [
+        [
+          "source",
+          "Source voltage",
+          "V",
+          -5,
+          12,
+          0.1
+        ],
+        [
+          "resistance",
+          "Series resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "drop",
+          "Constant forward drop",
+          "V",
+          0,
+          1,
+          0.05
+        ]
+      ],
+      "assumptions": "Constant-drop diode, zero reverse current and no reverse breakdown. A drop of zero gives the ideal-diode approximation. No Shockley exponential or temperature dependence is solved."
+    },
+    "zener": {
+      "name": "Shunt Zener regulator",
+      "defaults": {
+        "source": 12,
+        "sourceR": 1000,
+        "load": 10000,
+        "zener": 5
+      },
+      "inputs": [
+        [
+          "source",
+          "Source",
+          "V",
+          0,
+          24,
+          0.5
+        ],
+        [
+          "sourceR",
+          "Series resistor",
+          "Ω",
+          100,
+          5000,
+          100
+        ],
+        [
+          "load",
+          "Load resistor",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "zener",
+          "Zener voltage",
+          "V",
+          2,
+          12,
+          0.5
+        ]
+      ],
+      "assumptions": "Ideal fixed breakdown voltage and zero current below breakdown. Knee current, dynamic resistance, power ratings and temperature are omitted."
+    },
+    "laplace": {
+      "name": "Stable exponential transform pair",
+      "defaults": {
+        "amplitude": 5,
+        "rate": 2,
+        "s": 1,
+        "time": 1
+      },
+      "inputs": [
+        [
+          "amplitude",
+          "Initial amplitude",
+          "",
+          -10,
+          10,
+          0.5
+        ],
+        [
+          "rate",
+          "Decay rate a",
+          "1/s",
+          0.1,
+          10,
+          0.1
+        ],
+        [
+          "s",
+          "Real s evaluation",
+          "1/s",
+          0,
+          10,
+          0.1
+        ],
+        [
+          "time",
+          "Time",
+          "s",
+          0,
+          10,
+          0.1
+        ]
+      ],
+      "assumptions": "Unilateral Laplace transform of a stable causal exponential. The displayed transform value is evaluated only on nonnegative real s. This is not a symbolic transform engine."
+    },
+    "rlc_step": {
+      "name": "Series RLC capacitor step response",
+      "defaults": {
+        "voltage": 5,
+        "resistance": 100,
+        "inductance": 0.1,
+        "capacitance": 0.00001,
+        "multiple": 5
+      },
+      "inputs": [
+        [
+          "voltage",
+          "Step voltage",
+          "V",
+          1,
+          12,
+          1
+        ],
+        [
+          "resistance",
+          "Resistance",
+          "Ω",
+          10,
+          1000,
+          10
+        ],
+        [
+          "inductance",
+          "Inductance",
+          "H",
+          0.01,
+          1,
+          0.01
+        ],
+        [
+          "capacitance",
+          "Capacitance",
+          "F",
+          0.000001,
+          0.0001,
+          0.000001
+        ],
+        [
+          "multiple",
+          "Normalized time ω0t",
+          "",
+          0,
+          12,
+          0.1
+        ]
+      ],
+      "assumptions": "Series RLC, ideal positive components, zero initial conditions and a DC voltage step. Analytic underdamped, critical and overdamped solutions are used; no switching parasitics."
+    },
+    "ac_rlc": {
+      "name": "Series RLC sinusoidal steady state",
+      "defaults": {
+        "voltage": 12,
+        "resistance": 100,
+        "inductance": 0.05,
+        "capacitance": 0.00001,
+        "frequency": 100
+      },
+      "inputs": [
+        [
+          "voltage",
+          "Source RMS voltage",
+          "V",
+          1,
+          24,
+          1
+        ],
+        [
+          "resistance",
+          "Series resistance",
+          "Ω",
+          10,
+          1000,
+          10
+        ],
+        [
+          "inductance",
+          "Inductance",
+          "H",
+          0.001,
+          0.1,
+          0.001
+        ],
+        [
+          "capacitance",
+          "Capacitance",
+          "F",
+          0.000001,
+          0.0001,
+          0.000001
+        ],
+        [
+          "frequency",
+          "Frequency",
+          "Hz",
+          10,
+          2000,
+          10
+        ]
+      ],
+      "assumptions": "Single-frequency sinusoidal steady state, ideal components and RMS phasors. Transients are excluded. Positive reactive power means net inductive loading."
+    },
+    "pf_correct": {
+      "name": "Unity power-factor correction",
+      "defaults": {
+        "voltage": 24,
+        "power": 20,
+        "pf": 0.8,
+        "frequency": 50
+      },
+      "inputs": [
+        [
+          "voltage",
+          "RMS supply",
+          "V",
+          12,
+          240,
+          12
+        ],
+        [
+          "power",
+          "Real load power",
+          "W",
+          10,
+          1000,
+          10
+        ],
+        [
+          "pf",
+          "Initial lagging power factor",
+          "",
+          0.2,
+          1,
+          0.01
+        ],
+        [
+          "frequency",
+          "Frequency",
+          "Hz",
+          50,
+          60,
+          10
+        ]
+      ],
+      "assumptions": "Constant real load power and voltage, initial lagging displacement power factor, sinusoidal waveforms and ideal shunt capacitor. Harmonics, switching and utility requirements are not modelled."
+    },
+    "bjt_dc": {
+      "name": "Fixed-base NPN bias and load line",
+      "defaults": {
+        "supply": 10,
+        "baseR": 220000,
+        "collectorR": 1000,
+        "beta": 100
+      },
+      "inputs": [
+        [
+          "supply",
+          "Collector/base supply",
+          "V",
+          0,
+          15,
+          0.5
+        ],
+        [
+          "baseR",
+          "Base resistor",
+          "Ω",
+          10000,
+          500000,
+          10000
+        ],
+        [
+          "collectorR",
+          "Collector resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "beta",
+          "Forward current gain β",
+          "",
+          50,
+          300,
+          10
+        ]
+      ],
+      "assumptions": "Teaching approximation: fixed VBE = 0.7 V, constant β in active operation, VCE(sat) = 0.2 V ceiling. Transition points that violate the active assumption without reaching the saturation ceiling are refused."
+    },
+    "amp_inv": {
+      "name": "Inverting amplifier",
+      "defaults": {
+        "input": 0.5,
+        "rin": 10000,
+        "rf": 20000,
+        "rail": 12
+      },
+      "inputs": [
+        [
+          "input",
+          "Input voltage",
+          "V",
+          -2,
+          2,
+          0.01
+        ],
+        [
+          "rin",
+          "Input / ground resistor",
+          "Ω",
+          1000,
+          10000,
+          1000
+        ],
+        [
+          "rf",
+          "Feedback resistor",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "rail",
+          "Symmetric rails",
+          "V",
+          3,
+          15,
+          1
+        ]
+      ],
+      "assumptions": "Ideal op-amp with negative feedback in its linear range; symmetric rails use an illustrative hard clamp. Infinite input resistance, no offset, bandwidth or slew-rate limits. A saturated output invalidates the virtual-short assumption."
+    },
+    "amp_noninv": {
+      "name": "Non-inverting amplifier",
+      "defaults": {
+        "input": 0.5,
+        "rin": 10000,
+        "rf": 20000,
+        "rail": 12
+      },
+      "inputs": [
+        [
+          "input",
+          "Input voltage",
+          "V",
+          -2,
+          2,
+          0.01
+        ],
+        [
+          "rin",
+          "Input / ground resistor",
+          "Ω",
+          1000,
+          10000,
+          1000
+        ],
+        [
+          "rf",
+          "Feedback resistor",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "rail",
+          "Symmetric rails",
+          "V",
+          3,
+          15,
+          1
+        ]
+      ],
+      "assumptions": "Ideal op-amp with negative feedback in its linear range; symmetric rails use an illustrative hard clamp. Infinite input resistance, no offset, bandwidth or slew-rate limits. A saturated output invalidates the virtual-short assumption."
+    },
+    "amp_sum": {
+      "name": "Equal-weight summing amplifier",
+      "defaults": {
+        "input": 0.5,
+        "rin": 10000,
+        "rf": 20000,
+        "rail": 12,
+        "second": 0.2
+      },
+      "inputs": [
+        [
+          "input",
+          "Input voltage",
+          "V",
+          -2,
+          2,
+          0.01
+        ],
+        [
+          "rin",
+          "Input / ground resistor",
+          "Ω",
+          1000,
+          10000,
+          1000
+        ],
+        [
+          "rf",
+          "Feedback resistor",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "rail",
+          "Symmetric rails",
+          "V",
+          3,
+          15,
+          1
+        ],
+        [
+          "second",
+          "Second input",
+          "V",
+          -2,
+          2,
+          0.01
+        ]
+      ],
+      "assumptions": "Ideal op-amp with negative feedback in its linear range; symmetric rails use an illustrative hard clamp. Infinite input resistance, no offset, bandwidth or slew-rate limits. A saturated output invalidates the virtual-short assumption."
+    },
+    "amp_diff": {
+      "name": "Matched-ratio difference amplifier",
+      "defaults": {
+        "input": 0.5,
+        "rin": 10000,
+        "rf": 20000,
+        "rail": 12,
+        "second": 0.2
+      },
+      "inputs": [
+        [
+          "input",
+          "Input voltage",
+          "V",
+          -2,
+          2,
+          0.01
+        ],
+        [
+          "rin",
+          "Input / ground resistor",
+          "Ω",
+          1000,
+          10000,
+          1000
+        ],
+        [
+          "rf",
+          "Feedback resistor",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "rail",
+          "Symmetric rails",
+          "V",
+          3,
+          15,
+          1
+        ],
+        [
+          "second",
+          "Second input",
+          "V",
+          -2,
+          2,
+          0.01
+        ]
+      ],
+      "assumptions": "Ideal op-amp with negative feedback in its linear range; symmetric rails use an illustrative hard clamp. Infinite input resistance, no offset, bandwidth or slew-rate limits. A saturated output invalidates the virtual-short assumption."
+    },
+    "integrator": {
+      "name": "Ideal inverting integrator",
+      "defaults": {
+        "input": 0.1,
+        "resistance": 10000,
+        "capacitance": 0.00001,
+        "rail": 12,
+        "time": 1
+      },
+      "inputs": [
+        [
+          "input",
+          "Constant input",
+          "V",
+          -1,
+          1,
+          0.05
+        ],
+        [
+          "resistance",
+          "Resistance",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "capacitance",
+          "Capacitance",
+          "F",
+          0.000001,
+          0.0001,
+          0.000001
+        ],
+        [
+          "rail",
+          "Symmetric rails",
+          "V",
+          3,
+          15,
+          1
+        ],
+        [
+          "time",
+          "Elapsed time",
+          "s",
+          0,
+          5,
+          0.1
+        ]
+      ],
+      "assumptions": "Ideal inverting op-amp with zero initial output for integration, or a smooth constant-slope ramp for differentiation. Hard rail clamp only; no stability, drift, bandwidth or noise modelling."
+    },
+    "differentiator": {
+      "name": "Ideal inverting differentiator",
+      "defaults": {
+        "input": 1,
+        "resistance": 10000,
+        "capacitance": 0.00001,
+        "rail": 12,
+        "time": 1
+      },
+      "inputs": [
+        [
+          "input",
+          "Input ramp slope",
+          "V/s",
+          -1,
+          1,
+          0.05
+        ],
+        [
+          "resistance",
+          "Resistance",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "capacitance",
+          "Capacitance",
+          "F",
+          0.000001,
+          0.0001,
+          0.000001
+        ],
+        [
+          "rail",
+          "Symmetric rails",
+          "V",
+          3,
+          15,
+          1
+        ],
+        [
+          "time",
+          "Elapsed time",
+          "s",
+          0,
+          5,
+          0.1
+        ]
+      ],
+      "assumptions": "Ideal inverting op-amp with zero initial output for integration, or a smooth constant-slope ramp for differentiation. Hard rail clamp only; no stability, drift, bandwidth or noise modelling."
+    },
+    "rect_half": {
+      "name": "Half-wave supply approximation",
+      "defaults": {
+        "rms": 6,
+        "frequency": 50,
+        "load": 1000,
+        "capacitance": 0.001,
+        "drop": 0.7
+      },
+      "inputs": [
+        [
+          "rms",
+          "Input sine RMS",
+          "V",
+          1,
+          24,
+          1
+        ],
+        [
+          "frequency",
+          "Input frequency",
+          "Hz",
+          50,
+          60,
+          10
+        ],
+        [
+          "load",
+          "Load resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "capacitance",
+          "Smoothing capacitance",
+          "F",
+          0.0001,
+          0.01,
+          0.0001
+        ],
+        [
+          "drop",
+          "Drop per conducting diode",
+          "V",
+          0,
+          1,
+          0.05
+        ]
+      ],
+      "assumptions": "Constant diode drops and small triangular ripple, ΔV ≈ I/(fripple C). DC estimate uses VDC ≈ Vpeak − ΔV/2 and a resistive load. Estimates are refused above 20% ripple. The plot shows unfiltered rectification, not a transient simulation of the capacitor."
+    },
+    "rect_full": {
+      "name": "Bridge supply approximation",
+      "defaults": {
+        "rms": 6,
+        "frequency": 50,
+        "load": 1000,
+        "capacitance": 0.001,
+        "drop": 0.7
+      },
+      "inputs": [
+        [
+          "rms",
+          "Input sine RMS",
+          "V",
+          1,
+          24,
+          1
+        ],
+        [
+          "frequency",
+          "Input frequency",
+          "Hz",
+          50,
+          60,
+          10
+        ],
+        [
+          "load",
+          "Load resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "capacitance",
+          "Smoothing capacitance",
+          "F",
+          0.0001,
+          0.01,
+          0.0001
+        ],
+        [
+          "drop",
+          "Drop per conducting diode",
+          "V",
+          0,
+          1,
+          0.05
+        ]
+      ],
+      "assumptions": "Constant diode drops and small triangular ripple, ΔV ≈ I/(fripple C). DC estimate uses VDC ≈ Vpeak − ΔV/2 and a resistive load. Estimates are refused above 20% ripple. The plot shows unfiltered rectification, not a transient simulation of the capacitor."
+    },
+    "rc_step": {
+      "name": "First-order RC response",
+      "defaults": {
+        "resistance": 1000,
+        "storage": 0.0001,
+        "initial": 0,
+        "final": 5,
+        "multiple": 1
+      },
+      "inputs": [
+        [
+          "resistance",
+          "Resistance",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "storage",
+          "Capacitance",
+          "F",
+          0.00001,
+          0.001,
+          0.00001
+        ],
+        [
+          "initial",
+          "Initial voltage",
+          "V",
+          0,
+          12,
+          0.5
+        ],
+        [
+          "final",
+          "Final voltage",
+          "V",
+          0,
+          12,
+          0.5
+        ],
+        [
+          "multiple",
+          "Elapsed time / τ",
+          "",
+          0,
+          5,
+          0.1
+        ]
+      ],
+      "assumptions": "Ideal first-order stable circuit. Initial and final state values are supplied explicitly. Switching impulses, nonlinear elements and multiple independent storage states are excluded."
+    },
+    "rl_step": {
+      "name": "First-order RL response",
+      "defaults": {
+        "resistance": 1000,
+        "storage": 1,
+        "initial": 0,
+        "final": 0.01,
+        "multiple": 1
+      },
+      "inputs": [
+        [
+          "resistance",
+          "Resistance",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "storage",
+          "Inductance",
+          "H",
+          0.1,
+          10,
+          0.1
+        ],
+        [
+          "initial",
+          "Initial current",
+          "A",
+          0,
+          0.02,
+          0.001
+        ],
+        [
+          "final",
+          "Final current",
+          "A",
+          0,
+          0.02,
+          0.001
+        ],
+        [
+          "multiple",
+          "Elapsed time / τ",
+          "",
+          0,
+          5,
+          0.1
+        ]
+      ],
+      "assumptions": "Ideal first-order stable circuit. Initial and final state values are supplied explicitly. Switching impulses, nonlinear elements and multiple independent storage states are excluded."
+    },
+    "three_wye": {
+      "name": "Balanced wye load",
+      "defaults": {
+        "lineVoltage": 24,
+        "resistance": 10,
+        "reactance": 5
+      },
+      "inputs": [
+        [
+          "lineVoltage",
+          "Line-to-line RMS",
+          "V",
+          12,
+          240,
+          12
+        ],
+        [
+          "resistance",
+          "Per-branch resistance",
+          "Ω",
+          1,
+          100,
+          1
+        ],
+        [
+          "reactance",
+          "Per-branch reactance",
+          "Ω",
+          -50,
+          50,
+          1
+        ]
+      ],
+      "assumptions": "Balanced sinusoidal RMS quantities, identical passive per-branch impedances with R > 0, ideal source and zero line impedance. No unbalanced loads or neutral displacement. Waveforms are normalized phase voltages."
+    },
+    "three_delta": {
+      "name": "Balanced delta load",
+      "defaults": {
+        "lineVoltage": 24,
+        "resistance": 10,
+        "reactance": 5
+      },
+      "inputs": [
+        [
+          "lineVoltage",
+          "Line-to-line RMS",
+          "V",
+          12,
+          240,
+          12
+        ],
+        [
+          "resistance",
+          "Per-branch resistance",
+          "Ω",
+          1,
+          100,
+          1
+        ],
+        [
+          "reactance",
+          "Per-branch reactance",
+          "Ω",
+          -50,
+          50,
+          1
+        ]
+      ],
+      "assumptions": "Balanced sinusoidal RMS quantities, identical passive per-branch impedances with R > 0, ideal source and zero line impedance. No unbalanced loads or neutral displacement. Waveforms are normalized phase voltages."
+    },
+    "bjt_ce": {
+      "name": "Emitter-degenerated common-emitter stage",
+      "defaults": {
+        "bias": 0.001,
+        "beta": 100,
+        "collectorR": 2000,
+        "load": 10000,
+        "emitterR": 100,
+        "signal": 0.001
+      },
+      "inputs": [
+        [
+          "bias",
+          "DC collector bias",
+          "A",
+          0.0001,
+          0.005,
+          0.0001
+        ],
+        [
+          "beta",
+          "Current gain β",
+          "",
+          50,
+          300,
+          10
+        ],
+        [
+          "collectorR",
+          "Collector resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "load",
+          "Load resistor",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "emitterR",
+          "Unbypassed emitter resistance",
+          "Ω",
+          10,
+          1000,
+          10
+        ],
+        [
+          "signal",
+          "Base signal peak",
+          "V",
+          0.0001,
+          0.01,
+          0.0001
+        ]
+      ],
+      "assumptions": "Forward-active bias is assumed independently verified. Hybrid-π model with VT = 25 mV, no Early effect or frequency dependence. The follower uses RE as its effective emitter load. Output amplitude is withheld if incremental vBE exceeds 2.5 mV."
+    },
+    "bjt_follower": {
+      "name": "Emitter follower small-signal stage",
+      "defaults": {
+        "bias": 0.001,
+        "beta": 100,
+        "collectorR": 2000,
+        "load": 10000,
+        "emitterR": 100,
+        "signal": 0.001
+      },
+      "inputs": [
+        [
+          "bias",
+          "DC collector bias",
+          "A",
+          0.0001,
+          0.005,
+          0.0001
+        ],
+        [
+          "beta",
+          "Current gain β",
+          "",
+          50,
+          300,
+          10
+        ],
+        [
+          "emitterR",
+          "Unbypassed emitter resistance",
+          "Ω",
+          10,
+          1000,
+          10
+        ],
+        [
+          "signal",
+          "Base signal peak",
+          "V",
+          0.0001,
+          0.01,
+          0.0001
+        ]
+      ],
+      "assumptions": "Forward-active bias is assumed independently verified. Hybrid-π model with VT = 25 mV, no Early effect or frequency dependence. The follower uses RE as its effective emitter load. Output amplitude is withheld if incremental vBE exceeds 2.5 mV."
+    },
+    "bridge": {
+      "name": "Unloaded Wheatstone bridge",
+      "defaults": {
+        "voltage": 12,
+        "r1": 1000,
+        "r2": 1000,
+        "r3": 1000,
+        "r4": 1000
+      },
+      "inputs": [
+        [
+          "voltage",
+          "Source across bridge",
+          "V",
+          1,
+          24,
+          1
+        ],
+        [
+          "r1",
+          "Left top resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "r2",
+          "Left bottom resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "r3",
+          "Right top resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "r4",
+          "Right bottom resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ]
+      ],
+      "assumptions": "Ideal positive resistors, ideal DC source and infinite-impedance detector. A finite detector resistance would load both midpoint nodes and requires a different network solve."
+    },
+    "delta_wye": {
+      "name": "Three-terminal delta-to-wye equivalence",
+      "defaults": {
+        "ab": 300,
+        "bc": 300,
+        "ca": 300
+      },
+      "inputs": [
+        [
+          "ab",
+          "Delta A–B",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "bc",
+          "Delta B–C",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "ca",
+          "Delta C–A",
+          "Ω",
+          100,
+          10000,
+          100
+        ]
+      ],
+      "assumptions": "Positive linear resistors with three accessible terminals. Equivalence preserves terminal behavior, not each internal resistor current. Listed two-terminal checks leave the third terminal open."
+    },
+    "limiter": {
+      "name": "Symmetric constant-drop limiting",
+      "defaults": {
+        "source": 2,
+        "resistance": 1000,
+        "limit": 0.7
+      },
+      "inputs": [
+        [
+          "source",
+          "Input voltage",
+          "V",
+          -5,
+          5,
+          0.1
+        ],
+        [
+          "resistance",
+          "Series resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "limit",
+          "Symmetric clamp level",
+          "V",
+          0.1,
+          2,
+          0.1
+        ]
+      ],
+      "assumptions": "Static symmetric constant-drop clamp and infinite-impedance output load. No capacitance, recovery, leakage or physical voltage-reference source is modelled. Series current is referenced from input to output."
+    },
+    "diode_exp": {
+      "name": "Forward exponential diode load line",
+      "defaults": {
+        "source": 1,
+        "resistance": 1000,
+        "saturation": 1e-12,
+        "ideality": 1.5
+      },
+      "inputs": [
+        [
+          "source",
+          "Forward source",
+          "V",
+          0,
+          5,
+          0.05
+        ],
+        [
+          "resistance",
+          "Series resistance",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "saturation",
+          "Saturation current",
+          "A",
+          1e-12,
+          1e-9,
+          1e-12
+        ],
+        [
+          "ideality",
+          "Ideality factor",
+          "",
+          1,
+          2,
+          0.1
+        ]
+      ],
+      "assumptions": "Forward region only, fixed thermal voltage 25 mV, no breakdown or temperature sweep. Series-resistor load line is solved with the exponential law, including the minus-one term."
+    },
+    "rc_frequency": {
+      "name": "RC low-pass frequency response",
+      "defaults": {
+        "input": 1,
+        "resistance": 1000,
+        "capacitance": 0.000001,
+        "frequency": 100
+      },
+      "inputs": [
+        [
+          "input",
+          "Input RMS",
+          "V",
+          0.1,
+          5,
+          0.1
+        ],
+        [
+          "resistance",
+          "Resistance",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "capacitance",
+          "Capacitance",
+          "F",
+          1e-7,
+          0.00001,
+          1e-7
+        ],
+        [
+          "frequency",
+          "Frequency",
+          "Hz",
+          1,
+          10000,
+          1
+        ]
+      ],
+      "assumptions": "Ideal unloaded RC low-pass filter in sinusoidal steady state. No source impedance beyond the specified resistor. Gain in dB is a voltage ratio."
+    },
+    "amp_limits": {
+      "name": "Single-pole op-amp bandwidth and slew limits",
+      "defaults": {
+        "gain": 10,
+        "gbw": 1000000,
+        "frequency": 1000,
+        "slew": 500000,
+        "rail": 12,
+        "input": 0.1
+      },
+      "inputs": [
+        [
+          "gain",
+          "Low-frequency closed-loop gain",
+          "",
+          1,
+          100,
+          1
+        ],
+        [
+          "gbw",
+          "Gain-bandwidth product",
+          "Hz",
+          100000,
+          10000000,
+          100000
+        ],
+        [
+          "frequency",
+          "Input frequency",
+          "Hz",
+          100,
+          1000000,
+          100
+        ],
+        [
+          "slew",
+          "Available slew rate",
+          "V/s",
+          10000,
+          1000000,
+          10000
+        ],
+        [
+          "rail",
+          "Symmetric output rails",
+          "V",
+          3,
+          15,
+          1
+        ],
+        [
+          "input",
+          "Input sine peak",
+          "V",
+          0.01,
+          1,
+          0.01
+        ]
+      ],
+      "assumptions": "Dominant-pole approximation with constant GBW. The model refuses output amplitude when rail or slew limits are exceeded; it does not simulate a slew-limited waveform or higher-order stability."
+    },
+    "ac_match": {
+      "name": "AC conjugate load matching",
+      "defaults": {
+        "voltage": 12,
+        "sourceR": 100,
+        "sourceX": 50,
+        "loadR": 100,
+        "loadX": -50
+      },
+      "inputs": [
+        [
+          "voltage",
+          "Thévenin RMS",
+          "V",
+          1,
+          24,
+          1
+        ],
+        [
+          "sourceR",
+          "Source resistance",
+          "Ω",
+          10,
+          1000,
+          10
+        ],
+        [
+          "sourceX",
+          "Source reactance",
+          "Ω",
+          -1000,
+          1000,
+          10
+        ],
+        [
+          "loadR",
+          "Load resistance",
+          "Ω",
+          10,
+          1000,
+          10
+        ],
+        [
+          "loadX",
+          "Load reactance",
+          "Ω",
+          -1000,
+          1000,
+          10
+        ]
+      ],
+      "assumptions": "Single-frequency ideal source with positive source and load resistance. Reactive cancellation is allowed. Maximum load power does not imply maximum source efficiency."
+    },
+    "ac_nodal": {
+      "name": "Two-node complex-admittance network",
+      "defaults": {
+        "voltage": 12,
+        "r1": 1000,
+        "r2": 1000,
+        "inductance": 0.1,
+        "capacitance": 0.000001,
+        "frequency": 500
+      },
+      "inputs": [
+        [
+          "voltage",
+          "Source RMS, angle 0°",
+          "V",
+          1,
+          24,
+          1
+        ],
+        [
+          "r1",
+          "Source-to-A resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "r2",
+          "A-to-ground resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "inductance",
+          "B-to-ground inductance",
+          "H",
+          0.01,
+          1,
+          0.01
+        ],
+        [
+          "capacitance",
+          "A-to-B capacitance",
+          "F",
+          1e-7,
+          0.00001,
+          1e-7
+        ],
+        [
+          "frequency",
+          "Frequency",
+          "Hz",
+          10,
+          2000,
+          10
+        ]
+      ],
+      "assumptions": "Ideal sinusoidal steady-state network with RMS phasors and no initial-condition response. Node magnitudes can exceed the source near resonance; a DC resistor-network bound does not apply."
+    },
+    "bjt_divider": {
+      "name": "Divider-biased NPN with emitter feedback",
+      "defaults": {
+        "supply": 12,
+        "top": 100000,
+        "bottom": 22000,
+        "collectorR": 2000,
+        "emitterR": 1000,
+        "beta": 100
+      },
+      "inputs": [
+        [
+          "supply",
+          "Supply",
+          "V",
+          3,
+          15,
+          0.5
+        ],
+        [
+          "top",
+          "Bias divider top",
+          "Ω",
+          10000,
+          200000,
+          10000
+        ],
+        [
+          "bottom",
+          "Bias divider bottom",
+          "Ω",
+          10000,
+          100000,
+          1000
+        ],
+        [
+          "collectorR",
+          "Collector resistor",
+          "Ω",
+          100,
+          10000,
+          100
+        ],
+        [
+          "emitterR",
+          "Emitter resistor",
+          "Ω",
+          100,
+          5000,
+          100
+        ],
+        [
+          "beta",
+          "Current gain β",
+          "",
+          50,
+          300,
+          10
+        ]
+      ],
+      "assumptions": "Fixed VBE = 0.7 V, constant active-region β and VCE(sat) = 0.2 V approximation. Base current loads the divider. Unsupported transition or inconsistent region assumptions are refused."
+    },
+    "wien": {
+      "name": "Ideal Wien-network stability",
+      "defaults": {
+        "resistance": 10000,
+        "capacitance": 1e-8,
+        "gain": 3,
+        "amplitude": 0.1,
+        "multiple": 3
+      },
+      "inputs": [
+        [
+          "resistance",
+          "Equal network resistors",
+          "Ω",
+          1000,
+          100000,
+          1000
+        ],
+        [
+          "capacitance",
+          "Equal network capacitors",
+          "F",
+          1e-9,
+          1e-7,
+          1e-9
+        ],
+        [
+          "gain",
+          "Ideal amplifier gain A",
+          "",
+          1,
+          5,
+          0.1
+        ],
+        [
+          "amplitude",
+          "Initial voltage",
+          "V",
+          0.01,
+          1,
+          0.01
+        ],
+        [
+          "multiple",
+          "Normalized time t/(RC)",
+          "",
+          0,
+          6,
+          0.1
+        ]
+      ],
+      "assumptions": "Ideal frequency-independent non-inverting amplifier. Homogeneous initial-condition response with initial derivative zero. A = 3 is marginal, not an amplitude-stabilized physical oscillator."
+    },
+    "diode_or": {
+      "name": "Positive diode OR network",
+      "defaults": {
+        "first": 5,
+        "second": 0,
+        "drop": 0
+      },
+      "inputs": [
+        [
+          "first",
+          "First input",
+          "V",
+          0,
+          5,
+          0.5
+        ],
+        [
+          "second",
+          "Second input",
+          "V",
+          0,
+          5,
+          0.5
+        ],
+        [
+          "drop",
+          "Forward drop",
+          "V",
+          0,
+          1,
+          0.1
+        ]
+      ],
+      "assumptions": "Static constant-drop model, ideal input voltage sources and no external output load. A zero drop recovers an ideal 0/5 V truth-table example. Logic thresholds, fanout and real device families are not specified."
+    },
+    "diode_and": {
+      "name": "Positive diode AND network",
+      "defaults": {
+        "first": 5,
+        "second": 0,
+        "drop": 0
+      },
+      "inputs": [
+        [
+          "first",
+          "First input",
+          "V",
+          0,
+          5,
+          0.5
+        ],
+        [
+          "second",
+          "Second input",
+          "V",
+          0,
+          5,
+          0.5
+        ],
+        [
+          "drop",
+          "Forward drop",
+          "V",
+          0,
+          1,
+          0.1
+        ]
+      ],
+      "assumptions": "Static constant-drop model, ideal input voltage sources and no external output load. A zero drop recovers an ideal 0/5 V truth-table example. Logic thresholds, fanout and real device families are not specified."
+    },
     "programming": {
       "name": "When a sensor makes a decision",
       "defaults": {

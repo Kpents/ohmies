@@ -1,3 +1,4 @@
+import {circuitsModels} from './circuits.js';
 import {voiceFor} from './personality.js';
 
 const lenses={
@@ -41,7 +42,8 @@ const prompts={
 // Prepared prompts never grade free-form work or return an assessment answer.
 export function localLearningResponse(context){
   const id=context.simulation?.id||context.lesson?.id;
-  const prompt=prompts[id];
+  const definition=circuitsModels[id];
+  const prompt=prompts[id]||(definition?{hint:'State your references and unknowns. '+definition.topology.join(' '),question:'Which governing equation would you write first, and which model assumption must you check?',challenge:'Use the active lab to change one parameter. Predict the direction of the result, then defend the prediction before reading the calculator.',check:'Show your signed equations and SI-unit conversions. Verify the solution in the original equations and check the operating-region assumptions.',teach:'Explain the governing relationship and one limitation of '+definition.name+'.'}:null);
   const mode=context.mode||'Explain';
   const assessment=context.lesson?.step===5;
   if(!assessment&&['Explain','Lab partner'].includes(mode))return null;

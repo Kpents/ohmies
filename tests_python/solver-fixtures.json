@@ -1,5 +1,6477 @@
 [
   {
+    "id": "network",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "load": 1000
+    },
+    "expected": {
+      "vth": 6,
+      "rth": 500,
+      "output": 4,
+      "current": 0.004,
+      "power": 0.016,
+      "norton": 0.012,
+      "maxPower": 0.018,
+      "unloadedRatio": 0.5
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 1,
+      "r1": 1000,
+      "r2": 1000,
+      "load": 1000
+    },
+    "expected": {
+      "vth": 0.5,
+      "rth": 500,
+      "output": 0.3333333333333333,
+      "current": 0.0003333333333333333,
+      "power": 0.0001111111111111111,
+      "norton": 0.001,
+      "maxPower": 0.000125,
+      "unloadedRatio": 0.5
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 24,
+      "r1": 1000,
+      "r2": 1000,
+      "load": 1000
+    },
+    "expected": {
+      "vth": 12,
+      "rth": 500,
+      "output": 8,
+      "current": 0.008,
+      "power": 0.064,
+      "norton": 0.024,
+      "maxPower": 0.072,
+      "unloadedRatio": 0.5
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 12,
+      "r1": 100,
+      "r2": 1000,
+      "load": 1000
+    },
+    "expected": {
+      "vth": 10.909090909090908,
+      "rth": 90.9090909090909,
+      "output": 9.999999999999998,
+      "current": 0.009999999999999998,
+      "power": 0.09999999999999996,
+      "norton": 0.12,
+      "maxPower": 0.32727272727272727,
+      "unloadedRatio": 0.9090909090909091
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 12,
+      "r1": 10000,
+      "r2": 1000,
+      "load": 1000
+    },
+    "expected": {
+      "vth": 1.0909090909090908,
+      "rth": 909.0909090909091,
+      "output": 0.5714285714285714,
+      "current": 0.0005714285714285714,
+      "power": 0.00032653061224489785,
+      "norton": 0.0012,
+      "maxPower": 0.0003272727272727272,
+      "unloadedRatio": 0.09090909090909091
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 100,
+      "load": 1000
+    },
+    "expected": {
+      "vth": 1.0909090909090908,
+      "rth": 90.9090909090909,
+      "output": 0.9999999999999998,
+      "current": 0.0009999999999999998,
+      "power": 0.0009999999999999996,
+      "norton": 0.012,
+      "maxPower": 0.003272727272727272,
+      "unloadedRatio": 0.09090909090909091
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 10000,
+      "load": 1000
+    },
+    "expected": {
+      "vth": 10.909090909090908,
+      "rth": 909.0909090909091,
+      "output": 5.714285714285714,
+      "current": 0.005714285714285714,
+      "power": 0.03265306122448979,
+      "norton": 0.011999999999999999,
+      "maxPower": 0.03272727272727272,
+      "unloadedRatio": 0.9090909090909091
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "load": 100
+    },
+    "expected": {
+      "vth": 6,
+      "rth": 500,
+      "output": 1,
+      "current": 0.01,
+      "power": 0.01,
+      "norton": 0.012,
+      "maxPower": 0.018,
+      "unloadedRatio": 0.5
+    }
+  },
+  {
+    "id": "network",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "load": 100000
+    },
+    "expected": {
+      "vth": 6,
+      "rth": 500,
+      "output": 5.970149253731344,
+      "current": 0.000059701492537313435,
+      "power": 0.00035642682111828916,
+      "norton": 0.012,
+      "maxPower": 0.018,
+      "unloadedRatio": 0.5
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 1000,
+      "r2": 1000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.008,
+      "i2": 0.004,
+      "sharedCurrent": 0.004,
+      "residual1": 0,
+      "residual2": 0,
+      "power": 0.096
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": -12,
+      "v2": 0,
+      "r1": 1000,
+      "r2": 1000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": -0.008,
+      "i2": -0.004,
+      "sharedCurrent": -0.004,
+      "residual1": 0,
+      "residual2": 0,
+      "power": 0.096
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 1000,
+      "r2": 1000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.008,
+      "i2": 0.004,
+      "sharedCurrent": 0.004,
+      "residual1": 0,
+      "residual2": 0,
+      "power": 0.096
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": -12,
+      "r1": 1000,
+      "r2": 1000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.004,
+      "i2": -0.004,
+      "sharedCurrent": 0.008,
+      "residual1": 0,
+      "residual2": 0,
+      "power": 0.096
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.012,
+      "i2": 0.012,
+      "sharedCurrent": 0,
+      "residual1": 0,
+      "residual2": 0,
+      "power": 0.28800000000000003
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 100,
+      "r2": 1000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.02,
+      "i2": 0.01,
+      "sharedCurrent": 0.01,
+      "residual1": 0,
+      "residual2": 0,
+      "power": 0.24
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 10000,
+      "r2": 1000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.001142857142857143,
+      "i2": 0.0005714285714285715,
+      "sharedCurrent": 0.0005714285714285715,
+      "residual1": 1.7763568394002505e-15,
+      "residual2": 0,
+      "power": 0.013714285714285715
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 1000,
+      "r2": 100,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.011,
+      "i2": 0.01,
+      "sharedCurrent": 0.0009999999999999992,
+      "residual1": 0,
+      "residual2": 0,
+      "power": 0.132
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 1000,
+      "r2": 10000,
+      "shared": 1000
+    },
+    "expected": {
+      "i1": 0.006285714285714286,
+      "i2": 0.0005714285714285715,
+      "sharedCurrent": 0.005714285714285714,
+      "residual1": 0,
+      "residual2": 8.881784197001252e-16,
+      "power": 0.07542857142857143
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 1000,
+      "r2": 1000,
+      "shared": 100
+    },
+    "expected": {
+      "i1": 0.011,
+      "i2": 0.001,
+      "sharedCurrent": 0.009999999999999998,
+      "residual1": 0,
+      "residual2": 2.220446049250313e-16,
+      "power": 0.132
+    }
+  },
+  {
+    "id": "mesh",
+    "parameters": {
+      "v1": 12,
+      "v2": 0,
+      "r1": 1000,
+      "r2": 1000,
+      "shared": 10000
+    },
+    "expected": {
+      "i1": 0.006285714285714286,
+      "i2": 0.005714285714285714,
+      "sharedCurrent": 0.0005714285714285717,
+      "residual1": -7.105427357601002e-15,
+      "residual2": -7.105427357601002e-15,
+      "power": 0.07542857142857143
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -1,
+      "d": 2,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 3,
+      "x": 8,
+      "y": 4,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": -10,
+      "b": -1,
+      "c": -1,
+      "d": 2,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": -21,
+      "x": -1.1428571428571428,
+      "y": -0.5714285714285714,
+      "residual1": -1.7763568394002505e-15,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 10,
+      "b": -1,
+      "c": -1,
+      "d": 2,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 19,
+      "x": 1.263157894736842,
+      "y": 0.631578947368421,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -10,
+      "c": -1,
+      "d": 2,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": -6,
+      "x": -4,
+      "y": -2,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": 10,
+      "c": -1,
+      "d": 2,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 14,
+      "x": 1.7142857142857142,
+      "y": 0.8571428571428571,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -10,
+      "d": 2,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": -6,
+      "x": -4,
+      "y": -20,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": 10,
+      "d": 2,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 14,
+      "x": 1.7142857142857142,
+      "y": -8.571428571428571,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -1,
+      "d": -10,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": -21,
+      "x": 5.714285714285714,
+      "y": -0.5714285714285714,
+      "residual1": 0,
+      "residual2": -8.881784197001252e-16,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -1,
+      "d": 10,
+      "e": 12,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 19,
+      "x": 6.315789473684211,
+      "y": 0.631578947368421,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -1,
+      "d": 2,
+      "e": -24,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 3,
+      "x": -16,
+      "y": -8,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -1,
+      "d": 2,
+      "e": 24,
+      "f": 0
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 3,
+      "x": 16,
+      "y": 8,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -1,
+      "d": 2,
+      "e": 12,
+      "f": -24
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 3,
+      "x": 0,
+      "y": -12,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "twoeq",
+    "parameters": {
+      "a": 2,
+      "b": -1,
+      "c": -1,
+      "d": 2,
+      "e": 12,
+      "f": 24
+    },
+    "expected": {
+      "valid": true,
+      "determinant": 3,
+      "x": 16,
+      "y": 20,
+      "residual1": 0,
+      "residual2": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "diode_dc",
+    "parameters": {
+      "source": 5,
+      "resistance": 1000,
+      "drop": 0.7
+    },
+    "expected": {
+      "current": 0.0043,
+      "output": 4.3,
+      "diodeVoltage": 0.7,
+      "conducting": true,
+      "power": 0.0030099999999999997
+    }
+  },
+  {
+    "id": "diode_dc",
+    "parameters": {
+      "source": -5,
+      "resistance": 1000,
+      "drop": 0.7
+    },
+    "expected": {
+      "current": 0,
+      "output": 0,
+      "diodeVoltage": -5,
+      "conducting": false,
+      "power": 0
+    }
+  },
+  {
+    "id": "diode_dc",
+    "parameters": {
+      "source": 12,
+      "resistance": 1000,
+      "drop": 0.7
+    },
+    "expected": {
+      "current": 0.011300000000000001,
+      "output": 11.3,
+      "diodeVoltage": 0.7,
+      "conducting": true,
+      "power": 0.00791
+    }
+  },
+  {
+    "id": "diode_dc",
+    "parameters": {
+      "source": 5,
+      "resistance": 100,
+      "drop": 0.7
+    },
+    "expected": {
+      "current": 0.043,
+      "output": 4.3,
+      "diodeVoltage": 0.7,
+      "conducting": true,
+      "power": 0.030099999999999995
+    }
+  },
+  {
+    "id": "diode_dc",
+    "parameters": {
+      "source": 5,
+      "resistance": 10000,
+      "drop": 0.7
+    },
+    "expected": {
+      "current": 0.00043,
+      "output": 4.3,
+      "diodeVoltage": 0.7,
+      "conducting": true,
+      "power": 0.000301
+    }
+  },
+  {
+    "id": "diode_dc",
+    "parameters": {
+      "source": 5,
+      "resistance": 1000,
+      "drop": 0
+    },
+    "expected": {
+      "current": 0.005,
+      "output": 5,
+      "diodeVoltage": 0,
+      "conducting": true,
+      "power": 0
+    }
+  },
+  {
+    "id": "diode_dc",
+    "parameters": {
+      "source": 5,
+      "resistance": 1000,
+      "drop": 1
+    },
+    "expected": {
+      "current": 0.004,
+      "output": 4,
+      "diodeVoltage": 1,
+      "conducting": true,
+      "power": 0.004
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 12,
+      "sourceR": 1000,
+      "load": 10000,
+      "zener": 5
+    },
+    "expected": {
+      "output": 5,
+      "sourceCurrent": 0.007,
+      "loadCurrent": 0.0005,
+      "zenerCurrent": 0.006500000000000001,
+      "power": 0.0325,
+      "regulated": true,
+      "warning": null
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 0,
+      "sourceR": 1000,
+      "load": 10000,
+      "zener": 5
+    },
+    "expected": {
+      "output": 0,
+      "sourceCurrent": 0,
+      "loadCurrent": 0,
+      "zenerCurrent": 0,
+      "power": 0,
+      "regulated": false,
+      "warning": "The source cannot maintain the Zener voltage with this load. The Zener is off and the output follows a resistor divider."
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 24,
+      "sourceR": 1000,
+      "load": 10000,
+      "zener": 5
+    },
+    "expected": {
+      "output": 5,
+      "sourceCurrent": 0.019,
+      "loadCurrent": 0.0005,
+      "zenerCurrent": 0.0185,
+      "power": 0.0925,
+      "regulated": true,
+      "warning": null
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 12,
+      "sourceR": 100,
+      "load": 10000,
+      "zener": 5
+    },
+    "expected": {
+      "output": 5,
+      "sourceCurrent": 0.07,
+      "loadCurrent": 0.0005,
+      "zenerCurrent": 0.0695,
+      "power": 0.34750000000000003,
+      "regulated": true,
+      "warning": null
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 12,
+      "sourceR": 5000,
+      "load": 10000,
+      "zener": 5
+    },
+    "expected": {
+      "output": 5,
+      "sourceCurrent": 0.0014,
+      "loadCurrent": 0.0005,
+      "zenerCurrent": 0.0009,
+      "power": 0.0045,
+      "regulated": true,
+      "warning": null
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 12,
+      "sourceR": 1000,
+      "load": 1000,
+      "zener": 5
+    },
+    "expected": {
+      "output": 5,
+      "sourceCurrent": 0.007,
+      "loadCurrent": 0.005,
+      "zenerCurrent": 0.002,
+      "power": 0.01,
+      "regulated": true,
+      "warning": null
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 12,
+      "sourceR": 1000,
+      "load": 100000,
+      "zener": 5
+    },
+    "expected": {
+      "output": 5,
+      "sourceCurrent": 0.007,
+      "loadCurrent": 0.00005,
+      "zenerCurrent": 0.0069500000000000004,
+      "power": 0.03475,
+      "regulated": true,
+      "warning": null
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 12,
+      "sourceR": 1000,
+      "load": 10000,
+      "zener": 2
+    },
+    "expected": {
+      "output": 2,
+      "sourceCurrent": 0.01,
+      "loadCurrent": 0.0002,
+      "zenerCurrent": 0.0098,
+      "power": 0.0196,
+      "regulated": true,
+      "warning": null
+    }
+  },
+  {
+    "id": "zener",
+    "parameters": {
+      "source": 12,
+      "sourceR": 1000,
+      "load": 10000,
+      "zener": 12
+    },
+    "expected": {
+      "output": 10.909090909090908,
+      "sourceCurrent": 0.0010909090909090918,
+      "loadCurrent": 0.0010909090909090907,
+      "zenerCurrent": 1.0842021724855044e-18,
+      "power": 1.1827660063478229e-17,
+      "regulated": false,
+      "warning": "The source cannot maintain the Zener voltage with this load. The Zener is off and the output follows a resistor divider."
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 5,
+      "rate": 2,
+      "s": 1,
+      "time": 1
+    },
+    "expected": {
+      "transform": 1.6666666666666667,
+      "value": 0.6766764161830635,
+      "pole": -2,
+      "initial": 5,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": -10,
+      "rate": 2,
+      "s": 1,
+      "time": 1
+    },
+    "expected": {
+      "transform": -3.3333333333333335,
+      "value": -1.353352832366127,
+      "pole": -2,
+      "initial": -10,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 10,
+      "rate": 2,
+      "s": 1,
+      "time": 1
+    },
+    "expected": {
+      "transform": 3.3333333333333335,
+      "value": 1.353352832366127,
+      "pole": -2,
+      "initial": 10,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 5,
+      "rate": 0.1,
+      "s": 1,
+      "time": 1
+    },
+    "expected": {
+      "transform": 4.545454545454545,
+      "value": 4.524187090179797,
+      "pole": -0.1,
+      "initial": 5,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 5,
+      "rate": 10,
+      "s": 1,
+      "time": 1
+    },
+    "expected": {
+      "transform": 0.45454545454545453,
+      "value": 0.00022699964881242422,
+      "pole": -10,
+      "initial": 5,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 5,
+      "rate": 2,
+      "s": 0,
+      "time": 1
+    },
+    "expected": {
+      "transform": 2.5,
+      "value": 0.6766764161830635,
+      "pole": -2,
+      "initial": 5,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 5,
+      "rate": 2,
+      "s": 10,
+      "time": 1
+    },
+    "expected": {
+      "transform": 0.4166666666666667,
+      "value": 0.6766764161830635,
+      "pole": -2,
+      "initial": 5,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 5,
+      "rate": 2,
+      "s": 1,
+      "time": 0
+    },
+    "expected": {
+      "transform": 1.6666666666666667,
+      "value": 5,
+      "pole": -2,
+      "initial": 5,
+      "final": 0
+    }
+  },
+  {
+    "id": "laplace",
+    "parameters": {
+      "amplitude": 5,
+      "rate": 2,
+      "s": 1,
+      "time": 10
+    },
+    "expected": {
+      "transform": 1.6666666666666667,
+      "value": 1.030576811219279e-8,
+      "pole": -2,
+      "initial": 5,
+      "final": 0
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 1000,
+      "alpha": 500,
+      "zeta": 0.5,
+      "time": 0.005,
+      "value": 5.372952832975166,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 1,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 1000,
+      "alpha": 500,
+      "zeta": 0.5,
+      "time": 0.005,
+      "value": 1.0745905665950333,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 1000,
+      "alpha": 500,
+      "zeta": 0.5,
+      "time": 0.005,
+      "value": 12.8950867991404,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 10,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 1000,
+      "alpha": 50,
+      "zeta": 0.05,
+      "time": 0.005,
+      "value": 4.106070968506162,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 1000,
+      "alpha": 5000,
+      "zeta": 5,
+      "time": 0.005,
+      "value": 1.9516730043937565,
+      "regime": "Overdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 100,
+      "inductance": 0.01,
+      "capacitance": 0.00001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 3162.277660168379,
+      "alpha": 5000,
+      "zeta": 1.5811388300841898,
+      "time": 0.00158113883008419,
+      "value": 4.036028636318654,
+      "regime": "Overdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 100,
+      "inductance": 1,
+      "capacitance": 0.00001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 316.2277660168379,
+      "alpha": 50,
+      "zeta": 0.15811388300841897,
+      "time": 0.0158113883008419,
+      "value": 4.84866809694475,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 3162.277660168379,
+      "alpha": 500,
+      "zeta": 0.15811388300841897,
+      "time": 0.00158113883008419,
+      "value": 4.84866809694475,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.0001,
+      "multiple": 5
+    },
+    "expected": {
+      "omega0": 316.2277660168379,
+      "alpha": 500,
+      "zeta": 1.5811388300841898,
+      "time": 0.0158113883008419,
+      "value": 4.036028636318654,
+      "regime": "Overdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "multiple": 0
+    },
+    "expected": {
+      "omega0": 1000,
+      "alpha": 500,
+      "zeta": 0.5,
+      "time": 0,
+      "value": 0,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "rlc_step",
+    "parameters": {
+      "voltage": 5,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "multiple": 12
+    },
+    "expected": {
+      "omega0": 1000,
+      "alpha": 500,
+      "zeta": 0.5,
+      "time": 0.012,
+      "value": 5.012923931342966,
+      "regime": "Underdamped"
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.05,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 31.415926535897935,
+      "xc": 159.15494309189532,
+      "reactance": -127.73901655599738,
+      "impedance": 162.22594228634756,
+      "current": 0.07397090644613802,
+      "phase": 51.9445202792098,
+      "power": 0.5471695000463304,
+      "reactive": -0.69894893825355,
+      "apparent": 0.8876508773536562,
+      "pf": 0.6164242203844834,
+      "resonance": 225.0790790392765
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 1,
+      "resistance": 100,
+      "inductance": 0.05,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 31.415926535897935,
+      "xc": 159.15494309189532,
+      "reactance": -127.73901655599738,
+      "impedance": 162.22594228634756,
+      "current": 0.006164242203844835,
+      "phase": 51.9445202792098,
+      "power": 0.003799788194766182,
+      "reactive": -0.004853812071205207,
+      "apparent": 0.006164242203844835,
+      "pf": 0.6164242203844834,
+      "resonance": 225.0790790392765
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 24,
+      "resistance": 100,
+      "inductance": 0.05,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 31.415926535897935,
+      "xc": 159.15494309189532,
+      "reactance": -127.73901655599738,
+      "impedance": 162.22594228634756,
+      "current": 0.14794181289227604,
+      "phase": 51.9445202792098,
+      "power": 2.1886780001853214,
+      "reactive": -2.7957957530142,
+      "apparent": 3.550603509414625,
+      "pf": 0.6164242203844834,
+      "resonance": 225.0790790392765
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 10,
+      "inductance": 0.05,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 31.415926535897935,
+      "xc": 159.15494309189532,
+      "reactance": -127.73901655599738,
+      "impedance": 128.12984176488072,
+      "current": 0.09365499742066408,
+      "phase": 85.52375114548207,
+      "power": 0.08771258541864596,
+      "reactive": -1.120431940096175,
+      "apparent": 1.123859969047969,
+      "pf": 0.07804583118388672,
+      "resonance": 225.0790790392765
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 1000,
+      "inductance": 0.05,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 31.415926535897935,
+      "xc": 159.15494309189532,
+      "reactance": -127.73901655599738,
+      "impedance": 1008.1256153628344,
+      "current": 0.011903278537051238,
+      "phase": 7.279483620200831,
+      "power": 0.14168803993062468,
+      "reactive": -0.018099090878484884,
+      "apparent": 0.14283934244461485,
+      "pf": 0.9919398780876033,
+      "resonance": 225.0790790392765
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.001,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 0.6283185307179586,
+      "xc": 159.15494309189532,
+      "reactance": -158.52662456117736,
+      "impedance": 187.43182946010126,
+      "current": 0.06402327734070615,
+      "phase": 57.7559076940476,
+      "power": 0.40989800414449773,
+      "reactive": -0.6497974701139071,
+      "apparent": 0.7682793280884738,
+      "pf": 0.5335273111725513,
+      "resonance": 1591.5494309189535
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 62.83185307179587,
+      "xc": 159.15494309189532,
+      "reactance": -96.32309002009944,
+      "impedance": 138.84573335547688,
+      "current": 0.08642685453846286,
+      "phase": 43.92704013466122,
+      "power": 0.7469601185412618,
+      "reactive": -0.7194950673967411,
+      "apparent": 1.0371222544615541,
+      "pf": 0.7202237878205238,
+      "resonance": 159.15494309189532
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.05,
+      "capacitance": 0.000001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 31.415926535897935,
+      "xc": 1591.5494309189535,
+      "reactance": -1560.1335043830557,
+      "impedance": 1563.3350733283487,
+      "current": 0.0076758976400701714,
+      "phase": 86.33252494928975,
+      "power": 0.005891940458083483,
+      "reactive": -0.0919221371448609,
+      "apparent": 0.09211077168084206,
+      "pf": 0.06396581366725143,
+      "resonance": 711.7625434171771
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.05,
+      "capacitance": 0.0001,
+      "frequency": 100
+    },
+    "expected": {
+      "xl": 31.415926535897935,
+      "xc": 15.915494309189533,
+      "reactance": 15.500432226708401,
+      "impedance": 101.19418658803865,
+      "current": 0.1185838871243857,
+      "phase": -8.810974823342223,
+      "power": 1.4062138285529047,
+      "reactive": 0.21796922145744446,
+      "apparent": 1.4230066454926282,
+      "pf": 0.9881990593698808,
+      "resonance": 71.1762543417177
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.05,
+      "capacitance": 0.00001,
+      "frequency": 10
+    },
+    "expected": {
+      "xl": 3.141592653589793,
+      "xc": 1591.5494309189532,
+      "reactance": -1588.4078382653634,
+      "impedance": 1591.552531543601,
+      "current": 0.00753980767971356,
+      "phase": 86.39763410427491,
+      "power": 0.0056848699847067575,
+      "reactive": -0.0902989204322771,
+      "apparent": 0.09047769215656272,
+      "pf": 0.06283173066427966,
+      "resonance": 225.0790790392765
+    }
+  },
+  {
+    "id": "ac_rlc",
+    "parameters": {
+      "voltage": 12,
+      "resistance": 100,
+      "inductance": 0.05,
+      "capacitance": 0.00001,
+      "frequency": 2000
+    },
+    "expected": {
+      "xl": 628.3185307179587,
+      "xc": 7.957747154594767,
+      "reactance": 620.3607835633638,
+      "impedance": 628.3689217198371,
+      "current": 0.019097061591073227,
+      "phase": -80.84289120433378,
+      "power": 0.03646977614132443,
+      "reactive": 0.22624418903412494,
+      "apparent": 0.2291647390928787,
+      "pf": 0.15914217992561022,
+      "resonance": 225.0790790392765
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 24,
+      "power": 20,
+      "pf": 0.8,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 14.999999999999996,
+      "capacitance": 0.0000828931995270288,
+      "before": 1.0416666666666665,
+      "after": 0.8333333333333334,
+      "apparentBefore": 25,
+      "apparentAfter": 20
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 12,
+      "power": 20,
+      "pf": 0.8,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 14.999999999999996,
+      "capacitance": 0.0003315727981081152,
+      "before": 2.083333333333333,
+      "after": 1.6666666666666667,
+      "apparentBefore": 25,
+      "apparentAfter": 20
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 240,
+      "power": 20,
+      "pf": 0.8,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 14.999999999999996,
+      "capacitance": 8.289319952702879e-7,
+      "before": 0.10416666666666667,
+      "after": 0.08333333333333333,
+      "apparentBefore": 25,
+      "apparentAfter": 20
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 24,
+      "power": 10,
+      "pf": 0.8,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 7.499999999999998,
+      "capacitance": 0.0000414465997635144,
+      "before": 0.5208333333333333,
+      "after": 0.4166666666666667,
+      "apparentBefore": 12.5,
+      "apparentAfter": 10
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 24,
+      "power": 1000,
+      "pf": 0.8,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 749.9999999999998,
+      "capacitance": 0.00414465997635144,
+      "before": 52.08333333333333,
+      "after": 41.666666666666664,
+      "apparentBefore": 1250,
+      "apparentAfter": 1000
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 24,
+      "power": 20,
+      "pf": 0.2,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 97.97958971132716,
+      "capacitance": 0.0005414561119678309,
+      "before": 4.166666666666666,
+      "after": 0.8333333333333334,
+      "apparentBefore": 100,
+      "apparentAfter": 20
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 24,
+      "power": 20,
+      "pf": 1,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 0,
+      "capacitance": 0,
+      "before": 0.8333333333333334,
+      "after": 0.8333333333333334,
+      "apparentBefore": 20,
+      "apparentAfter": 20
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 24,
+      "power": 20,
+      "pf": 0.8,
+      "frequency": 50
+    },
+    "expected": {
+      "reactive": 14.999999999999996,
+      "capacitance": 0.0000828931995270288,
+      "before": 1.0416666666666665,
+      "after": 0.8333333333333334,
+      "apparentBefore": 25,
+      "apparentAfter": 20
+    }
+  },
+  {
+    "id": "pf_correct",
+    "parameters": {
+      "voltage": 24,
+      "power": 20,
+      "pf": 0.8,
+      "frequency": 60
+    },
+    "expected": {
+      "reactive": 14.999999999999996,
+      "capacitance": 0.00006907766627252401,
+      "before": 1.0416666666666665,
+      "after": 0.8333333333333334,
+      "apparentBefore": 25,
+      "apparentAfter": 20
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 10,
+      "baseR": 220000,
+      "collectorR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.000042272727272727275,
+      "current": 0.004227272727272727,
+      "vce": 5.7727272727272725,
+      "mode": "Forward-active approximation",
+      "power": 0.02440289256198347,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 0,
+      "baseR": 220000,
+      "collectorR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0,
+      "current": 0,
+      "vce": 0,
+      "mode": "Cutoff",
+      "power": 0,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 15,
+      "baseR": 220000,
+      "collectorR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.00006500000000000001,
+      "current": 0.006500000000000001,
+      "vce": 8.5,
+      "mode": "Forward-active approximation",
+      "power": 0.05525000000000001,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 10,
+      "baseR": 10000,
+      "collectorR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.00093,
+      "current": 0.009800000000000001,
+      "vce": 0.1999999999999993,
+      "mode": "Saturation approximation",
+      "power": 0.0019599999999999934,
+      "warning": "Fixed VBE = 0.7 V and VCE(sat) = 0.2 V are rough teaching approximations, not a physical transistor model."
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 10,
+      "baseR": 500000,
+      "collectorR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.0000186,
+      "current": 0.00186,
+      "vce": 8.14,
+      "mode": "Forward-active approximation",
+      "power": 0.015140400000000002,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 10,
+      "baseR": 220000,
+      "collectorR": 100,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.000042272727272727275,
+      "current": 0.004227272727272727,
+      "vce": 9.577272727272728,
+      "mode": "Forward-active approximation",
+      "power": 0.040485743801652894,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 10,
+      "baseR": 220000,
+      "collectorR": 10000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.000042272727272727275,
+      "current": 0.00098,
+      "vce": 0.20000000000000107,
+      "mode": "Saturation approximation",
+      "power": 0.00019600000000000105,
+      "warning": "Fixed VBE = 0.7 V and VCE(sat) = 0.2 V are rough teaching approximations, not a physical transistor model."
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 10,
+      "baseR": 220000,
+      "collectorR": 1000,
+      "beta": 50
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.000042272727272727275,
+      "current": 0.0021136363636363635,
+      "vce": 7.886363636363637,
+      "mode": "Forward-active approximation",
+      "power": 0.016668904958677688,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_dc",
+    "parameters": {
+      "supply": 10,
+      "baseR": 220000,
+      "collectorR": 1000,
+      "beta": 300
+    },
+    "expected": {
+      "valid": true,
+      "baseCurrent": 0.000042272727272727275,
+      "current": 0.009800000000000001,
+      "vce": 0.1999999999999993,
+      "mode": "Saturation approximation",
+      "power": 0.0019599999999999934,
+      "warning": "Fixed VBE = 0.7 V and VCE(sat) = 0.2 V are rough teaching approximations, not a physical transistor model."
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": -2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": 4,
+      "output": 4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -4,
+      "output": -4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 1000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": -20,
+      "gainDb": 26.020599913279625,
+      "candidate": -10,
+      "output": -10,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 1000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": -0.1,
+      "gainDb": -20,
+      "candidate": -0.05,
+      "output": -0.05,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 100000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": -10,
+      "gainDb": 20,
+      "candidate": -5,
+      "output": -5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 3
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_inv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 15
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": 3,
+      "gainDb": 9.542425094393248,
+      "candidate": 1.5,
+      "output": 1.5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": -2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": 3,
+      "gainDb": 9.542425094393248,
+      "candidate": -6,
+      "output": -6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": 3,
+      "gainDb": 9.542425094393248,
+      "candidate": 6,
+      "output": 6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 1000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": 21,
+      "gainDb": 26.444385894678387,
+      "candidate": 10.5,
+      "output": 10.5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": 3,
+      "gainDb": 9.542425094393248,
+      "candidate": 1.5,
+      "output": 1.5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 1000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": 1.1,
+      "gainDb": 0.8278537031645015,
+      "candidate": 0.55,
+      "output": 0.55,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 100000,
+      "rail": 12
+    },
+    "expected": {
+      "gain": 11,
+      "gainDb": 20.8278537031645,
+      "candidate": 5.5,
+      "output": 5.5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 3
+    },
+    "expected": {
+      "gain": 3,
+      "gainDb": 9.542425094393248,
+      "candidate": 1.5,
+      "output": 1.5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_noninv",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 15
+    },
+    "expected": {
+      "gain": 3,
+      "gainDb": 9.542425094393248,
+      "candidate": 1.5,
+      "output": 1.5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1.4,
+      "output": -1.4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": -2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": 3.6,
+      "output": 3.6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -4.4,
+      "output": -4.4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 1000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -20,
+      "gainDb": 26.020599913279625,
+      "candidate": -14,
+      "output": -12,
+      "saturated": true,
+      "warning": "The linear gain requests a voltage at or beyond the rails. Output is hard-clipped in this simplified model; the virtual-short assumption no longer predicts the output."
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1.4,
+      "output": -1.4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 1000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -0.1,
+      "gainDb": -20,
+      "candidate": -0.06999999999999999,
+      "output": -0.06999999999999999,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 100000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -10,
+      "gainDb": 20,
+      "candidate": -7,
+      "output": -7,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 3,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1.4,
+      "output": -1.4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 15,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -1.4,
+      "output": -1.4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": -2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": 3,
+      "output": 3,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_sum",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 2
+    },
+    "expected": {
+      "gain": -2,
+      "gainDb": 6.020599913279624,
+      "candidate": -5,
+      "output": -5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": -0.6,
+      "output": -0.6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": -2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": 4.4,
+      "output": 4.4,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 2,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": -3.6,
+      "output": -3.6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 1000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 20,
+      "gainDb": 26.020599913279625,
+      "candidate": -6,
+      "output": -6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": -0.6,
+      "output": -0.6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 1000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 0.1,
+      "gainDb": -20,
+      "candidate": -0.03,
+      "output": -0.03,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 100000,
+      "rail": 12,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 10,
+      "gainDb": 20,
+      "candidate": -3,
+      "output": -3,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 3,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": -0.6,
+      "output": -0.6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 15,
+      "second": 0.2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": -0.6,
+      "output": -0.6,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": -2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": -5,
+      "output": -5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_diff",
+    "parameters": {
+      "input": 0.5,
+      "rin": 10000,
+      "rf": 20000,
+      "rail": 12,
+      "second": 2
+    },
+    "expected": {
+      "gain": 2,
+      "gainDb": 6.020599913279624,
+      "candidate": 3,
+      "output": 3,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": -1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": 10,
+      "output": 10,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -10,
+      "output": -10,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 1000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "candidate": -10,
+      "output": -10,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 100000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 10000,
+      "capacitance": 0.000001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "candidate": -10,
+      "output": -10,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 10000,
+      "capacitance": 0.0001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 3,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 15,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 0
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": 0,
+      "output": 0,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "integrator",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 5
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -5,
+      "output": -5,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": -1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": 0.1,
+      "output": 0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 1000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "candidate": -0.01,
+      "output": -0.01,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 100000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 1,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.000001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "candidate": -0.01,
+      "output": -0.01,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.0001,
+      "rail": 12,
+      "time": 1
+    },
+    "expected": {
+      "tau": 1,
+      "candidate": -1,
+      "output": -1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 3,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 15,
+      "time": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 0
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "differentiator",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.00001,
+      "rail": 12,
+      "time": 5
+    },
+    "expected": {
+      "tau": 0.1,
+      "candidate": -0.1,
+      "output": -0.1,
+      "saturated": false,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.785281374238571,
+      "rippleFrequency": 50,
+      "output": 7.708199380434229,
+      "ripple": 0.15416398760868458,
+      "current": 0.007708199380434228,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 1,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 0.7142135623730952,
+      "rippleFrequency": 50,
+      "output": 0.7071421409634606,
+      "ripple": 0.014142842819269212,
+      "current": 0.0007071421409634606,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 24,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 33.24112549695428,
+      "rippleFrequency": 50,
+      "output": 32.912005442528994,
+      "ripple": 0.6582401088505798,
+      "current": 0.032912005442528994,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.785281374238571,
+      "rippleFrequency": 50,
+      "output": 7.708199380434229,
+      "ripple": 0.15416398760868458,
+      "current": 0.007708199380434228,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 60,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.785281374238571,
+      "rippleFrequency": 60,
+      "output": 7.720940205856435,
+      "ripple": 0.1286823367642739,
+      "current": 0.007720940205856435,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 100,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.785281374238571,
+      "rippleFrequency": 50,
+      "output": 7.077528522035064,
+      "ripple": 1.4155057044070127,
+      "current": 0.07077528522035065,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 10000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.785281374238571,
+      "rippleFrequency": 50,
+      "output": 7.777503870368204,
+      "ripple": 0.015555007740736407,
+      "current": 0.0007777503870368204,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.0001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.785281374238571,
+      "rippleFrequency": 50,
+      "output": 7.077528522035064,
+      "ripple": 1.4155057044070127,
+      "current": 0.007077528522035064,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.01,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.785281374238571,
+      "rippleFrequency": 50,
+      "output": 7.777503870368204,
+      "ripple": 0.015555007740736407,
+      "current": 0.007777503870368204,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0
+    },
+    "expected": {
+      "valid": true,
+      "peak": 8.485281374238571,
+      "rippleFrequency": 50,
+      "output": 8.401268687364922,
+      "ripple": 0.16802537374729845,
+      "current": 0.008401268687364922,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_half",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 1
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.485281374238571,
+      "rippleFrequency": 50,
+      "output": 7.411169677463932,
+      "ripple": 0.14822339354927863,
+      "current": 0.007411169677463933,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.085281374238571,
+      "rippleFrequency": 100,
+      "output": 7.050031218147833,
+      "ripple": 0.07050031218147833,
+      "current": 0.007050031218147833,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 1,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 0.014213562373095234,
+      "rippleFrequency": 100,
+      "output": 0.014142848132433071,
+      "ripple": 0.0001414284813243307,
+      "current": 0.00001414284813243307,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 24,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 32.54112549695429,
+      "rippleFrequency": 100,
+      "output": 32.379229350203275,
+      "ripple": 0.32379229350203276,
+      "current": 0.03237922935020327,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.085281374238571,
+      "rippleFrequency": 100,
+      "output": 7.050031218147833,
+      "ripple": 0.07050031218147833,
+      "current": 0.007050031218147833,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 60,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.085281374238571,
+      "rippleFrequency": 120,
+      "output": 7.055881866461648,
+      "ripple": 0.05879901555384706,
+      "current": 0.007055881866461647,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 100,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.085281374238571,
+      "rippleFrequency": 100,
+      "output": 6.747887023084353,
+      "ripple": 0.6747887023084352,
+      "current": 0.06747887023084352,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 10000,
+      "capacitance": 0.001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.085281374238571,
+      "rippleFrequency": 100,
+      "output": 7.081740503986578,
+      "ripple": 0.007081740503986578,
+      "current": 0.0007081740503986578,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.0001,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.085281374238571,
+      "rippleFrequency": 100,
+      "output": 6.747887023084353,
+      "ripple": 0.6747887023084352,
+      "current": 0.006747887023084352,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.01,
+      "drop": 0.7
+    },
+    "expected": {
+      "valid": true,
+      "peak": 7.085281374238571,
+      "rippleFrequency": 100,
+      "output": 7.081740503986578,
+      "ripple": 0.007081740503986578,
+      "current": 0.007081740503986578,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 0
+    },
+    "expected": {
+      "valid": true,
+      "peak": 8.485281374238571,
+      "rippleFrequency": 100,
+      "output": 8.44306604401848,
+      "ripple": 0.0844306604401848,
+      "current": 0.008443066044018479,
+      "warning": null
+    }
+  },
+  {
+    "id": "rect_full",
+    "parameters": {
+      "rms": 6,
+      "frequency": 50,
+      "load": 1000,
+      "capacitance": 0.001,
+      "drop": 1
+    },
+    "expected": {
+      "valid": true,
+      "peak": 6.485281374238571,
+      "rippleFrequency": 100,
+      "output": 6.453016292774699,
+      "ripple": 0.06453016292774699,
+      "current": 0.006453016292774698,
+      "warning": null
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "time": 0.1,
+      "value": 3.1606027941427883,
+      "pole": -10,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 100,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "time": 0.01,
+      "value": 3.1606027941427883,
+      "pole": -100,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 10000,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 1,
+      "time": 1,
+      "value": 3.1606027941427883,
+      "pole": -1,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.00001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "time": 0.01,
+      "value": 3.1606027941427883,
+      "pole": -100,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 1,
+      "time": 1,
+      "value": 3.1606027941427883,
+      "pole": -1,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "time": 0.1,
+      "value": 3.1606027941427883,
+      "pole": -10,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.0001,
+      "initial": 12,
+      "final": 5,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "time": 0.1,
+      "value": 7.575156088200096,
+      "pole": -10,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 0,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "time": 0.1,
+      "value": 0,
+      "pole": -10,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 12,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.1,
+      "time": 0.1,
+      "value": 7.585446705942692,
+      "pole": -10,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 0
+    },
+    "expected": {
+      "tau": 0.1,
+      "time": 0,
+      "value": 0,
+      "pole": -10,
+      "fraction": 0
+    }
+  },
+  {
+    "id": "rc_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.0001,
+      "initial": 0,
+      "final": 5,
+      "multiple": 5
+    },
+    "expected": {
+      "tau": 0.1,
+      "time": 0.5,
+      "value": 4.966310265004573,
+      "pole": -10,
+      "fraction": 0.9932620530009145
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 1,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.001,
+      "time": 0.001,
+      "value": 0.006321205588285576,
+      "pole": -1000,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 100,
+      "storage": 1,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "time": 0.01,
+      "value": 0.006321205588285576,
+      "pole": -100,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 10000,
+      "storage": 1,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.0001,
+      "time": 0.0001,
+      "value": 0.006321205588285576,
+      "pole": -10000,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 0.1,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.0001,
+      "time": 0.0001,
+      "value": 0.006321205588285576,
+      "pole": -10000,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 10,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.01,
+      "time": 0.01,
+      "value": 0.006321205588285576,
+      "pole": -100,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 1,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.001,
+      "time": 0.001,
+      "value": 0.006321205588285576,
+      "pole": -1000,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 1,
+      "initial": 0.02,
+      "final": 0.01,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.001,
+      "time": 0.001,
+      "value": 0.013678794411714424,
+      "pole": -1000,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 1,
+      "initial": 0,
+      "final": 0,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.001,
+      "time": 0.001,
+      "value": 0,
+      "pole": -1000,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 1,
+      "initial": 0,
+      "final": 0.02,
+      "multiple": 1
+    },
+    "expected": {
+      "tau": 0.001,
+      "time": 0.001,
+      "value": 0.012642411176571153,
+      "pole": -1000,
+      "fraction": 0.6321205588285577
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 1,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 0
+    },
+    "expected": {
+      "tau": 0.001,
+      "time": 0,
+      "value": 0,
+      "pole": -1000,
+      "fraction": 0
+    }
+  },
+  {
+    "id": "rl_step",
+    "parameters": {
+      "resistance": 1000,
+      "storage": 1,
+      "initial": 0,
+      "final": 0.01,
+      "multiple": 5
+    },
+    "expected": {
+      "tau": 0.001,
+      "time": 0.005,
+      "value": 0.009932620530009146,
+      "pole": -1000,
+      "fraction": 0.9932620530009145
+    }
+  },
+  {
+    "id": "three_wye",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 10,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 13.85640646055102,
+      "phaseCurrent": 1.2393546707863734,
+      "lineCurrent": 1.2393546707863734,
+      "power": 46.08,
+      "reactive": 23.04,
+      "apparent": 51.519006201595154,
+      "pf": 0.8944271909999159,
+      "neutral": 0,
+      "lineAngle": -26.56505117707799,
+      "branchAngle": -26.56505117707799
+    }
+  },
+  {
+    "id": "three_wye",
+    "parameters": {
+      "lineVoltage": 12,
+      "resistance": 10,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 6.92820323027551,
+      "phaseCurrent": 0.6196773353931867,
+      "lineCurrent": 0.6196773353931867,
+      "power": 11.52,
+      "reactive": 5.76,
+      "apparent": 12.879751550398788,
+      "pf": 0.8944271909999159,
+      "neutral": 0,
+      "lineAngle": -26.56505117707799,
+      "branchAngle": -26.56505117707799
+    }
+  },
+  {
+    "id": "three_wye",
+    "parameters": {
+      "lineVoltage": 240,
+      "resistance": 10,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 138.5640646055102,
+      "phaseCurrent": 12.393546707863734,
+      "lineCurrent": 12.393546707863734,
+      "power": 4608,
+      "reactive": 2304,
+      "apparent": 5151.900620159515,
+      "pf": 0.8944271909999159,
+      "neutral": 0,
+      "lineAngle": -26.56505117707799,
+      "branchAngle": -26.56505117707799
+    }
+  },
+  {
+    "id": "three_wye",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 1,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 13.85640646055102,
+      "phaseCurrent": 2.7174648819470297,
+      "lineCurrent": 2.7174648819470297,
+      "power": 22.15384615384615,
+      "reactive": 110.76923076923075,
+      "apparent": 112.962893839594,
+      "pf": 0.19611613513818402,
+      "neutral": 0,
+      "lineAngle": -78.69006752597979,
+      "branchAngle": -78.69006752597979
+    }
+  },
+  {
+    "id": "three_wye",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 100,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 13.85640646055102,
+      "phaseCurrent": 0.13839118360917407,
+      "lineCurrent": 0.13839118360917407,
+      "power": 5.745635910224439,
+      "reactive": 0.28728179551122196,
+      "apparent": 5.752813471936386,
+      "pf": 0.9987523388778446,
+      "neutral": 0,
+      "lineAngle": -2.8624052261117474,
+      "branchAngle": -2.8624052261117474
+    }
+  },
+  {
+    "id": "three_wye",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 10,
+      "reactance": -50
+    },
+    "expected": {
+      "phaseVoltage": 13.85640646055102,
+      "phaseCurrent": 0.271746488194703,
+      "lineCurrent": 0.271746488194703,
+      "power": 2.2153846153846155,
+      "reactive": -11.076923076923078,
+      "apparent": 11.296289383959401,
+      "pf": 0.19611613513818404,
+      "neutral": 0,
+      "lineAngle": 78.69006752597979,
+      "branchAngle": 78.69006752597979
+    }
+  },
+  {
+    "id": "three_wye",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 10,
+      "reactance": 50
+    },
+    "expected": {
+      "phaseVoltage": 13.85640646055102,
+      "phaseCurrent": 0.271746488194703,
+      "lineCurrent": 0.271746488194703,
+      "power": 2.2153846153846155,
+      "reactive": 11.076923076923078,
+      "apparent": 11.296289383959401,
+      "pf": 0.19611613513818404,
+      "neutral": 0,
+      "lineAngle": -78.69006752597979,
+      "branchAngle": -78.69006752597979
+    }
+  },
+  {
+    "id": "three_delta",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 10,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 24,
+      "phaseCurrent": 2.146625258399798,
+      "lineCurrent": 3.7180640123591195,
+      "power": 138.23999999999995,
+      "reactive": 69.11999999999998,
+      "apparent": 154.55701860478544,
+      "pf": 0.8944271909999159,
+      "neutral": 0,
+      "lineAngle": -26.56505117707799,
+      "branchAngle": 3.43494882292201
+    }
+  },
+  {
+    "id": "three_delta",
+    "parameters": {
+      "lineVoltage": 12,
+      "resistance": 10,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 12,
+      "phaseCurrent": 1.073312629199899,
+      "lineCurrent": 1.8590320061795598,
+      "power": 34.55999999999999,
+      "reactive": 17.279999999999994,
+      "apparent": 38.63925465119636,
+      "pf": 0.8944271909999159,
+      "neutral": 0,
+      "lineAngle": -26.56505117707799,
+      "branchAngle": 3.43494882292201
+    }
+  },
+  {
+    "id": "three_delta",
+    "parameters": {
+      "lineVoltage": 240,
+      "resistance": 10,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 240,
+      "phaseCurrent": 21.46625258399798,
+      "lineCurrent": 37.1806401235912,
+      "power": 13823.999999999998,
+      "reactive": 6911.999999999999,
+      "apparent": 15455.701860478544,
+      "pf": 0.8944271909999159,
+      "neutral": 0,
+      "lineAngle": -26.56505117707799,
+      "branchAngle": 3.43494882292201
+    }
+  },
+  {
+    "id": "three_delta",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 1,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 24,
+      "phaseCurrent": 4.706787243316416,
+      "lineCurrent": 8.152394645841088,
+      "power": 66.46153846153844,
+      "reactive": 332.3076923076922,
+      "apparent": 338.888681518782,
+      "pf": 0.19611613513818402,
+      "neutral": 0,
+      "lineAngle": -78.69006752597979,
+      "branchAngle": -48.690067525979785
+    }
+  },
+  {
+    "id": "three_delta",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 100,
+      "reactance": 5
+    },
+    "expected": {
+      "phaseVoltage": 24,
+      "phaseCurrent": 0.23970056133068274,
+      "lineCurrent": 0.4151735508275222,
+      "power": 17.236907730673316,
+      "reactive": 0.8618453865336659,
+      "apparent": 17.258440415809158,
+      "pf": 0.9987523388778446,
+      "neutral": 0,
+      "lineAngle": -2.8624052261117474,
+      "branchAngle": 27.137594773888253
+    }
+  },
+  {
+    "id": "three_delta",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 10,
+      "reactance": -50
+    },
+    "expected": {
+      "phaseVoltage": 24,
+      "phaseCurrent": 0.47067872433164165,
+      "lineCurrent": 0.8152394645841089,
+      "power": 6.646153846153845,
+      "reactive": -33.230769230769226,
+      "apparent": 33.8888681518782,
+      "pf": 0.19611613513818404,
+      "neutral": 0,
+      "lineAngle": 78.69006752597979,
+      "branchAngle": 108.69006752597979
+    }
+  },
+  {
+    "id": "three_delta",
+    "parameters": {
+      "lineVoltage": 24,
+      "resistance": 10,
+      "reactance": 50
+    },
+    "expected": {
+      "phaseVoltage": 24,
+      "phaseCurrent": 0.47067872433164165,
+      "lineCurrent": 0.8152394645841089,
+      "power": 6.646153846153845,
+      "reactive": 33.230769230769226,
+      "apparent": 33.8888681518782,
+      "pf": 0.19611613513818404,
+      "neutral": 0,
+      "lineAngle": -78.69006752597979,
+      "branchAngle": -48.690067525979785
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": -13.22751322751323,
+      "vbe": 0.0001984126984126984,
+      "output": -0.01322751322751323,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.0001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.004,
+      "rpi": 25000,
+      "inputR": 35100,
+      "gain": -4.748338081671416,
+      "vbe": 0.0007122507122507123,
+      "output": -0.004748338081671416,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.005,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.19999999999999998,
+      "rpi": 500.00000000000006,
+      "inputR": 10600,
+      "gain": -15.723270440251573,
+      "vbe": 0.00004716981132075473,
+      "output": -0.015723270440251572,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 50,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 1250,
+      "inputR": 6350,
+      "gain": -13.123359580052496,
+      "vbe": 0.0001968503937007874,
+      "output": -0.013123359580052497,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 300,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 7500,
+      "inputR": 37600,
+      "gain": -13.297872340425531,
+      "vbe": 0.00019946808510638297,
+      "output": -0.013297872340425532,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 100,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": -0.7857928650007858,
+      "vbe": 0.0001984126984126984,
+      "output": -0.0007857928650007858,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 10000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": -39.682539682539684,
+      "vbe": 0.0001984126984126984,
+      "output": -0.03968253968253969,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 1000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": -5.29100529100529,
+      "vbe": 0.0001984126984126984,
+      "output": -0.005291005291005291,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 100000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": -15.56178026766262,
+      "vbe": 0.0001984126984126984,
+      "output": -0.01556178026766262,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 10,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 3510,
+      "gain": -47.48338081671415,
+      "vbe": 0.0007122507122507123,
+      "output": -0.04748338081671415,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 1000,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 103500,
+      "gain": -1.6103059581320454,
+      "vbe": 0.000024154589371980676,
+      "output": -0.0016103059581320453,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.0001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": -13.22751322751323,
+      "vbe": 0.00001984126984126984,
+      "output": -0.0013227513227513231,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_ce",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.01
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": -13.22751322751323,
+      "vbe": 0.001984126984126984,
+      "output": -0.1322751322751323,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": 0.8015873015873016,
+      "vbe": 0.0001984126984126984,
+      "output": 0.0008015873015873017,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.0001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.004,
+      "rpi": 25000,
+      "inputR": 35100,
+      "gain": 0.28774928774928776,
+      "vbe": 0.0007122507122507123,
+      "output": 0.0002877492877492878,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.005,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.19999999999999998,
+      "rpi": 500.00000000000006,
+      "inputR": 10600,
+      "gain": 0.9528301886792453,
+      "vbe": 0.00004716981132075473,
+      "output": 0.0009528301886792453,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 50,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 1250,
+      "inputR": 6350,
+      "gain": 0.8031496062992126,
+      "vbe": 0.0001968503937007874,
+      "output": 0.0008031496062992126,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 300,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 7500,
+      "inputR": 37600,
+      "gain": 0.800531914893617,
+      "vbe": 0.00019946808510638297,
+      "output": 0.000800531914893617,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 10,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 3510,
+      "gain": 0.28774928774928776,
+      "vbe": 0.0007122507122507123,
+      "output": 0.0002877492877492878,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 1000,
+      "signal": 0.001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 103500,
+      "gain": 0.9758454106280193,
+      "vbe": 0.000024154589371980676,
+      "output": 0.0009758454106280194,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.0001
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": 0.8015873015873016,
+      "vbe": 0.00001984126984126984,
+      "output": 0.00008015873015873016,
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_follower",
+    "parameters": {
+      "bias": 0.001,
+      "beta": 100,
+      "collectorR": 2000,
+      "load": 10000,
+      "emitterR": 100,
+      "signal": 0.01
+    },
+    "expected": {
+      "valid": true,
+      "gm": 0.04,
+      "rpi": 2500,
+      "inputR": 12600,
+      "gain": 0.8015873015873016,
+      "vbe": 0.001984126984126984,
+      "output": 0.008015873015873016,
+      "warning": null
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "r3": 1000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 6,
+      "vb": 6,
+      "difference": 0,
+      "leftRatio": 1,
+      "rightRatio": 1,
+      "balanced": true
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 1,
+      "r1": 1000,
+      "r2": 1000,
+      "r3": 1000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 0.5,
+      "vb": 0.5,
+      "difference": 0,
+      "leftRatio": 1,
+      "rightRatio": 1,
+      "balanced": true
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 24,
+      "r1": 1000,
+      "r2": 1000,
+      "r3": 1000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 12,
+      "vb": 12,
+      "difference": 0,
+      "leftRatio": 1,
+      "rightRatio": 1,
+      "balanced": true
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 100,
+      "r2": 1000,
+      "r3": 1000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 10.909090909090908,
+      "vb": 6,
+      "difference": 4.909090909090908,
+      "leftRatio": 0.1,
+      "rightRatio": 1,
+      "balanced": false
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 10000,
+      "r2": 1000,
+      "r3": 1000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 1.0909090909090908,
+      "vb": 6,
+      "difference": -4.909090909090909,
+      "leftRatio": 10,
+      "rightRatio": 1,
+      "balanced": false
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 100,
+      "r3": 1000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 1.0909090909090908,
+      "vb": 6,
+      "difference": -4.909090909090909,
+      "leftRatio": 10,
+      "rightRatio": 1,
+      "balanced": false
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 10000,
+      "r3": 1000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 10.909090909090908,
+      "vb": 6,
+      "difference": 4.909090909090908,
+      "leftRatio": 0.1,
+      "rightRatio": 1,
+      "balanced": false
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "r3": 100,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 6,
+      "vb": 10.909090909090908,
+      "difference": -4.909090909090908,
+      "leftRatio": 1,
+      "rightRatio": 0.1,
+      "balanced": false
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "r3": 10000,
+      "r4": 1000
+    },
+    "expected": {
+      "va": 6,
+      "vb": 1.0909090909090908,
+      "difference": 4.909090909090909,
+      "leftRatio": 1,
+      "rightRatio": 10,
+      "balanced": false
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "r3": 1000,
+      "r4": 100
+    },
+    "expected": {
+      "va": 6,
+      "vb": 1.0909090909090908,
+      "difference": 4.909090909090909,
+      "leftRatio": 1,
+      "rightRatio": 10,
+      "balanced": false
+    }
+  },
+  {
+    "id": "bridge",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "r3": 1000,
+      "r4": 10000
+    },
+    "expected": {
+      "va": 6,
+      "vb": 10.909090909090908,
+      "difference": -4.909090909090908,
+      "leftRatio": 1,
+      "rightRatio": 0.1,
+      "balanced": false
+    }
+  },
+  {
+    "id": "delta_wye",
+    "parameters": {
+      "ab": 300,
+      "bc": 300,
+      "ca": 300
+    },
+    "expected": {
+      "ra": 100,
+      "rb": 100,
+      "rc": 100,
+      "terminalAB": 200,
+      "terminalBC": 200,
+      "terminalCA": 200
+    }
+  },
+  {
+    "id": "delta_wye",
+    "parameters": {
+      "ab": 100,
+      "bc": 300,
+      "ca": 300
+    },
+    "expected": {
+      "ra": 42.857142857142854,
+      "rb": 42.857142857142854,
+      "rc": 128.57142857142858,
+      "terminalAB": 85.71428571428571,
+      "terminalBC": 171.42857142857142,
+      "terminalCA": 171.42857142857142
+    }
+  },
+  {
+    "id": "delta_wye",
+    "parameters": {
+      "ab": 10000,
+      "bc": 300,
+      "ca": 300
+    },
+    "expected": {
+      "ra": 283.0188679245283,
+      "rb": 283.0188679245283,
+      "rc": 8.49056603773585,
+      "terminalAB": 566.0377358490566,
+      "terminalBC": 291.50943396226415,
+      "terminalCA": 291.50943396226415
+    }
+  },
+  {
+    "id": "delta_wye",
+    "parameters": {
+      "ab": 300,
+      "bc": 100,
+      "ca": 300
+    },
+    "expected": {
+      "ra": 128.57142857142858,
+      "rb": 42.857142857142854,
+      "rc": 42.857142857142854,
+      "terminalAB": 171.42857142857142,
+      "terminalBC": 85.71428571428571,
+      "terminalCA": 171.42857142857142
+    }
+  },
+  {
+    "id": "delta_wye",
+    "parameters": {
+      "ab": 300,
+      "bc": 10000,
+      "ca": 300
+    },
+    "expected": {
+      "ra": 8.49056603773585,
+      "rb": 283.0188679245283,
+      "rc": 283.0188679245283,
+      "terminalAB": 291.50943396226415,
+      "terminalBC": 566.0377358490566,
+      "terminalCA": 291.50943396226415
+    }
+  },
+  {
+    "id": "delta_wye",
+    "parameters": {
+      "ab": 300,
+      "bc": 300,
+      "ca": 100
+    },
+    "expected": {
+      "ra": 42.857142857142854,
+      "rb": 128.57142857142858,
+      "rc": 42.857142857142854,
+      "terminalAB": 171.42857142857142,
+      "terminalBC": 171.42857142857142,
+      "terminalCA": 85.71428571428571
+    }
+  },
+  {
+    "id": "delta_wye",
+    "parameters": {
+      "ab": 300,
+      "bc": 300,
+      "ca": 10000
+    },
+    "expected": {
+      "ra": 283.0188679245283,
+      "rb": 8.49056603773585,
+      "rc": 283.0188679245283,
+      "terminalAB": 291.50943396226415,
+      "terminalBC": 291.50943396226415,
+      "terminalCA": 566.0377358490566
+    }
+  },
+  {
+    "id": "limiter",
+    "parameters": {
+      "source": 2,
+      "resistance": 1000,
+      "limit": 0.7
+    },
+    "expected": {
+      "output": 0.7,
+      "current": 0.0013,
+      "power": 0.0009099999999999999,
+      "clipping": true
+    }
+  },
+  {
+    "id": "limiter",
+    "parameters": {
+      "source": -5,
+      "resistance": 1000,
+      "limit": 0.7
+    },
+    "expected": {
+      "output": -0.7,
+      "current": -0.0043,
+      "power": 0.0030099999999999997,
+      "clipping": true
+    }
+  },
+  {
+    "id": "limiter",
+    "parameters": {
+      "source": 5,
+      "resistance": 1000,
+      "limit": 0.7
+    },
+    "expected": {
+      "output": 0.7,
+      "current": 0.0043,
+      "power": 0.0030099999999999997,
+      "clipping": true
+    }
+  },
+  {
+    "id": "limiter",
+    "parameters": {
+      "source": 2,
+      "resistance": 100,
+      "limit": 0.7
+    },
+    "expected": {
+      "output": 0.7,
+      "current": 0.013000000000000001,
+      "power": 0.0091,
+      "clipping": true
+    }
+  },
+  {
+    "id": "limiter",
+    "parameters": {
+      "source": 2,
+      "resistance": 10000,
+      "limit": 0.7
+    },
+    "expected": {
+      "output": 0.7,
+      "current": 0.00013000000000000002,
+      "power": 0.000091,
+      "clipping": true
+    }
+  },
+  {
+    "id": "limiter",
+    "parameters": {
+      "source": 2,
+      "resistance": 1000,
+      "limit": 0.1
+    },
+    "expected": {
+      "output": 0.1,
+      "current": 0.0019,
+      "power": 0.00019,
+      "clipping": true
+    }
+  },
+  {
+    "id": "limiter",
+    "parameters": {
+      "source": 2,
+      "resistance": 1000,
+      "limit": 2
+    },
+    "expected": {
+      "output": 2,
+      "current": 0,
+      "power": 0,
+      "clipping": false
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 1,
+      "resistance": 1000,
+      "saturation": 1e-12,
+      "ideality": 1.5
+    },
+    "expected": {
+      "current": 0.0002717370467349671,
+      "diodeVoltage": 0.728262953265033,
+      "dynamicR": 138.0010576863808,
+      "residual": -1.1102230246251565e-16
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 0,
+      "resistance": 1000,
+      "saturation": 1e-12,
+      "ideality": 1.5
+    },
+    "expected": {
+      "current": 0,
+      "diodeVoltage": 0,
+      "dynamicR": 37500000000.00001,
+      "residual": 0
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 5,
+      "resistance": 1000,
+      "saturation": 1e-12,
+      "ideality": 1.5
+    },
+    "expected": {
+      "current": 0.004169336645653929,
+      "diodeVoltage": 0.8306633543460723,
+      "dynamicR": 8.99423653642729,
+      "residual": -1.2212453270876722e-15
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 1,
+      "resistance": 100,
+      "saturation": 1e-12,
+      "ideality": 1.5
+    },
+    "expected": {
+      "current": 0.0019737916628841277,
+      "diodeVoltage": 0.8026208337115873,
+      "dynamicR": 18.998965638655903,
+      "residual": -1.1102230246251565e-16
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 1,
+      "resistance": 10000,
+      "saturation": 1e-12,
+      "ideality": 1.5
+    },
+    "expected": {
+      "current": 0.00003487292050757282,
+      "diodeVoltage": 0.651270794924272,
+      "dynamicR": 1075.3329052702595,
+      "residual": -2.220446049250313e-16
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 1,
+      "resistance": 1000,
+      "saturation": 1e-12,
+      "ideality": 1.5
+    },
+    "expected": {
+      "current": 0.0002717370467349671,
+      "diodeVoltage": 0.728262953265033,
+      "dynamicR": 138.0010576863808,
+      "residual": -1.1102230246251565e-16
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 1,
+      "resistance": 1000,
+      "saturation": 1e-9,
+      "ideality": 1.5
+    },
+    "expected": {
+      "current": 0.000507363094036292,
+      "diodeVoltage": 0.4926369059637081,
+      "dynamicR": 73.91141872431676,
+      "residual": -1.1102230246251565e-16
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 1,
+      "resistance": 1000,
+      "saturation": 1e-12,
+      "ideality": 1
+    },
+    "expected": {
+      "current": 0.0004992829135957344,
+      "diodeVoltage": 0.5007170864042658,
+      "dynamicR": 50.07181153042722,
+      "residual": -2.220446049250313e-16
+    }
+  },
+  {
+    "id": "diode_exp",
+    "parameters": {
+      "source": 1,
+      "resistance": 1000,
+      "saturation": 1e-12,
+      "ideality": 2
+    },
+    "expected": {
+      "current": 0.00008632088997092446,
+      "diodeVoltage": 0.9136791100290756,
+      "dynamicR": 579.2340583792346,
+      "residual": -1.1102230246251565e-16
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 1,
+      "resistance": 1000,
+      "capacitance": 0.000001,
+      "frequency": 100
+    },
+    "expected": {
+      "tau": 0.001,
+      "cutoff": 159.15494309189532,
+      "gain": 0.8467330159648304,
+      "gainDb": -1.445070116205287,
+      "phase": -32.14190763534206,
+      "output": 0.8467330159648304
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 0.1,
+      "resistance": 1000,
+      "capacitance": 0.000001,
+      "frequency": 100
+    },
+    "expected": {
+      "tau": 0.001,
+      "cutoff": 159.15494309189532,
+      "gain": 0.8467330159648304,
+      "gainDb": -1.445070116205287,
+      "phase": -32.14190763534206,
+      "output": 0.08467330159648305
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 5,
+      "resistance": 1000,
+      "capacitance": 0.000001,
+      "frequency": 100
+    },
+    "expected": {
+      "tau": 0.001,
+      "cutoff": 159.15494309189532,
+      "gain": 0.8467330159648304,
+      "gainDb": -1.445070116205287,
+      "phase": -32.14190763534206,
+      "output": 4.233665079824152
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 1,
+      "resistance": 100,
+      "capacitance": 0.000001,
+      "frequency": 100
+    },
+    "expected": {
+      "tau": 0.00009999999999999999,
+      "cutoff": 1591.5494309189535,
+      "gain": 0.9980319045036448,
+      "gainDb": -0.01711150434458287,
+      "phase": -3.5952737798681746,
+      "output": 0.9980319045036448
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 1,
+      "resistance": 10000,
+      "capacitance": 0.000001,
+      "frequency": 100
+    },
+    "expected": {
+      "tau": 0.01,
+      "cutoff": 15.915494309189533,
+      "gain": 0.15717672547758985,
+      "gainDb": -16.072235265805517,
+      "phase": -80.95693892096232,
+      "output": 0.15717672547758985
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 1,
+      "resistance": 1000,
+      "capacitance": 1e-7,
+      "frequency": 100
+    },
+    "expected": {
+      "tau": 0.00009999999999999999,
+      "cutoff": 1591.5494309189535,
+      "gain": 0.9980319045036448,
+      "gainDb": -0.01711150434458287,
+      "phase": -3.5952737798681746,
+      "output": 0.9980319045036448
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 1,
+      "resistance": 1000,
+      "capacitance": 0.00001,
+      "frequency": 100
+    },
+    "expected": {
+      "tau": 0.01,
+      "cutoff": 15.915494309189533,
+      "gain": 0.15717672547758985,
+      "gainDb": -16.072235265805517,
+      "phase": -80.95693892096232,
+      "output": 0.15717672547758985
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 1,
+      "resistance": 1000,
+      "capacitance": 0.000001,
+      "frequency": 1
+    },
+    "expected": {
+      "tau": 0.001,
+      "cutoff": 159.15494309189532,
+      "gain": 0.9999802613756332,
+      "gainDb": -0.0001714492049482957,
+      "phase": -0.35999526270209964,
+      "output": 0.9999802613756332
+    }
+  },
+  {
+    "id": "rc_frequency",
+    "parameters": {
+      "input": 1,
+      "resistance": 1000,
+      "capacitance": 0.000001,
+      "frequency": 10000
+    },
+    "expected": {
+      "tau": 0.001,
+      "cutoff": 159.15494309189532,
+      "gain": 0.015913478971147695,
+      "gainDb": -35.964697308632864,
+      "phase": -89.08818633038616,
+      "output": 0.015913478971147695
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.999500037496876,
+      "phase": -0.5729386976834859,
+      "requiredSlew": 6282.871171474209,
+      "output": 0.9999500037496877,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 1,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 1000000,
+      "gain": 0.999999500000375,
+      "phase": -0.057295760414500616,
+      "requiredSlew": 628.3182165589288,
+      "output": 0.0999999500000375,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 100,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 10000,
+      "gain": 99.50371902099891,
+      "phase": -5.710593137499643,
+      "requiredSlew": 62520.03053624663,
+      "output": 9.950371902099892,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 100000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 10000,
+      "gain": 9.950371902099892,
+      "phase": -5.710593137499643,
+      "requiredSlew": 6252.003053624663,
+      "output": 0.9950371902099893,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 10000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 1000000,
+      "gain": 9.99999500000375,
+      "phase": -0.057295760414500616,
+      "requiredSlew": 6283.182165589289,
+      "output": 0.9999995000003751,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 100,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.99999500000375,
+      "phase": -0.057295760414500616,
+      "requiredSlew": 628.318216558929,
+      "output": 0.9999995000003751,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": false,
+      "cutoff": 100000,
+      "gain": 0.9950371902099892,
+      "phase": -84.28940686250037,
+      "requiredSlew": 625200.3053624663,
+      "output": null,
+      "warning": "The small-signal sine response exceeds the output rail or slew-rate limit. A waveform amplitude is not predicted under clipping or slew limitation."
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 10000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.999500037496876,
+      "phase": -0.5729386976834859,
+      "requiredSlew": 6282.871171474209,
+      "output": 0.9999500037496877,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 1000000,
+      "rail": 12,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.999500037496876,
+      "phase": -0.5729386976834859,
+      "requiredSlew": 6282.871171474209,
+      "output": 0.9999500037496877,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 3,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.999500037496876,
+      "phase": -0.5729386976834859,
+      "requiredSlew": 6282.871171474209,
+      "output": 0.9999500037496877,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 15,
+      "input": 0.1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.999500037496876,
+      "phase": -0.5729386976834859,
+      "requiredSlew": 6282.871171474209,
+      "output": 0.9999500037496877,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 0.01
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.999500037496876,
+      "phase": -0.5729386976834859,
+      "requiredSlew": 628.2871171474209,
+      "output": 0.09999500037496876,
+      "warning": null
+    }
+  },
+  {
+    "id": "amp_limits",
+    "parameters": {
+      "gain": 10,
+      "gbw": 1000000,
+      "frequency": 1000,
+      "slew": 500000,
+      "rail": 12,
+      "input": 1
+    },
+    "expected": {
+      "valid": true,
+      "cutoff": 100000,
+      "gain": 9.999500037496876,
+      "phase": -0.5729386976834859,
+      "requiredSlew": 62828.71171474209,
+      "output": 9.999500037496876,
+      "warning": null
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 100,
+      "sourceX": 50,
+      "loadR": 100,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.06,
+      "power": 0.36,
+      "maxPower": 0.36,
+      "matched": true
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 1,
+      "sourceR": 100,
+      "sourceX": 50,
+      "loadR": 100,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.005,
+      "power": 0.0025,
+      "maxPower": 0.0025,
+      "matched": true
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 24,
+      "sourceR": 100,
+      "sourceX": 50,
+      "loadR": 100,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.12,
+      "power": 1.44,
+      "maxPower": 1.44,
+      "matched": true
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 10,
+      "sourceX": 50,
+      "loadR": 100,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.10909090909090909,
+      "power": 1.1900826446280992,
+      "maxPower": 3.6,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 1000,
+      "sourceX": 50,
+      "loadR": 100,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.01090909090909091,
+      "power": 0.011900826446280995,
+      "maxPower": 0.036,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 100,
+      "sourceX": -1000,
+      "loadR": 100,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.01122672647339971,
+      "power": 0.012603938730853387,
+      "maxPower": 0.36,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 100,
+      "sourceX": 1000,
+      "loadR": 100,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.012360628862990514,
+      "power": 0.015278514588859418,
+      "maxPower": 0.36,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 100,
+      "sourceX": 50,
+      "loadR": 10,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.10909090909090909,
+      "power": 0.1190082644628099,
+      "maxPower": 0.36,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 100,
+      "sourceX": 50,
+      "loadR": 1000,
+      "loadX": -50
+    },
+    "expected": {
+      "current": 0.01090909090909091,
+      "power": 0.11900826446280993,
+      "maxPower": 0.36,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 100,
+      "sourceX": 50,
+      "loadR": 100,
+      "loadX": -1000
+    },
+    "expected": {
+      "current": 0.012360628862990514,
+      "power": 0.015278514588859418,
+      "maxPower": 0.36,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_match",
+    "parameters": {
+      "voltage": 12,
+      "sourceR": 100,
+      "sourceX": 50,
+      "loadR": 100,
+      "loadX": 1000
+    },
+    "expected": {
+      "current": 0.01122672647339971,
+      "power": 0.012603938730853387,
+      "maxPower": 0.36,
+      "matched": false
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 0.04980573385547587,
+      "vaAngle": -89.52438481353566,
+      "vb": 3.7697812975754523,
+      "vbAngle": 90.47561518646437,
+      "current": 0.011999689919603145,
+      "kclA": 2.710505431213761e-20,
+      "kclB": 2.710505431213761e-20,
+      "power": 0.14399503877775022,
+      "dissipated": 0.1439950387777502
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 1,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 0.004150477821289657,
+      "vaAngle": -89.52438481353566,
+      "vb": 0.314148441464621,
+      "vbAngle": 90.47561518646437,
+      "current": 0.0009999741599669289,
+      "kclA": 0,
+      "kclB": 1.6941175925080484e-21,
+      "power": 0.00099996554706771,
+      "dissipated": 0.0009999655470677102
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 24,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 0.09961146771095174,
+      "vaAngle": -89.52438481353566,
+      "vb": 7.539562595150905,
+      "vbAngle": 90.47561518646437,
+      "current": 0.02399937983920629,
+      "kclA": 5.421010862427522e-20,
+      "kclB": 5.421010862427522e-20,
+      "power": 0.5759801551110009,
+      "dissipated": 0.5759801551110008
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 100,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 0.4975561795697656,
+      "vaAngle": -87.38587180308846,
+      "vb": 37.659880400075174,
+      "vbAngle": 92.61412819691155,
+      "current": 0.11987615501750394,
+      "kclA": 4.16423974613979e-17,
+      "kclB": 4.338925755574552e-19,
+      "power": 1.4372768163298915,
+      "dissipated": 1.4372768163298917
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 10000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 0.0049806930776240075,
+      "vaAngle": -89.73840745647937,
+      "vb": 0.3769871892154878,
+      "vbAngle": 90.26159254352066,
+      "current": 0.0011999978293589775,
+      "kclA": 2.168470518410302e-19,
+      "kclB": 3.388157638312737e-21,
+      "power": 0.014399972711966112,
+      "dissipated": 0.014399972711966112
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 100,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 0.04975561795697656,
+      "vaAngle": -87.38587180308846,
+      "vb": 3.765988040007517,
+      "vbAngle": 92.61412819691155,
+      "current": 0.011997833635624228,
+      "kclA": 1.7381083054899885e-18,
+      "kclB": 0,
+      "power": 0.1439727681632989,
+      "dissipated": 0.14397276816329888
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 10000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 0.04980693077624009,
+      "vaAngle": -89.73840745647937,
+      "vb": 3.7698718921548786,
+      "vbAngle": 90.26159254352066,
+      "current": 0.01199987596284128,
+      "kclA": 1.7347764147282416e-18,
+      "kclB": 2.7105261106501894e-20,
+      "power": 0.14399727119661132,
+      "dissipated": 0.1439972711966113
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.01,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 2.9860849764545696,
+      "vaAngle": -60.153316842963555,
+      "vb": 0.32698710828690775,
+      "vbAngle": 119.84668315703644,
+      "current": 0.010828198813291938,
+      "kclA": 1.788112030672749e-18,
+      "kclB": 0,
+      "power": 0.12616659302678462,
+      "dissipated": 0.12616659302678462
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 1,
+      "capacitance": 0.000001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 5.908065060706239,
+      "vaAngle": 10.042883057241607,
+      "vb": 6.574167492510368,
+      "vbAngle": 10.042883057241607,
+      "current": 0.006267719020136958,
+      "kclA": 1.734723475976807e-18,
+      "kclB": 3.496446946337351e-18,
+      "power": 0.07418953447692439,
+      "dissipated": 0.07418953447692439
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 1e-7,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 5.9109035826486895,
+      "vaAngle": -9.886236885568678,
+      "vb": 0.647265327374525,
+      "vbAngle": 170.11376311443132,
+      "current": 0.00625968501682734,
+      "kclA": 3.4732565087124975e-18,
+      "kclB": 0,
+      "power": 0.07412243767326179,
+      "dissipated": 0.0741224376732618
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.00001,
+      "frequency": 500
+    },
+    "expected": {
+      "va": 2.9501225561230164,
+      "vaAngle": 60.54847027969503,
+      "vb": 3.282732943544657,
+      "vbAngle": 60.548470279695024,
+      "current": 0.010857731379600557,
+      "kclA": 3.469446951953614e-18,
+      "kclB": 6.938893903907228e-18,
+      "power": 0.1265935538077084,
+      "dissipated": 0.1265935538077084
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 10
+    },
+    "expected": {
+      "va": 5.997038972840008,
+      "vaAngle": -1.800118365120251,
+      "vb": 0.00236847112451522,
+      "vbAngle": 178.19988163487977,
+      "current": 0.006008874326753242,
+      "kclA": 1.73614428950089e-18,
+      "kclB": 0,
+      "power": 0.07207104711647615,
+      "dissipated": 0.07207104711647616
+    }
+  },
+  {
+    "id": "ac_nodal",
+    "parameters": {
+      "voltage": 12,
+      "r1": 1000,
+      "r2": 1000,
+      "inductance": 0.1,
+      "capacitance": 0.000001,
+      "frequency": 2000
+    },
+    "expected": {
+      "va": 5.522408199220922,
+      "vaAngle": 23.015170316498182,
+      "vb": 5.895761668419277,
+      "vbAngle": 23.015170316498182,
+      "current": 0.007246310995501958,
+      "kclA": 1.4304896245381992e-17,
+      "kclB": 1.4304896245381992e-17,
+      "power": 0.08300601536235505,
+      "dissipated": 0.08300601536235505
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.1639344262295084,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.000012298581462608458,
+      "current": 0.0012298581462608458,
+      "vce": 8.298126979754855,
+      "emitterVoltage": 1.2421567277234544,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 3,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 0.5409836065573771,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0,
+      "current": 0,
+      "vce": 3,
+      "emitterVoltage": 0,
+      "mode": "Cutoff",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 15,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.7049180327868854,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.000016843409998622778,
+      "current": 0.0016843409998622777,
+      "vce": 9.930133590414544,
+      "emitterVoltage": 1.7011844098609006,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 10000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 8.25,
+      "rth": 6875,
+      "baseCurrent": 0.00047955801104972374,
+      "current": 0.0037734806629834256,
+      "vce": 0.2,
+      "emitterVoltage": 4.253038674033149,
+      "mode": "Saturation approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 200000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 1.1891891891891893,
+      "rth": 19819.81981981982,
+      "baseCurrent": 0.0000040489150697188885,
+      "current": 0.00040489150697188884,
+      "vce": 10.781276564014615,
+      "emitterVoltage": 0.4089404220416077,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 10000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 1.0909090909090908,
+      "rth": 9090.90909090909,
+      "baseCurrent": 0.000003550784475639967,
+      "current": 0.0003550784475639967,
+      "vce": 10.931213872832371,
+      "emitterVoltage": 0.35862923203963665,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 100000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 6,
+      "rth": 50000,
+      "baseCurrent": 0.00003509933774834437,
+      "current": 0.0035099337748344373,
+      "vce": 1.435099337748344,
+      "emitterVoltage": 3.5450331125827814,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 100,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.1639344262295084,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.000012298581462608458,
+      "current": 0.0012298581462608458,
+      "vce": 10.634857457650462,
+      "emitterVoltage": 1.2421567277234544,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 10000,
+      "emitterR": 1000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.1639344262295084,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.000020653029110936284,
+      "current": 0.0010708497246262787,
+      "vce": 0.2,
+      "emitterVoltage": 1.091502753737215,
+      "mode": "Saturation approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 100,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.1639344262295084,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.000052036594604044056,
+      "current": 0.005203659460404406,
+      "vce": 1.0671114736903426,
+      "emitterVoltage": 0.525569605500845,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 5000,
+      "beta": 100
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.1639344262295084,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.000002798934336310924,
+      "current": 0.0002798934336310924,
+      "vce": 10.026751292900798,
+      "emitterVoltage": 1.4134618398370167,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 50
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.1639344262295084,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.00002120636428401805,
+      "current": 0.0010603182142009024,
+      "vce": 8.797838993113274,
+      "emitterVoltage": 1.0815245784849206,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "bjt_divider",
+    "parameters": {
+      "supply": 12,
+      "top": 100000,
+      "bottom": 22000,
+      "collectorR": 2000,
+      "emitterR": 1000,
+      "beta": 300
+    },
+    "expected": {
+      "valid": true,
+      "vth": 2.1639344262295084,
+      "rth": 18032.786885245903,
+      "baseCurrent": 0.000004588664508504189,
+      "current": 0.0013765993525512567,
+      "vce": 7.865613277837726,
+      "emitterVoltage": 1.381188017059761,
+      "mode": "Forward-active approximation",
+      "warning": null
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-8,
+      "gain": 3,
+      "amplitude": 0.1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 1591.5494309189535,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": -0.09899924966004454,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 1000,
+      "capacitance": 1e-8,
+      "gain": 3,
+      "amplitude": 0.1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 15915.494309189533,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": -0.09899924966004454,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 100000,
+      "capacitance": 1e-8,
+      "gain": 3,
+      "amplitude": 0.1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 159.15494309189532,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": -0.09899924966004454,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-9,
+      "gain": 3,
+      "amplitude": 0.1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 15915.494309189533,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": -0.09899924966004454,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-7,
+      "gain": 3,
+      "amplitude": 0.1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 159.15494309189532,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": -0.09899924966004454,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-8,
+      "gain": 1,
+      "amplitude": 0.1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 1591.5494309189535,
+      "loopGain": 0.3333333333333333,
+      "poleReal": -10000,
+      "value": 0.01991482734714558,
+      "mode": "Decaying",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-8,
+      "gain": 5,
+      "amplitude": 0.1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 1591.5494309189535,
+      "loopGain": 1.6666666666666667,
+      "poleReal": 10000,
+      "value": -4.017107384637534,
+      "mode": "Growing / unstable",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-8,
+      "gain": 3,
+      "amplitude": 0.01,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 1591.5494309189535,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": -0.009899924966004454,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-8,
+      "gain": 3,
+      "amplitude": 1,
+      "multiple": 3
+    },
+    "expected": {
+      "frequency": 1591.5494309189535,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": -0.9899924966004454,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-8,
+      "gain": 3,
+      "amplitude": 0.1,
+      "multiple": 0
+    },
+    "expected": {
+      "frequency": 1591.5494309189535,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": 0.1,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "wien",
+    "parameters": {
+      "resistance": 10000,
+      "capacitance": 1e-8,
+      "gain": 3,
+      "amplitude": 0.1,
+      "multiple": 6
+    },
+    "expected": {
+      "frequency": 1591.5494309189535,
+      "loopGain": 1,
+      "poleReal": 0,
+      "value": 0.09601702866503661,
+      "mode": "Marginal ideal oscillation",
+      "warning": "Ideal linear Wien network with characteristic (sRC)² + (3−A)sRC + 1. No amplitude stabilization, output rails or nonlinear steady-state amplitude is modelled."
+    }
+  },
+  {
+    "id": "diode_or",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 5
+    }
+  },
+  {
+    "id": "diode_or",
+    "parameters": {
+      "first": 0,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 0
+    }
+  },
+  {
+    "id": "diode_or",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 5
+    }
+  },
+  {
+    "id": "diode_or",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 5
+    }
+  },
+  {
+    "id": "diode_or",
+    "parameters": {
+      "first": 5,
+      "second": 5,
+      "drop": 0
+    },
+    "expected": {
+      "output": 5
+    }
+  },
+  {
+    "id": "diode_or",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 5
+    }
+  },
+  {
+    "id": "diode_or",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 1
+    },
+    "expected": {
+      "output": 4
+    }
+  },
+  {
+    "id": "diode_and",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 0
+    }
+  },
+  {
+    "id": "diode_and",
+    "parameters": {
+      "first": 0,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 0
+    }
+  },
+  {
+    "id": "diode_and",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 0
+    }
+  },
+  {
+    "id": "diode_and",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 0
+    }
+  },
+  {
+    "id": "diode_and",
+    "parameters": {
+      "first": 5,
+      "second": 5,
+      "drop": 0
+    },
+    "expected": {
+      "output": 5
+    }
+  },
+  {
+    "id": "diode_and",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 0
+    },
+    "expected": {
+      "output": 0
+    }
+  },
+  {
+    "id": "diode_and",
+    "parameters": {
+      "first": 5,
+      "second": 0,
+      "drop": 1
+    },
+    "expected": {
+      "output": 1
+    }
+  },
+  {
     "id": "programming",
     "parameters": {
       "signal": 1.5,

@@ -1,3 +1,4 @@
+import catalog from '../src/data/catalog.js';
 import {lessons} from '../src/data/lessons.js';
 import {build} from 'esbuild';
 import {mkdir,readFile,writeFile,cp,rm} from 'node:fs/promises';
@@ -19,5 +20,5 @@ const worker=(await readFile('public/sw.js','utf8')).replace('/* GENERATED_PRECA
 await writeFile('dist/sw.js',worker);
 await cp('public/manifest.webmanifest','dist/manifest.webmanifest');
 await cp('public/assets','dist/assets',{recursive:true});
-console.log(`Production build complete: ${curriculum.length} courses, ${Object.keys(lessons).length} interactive lessons. Static frontend in dist/.`);
+console.log(`Production build complete: ${catalog.length} course entries, ${Object.keys(lessons).length} interactive lessons. Static frontend in dist/.`);
 
