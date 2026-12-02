@@ -1,3 +1,11 @@
+# Circuits adventure gamification — 2 December 2026
+
+- Added an open mission path for all 46 circuits lessons with chapter progress, practice stars, 13 collectible badges, daily quests, study streaks and XP levels. All rewards derive from existing progress, attempts and sessions; no migration or second reward ledger is needed. Existing XP amounts and repeat-reward protection remain unchanged.
+- Daily quests count a completed lesson, two distinct correct checks, and a completed review of earlier-day practice. Local calendar days define streaks and reset boundaries; stored history bounds the available history. No artificial leaderboard, lost hearts, paid gate or new model call is introduced.
+- Each companion has distinct mission coaching. Completion celebrates actual XP earned during the visit and offers the next unfinished mission. Stars and badges explicitly describe practice/completion rather than claiming mastery.
+- 76 JavaScript and 17 Python tests (93 total), production build and launch artifacts pass. Tests cover duplicate-check handling, day boundaries, review evidence, earned chapter badges, existing progress, open mission routing, and offline update requests bypassing stale HTTP cache. Entry JS/CSS remains 695 KiB raw.
+- Browser checked guest onboarding, the adventure overview, 46 mission controls, companion mission coaching and dark theme. Course and lesson layouts at a 390-pixel viewport reported 375-pixel page width without horizontal overflow. Physical-device and screen-reader review remain pending.
+
 # Source-aligned Circuits and Electronics course — 2 December 2026
 
 - Inspected the supplied folder and archive inventories: 59 distinct PDFs, 818 pages. Main lecture text was extracted locally; representative Thévenin, op-amp and BJT pages were rendered and viewed. Twenty-two files were image-only or near-empty text extractions. Their detailed reconciliation, including the original exam solutions, remains pending; no claim of page-for-page conversion is made.
