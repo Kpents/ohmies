@@ -1,3 +1,12 @@
+# Spark Sprint short practice — 2 December 2026
+
+- Added a three-question practice flow on Home and the circuits course. Selection prioritises due reviews, then familiar topics, with early course foundations for new learners; within a topic, incorrect and unanswered checks precede previously correct checks. This is deterministic practice selection from existing records, not a trained recommendation model.
+- Reuses authored assessment question IDs and the existing evidence/XP mechanism. A new correct check earns the existing 15 XP; retrying a solved check cannot mint another reward. Sprints never mark a full lesson complete or create a completion session. Practice attempts contribute to streaks and the distinct-correct-check daily quest.
+- Includes hints, concept refreshers, companion coaching, unlimited retries, skip, an honest solved/skipped recap and direct links to full missions. Drafts survive in-app rerenders; submitted answers persist, while leaving or reloading starts a fresh sprint. No countdown, lives, new account requirement or paid service.
+- Tutor context identifies the active sprint lesson as independent assessment (step 5), sends no assessment keys or fabricated simulation, and retains hints-first behaviour. Prepared-guide regression checks verify it does not reveal the numerical answers.
+- 81 JavaScript and 17 Python tests (98 total), production build and launch artifacts pass. Entry JS/CSS is 702 KiB raw. Tests cover review prioritisation, wrong-answer retry, draft retention, skipped items, repeat XP protection, unchanged full-lesson completion and tutor assessment context.
+- Browser verified a wrong current answer, unit hint, corrected answer, +15 XP, two skipped checks and recap links. Question and recap layouts at a 390-pixel viewport reported 375-pixel page width without horizontal overflow. No hosted model request or sign-in email was sent. Physical-device and screen-reader review remain pending.
+
 # Circuits adventure gamification — 2 December 2026
 
 - Added an open mission path for all 46 circuits lessons with chapter progress, practice stars, 13 collectible badges, daily quests, study streaks and XP levels. All rewards derive from existing progress, attempts and sessions; no migration or second reward ledger is needed. Existing XP amounts and repeat-reward protection remain unchanged.

@@ -1,4 +1,4 @@
-const CACHE='ohmies-v2-17';
+const CACHE='ohmies-v2-18';
 const PRECACHE=/* GENERATED_PRECACHE */ [];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ohmies-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

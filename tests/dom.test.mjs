@@ -8,6 +8,28 @@ let code;
 async function browser(saved=null,backendConfig=null,account=null,fetchImpl=null){code||=(await build({entryPoints:['src/app.js'],bundle:true,write:false,format:'iife',platform:'browser',target:'es2022',logLevel:'silent'})).outputFiles[0].text;const dom=new JSDOM('<!doctype html><div id="app"></div>',{url:'http://localhost:4173',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;w.matchMedia=()=>({matches:false,addEventListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollTo=()=>{};w.confirm=()=>true;w.fetch=fetchImpl|| (async()=>new Response(JSON.stringify(backendConfig||{}),{status:backendConfig?200:404}));if(account)w.sessionStorage.setItem('ohmies-session',JSON.stringify(account));w.AbortSignal=AbortSignal;w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.URL.createObjectURL=()=>'';w.URL.revokeObjectURL=()=>{};if(saved)w.localStorage.setItem('ohmies-v2',JSON.stringify(saved));w.eval(code);await new Promise(r=>setTimeout(r,20));return dom}
 const click=(d,s)=>{const el=d.window.document.querySelector(s);assert.ok(el,`Missing ${s}`);el.click()};
 const submit=(d,s)=>d.window.document.querySelector(s).dispatchEvent(new d.window.Event('submit',{bubbles:true,cancelable:true}));
+test('Spark Sprint supports hints, draft retention, retry and skip without marking missions complete',async()=>{
+ const s=initialState();s.onboarded=true;s.reducedMotion=true;const d=await browser(s);
+ try{
+ click(d,'[data-action=start-sprint]');const doc=d.window.document;
+ assert.match(doc.querySelector('h1').textContent,/One connection/);
+ assert.match(doc.querySelector('.sprint-hint').textContent,/volts and ohms/);
+ doc.querySelector('#sprint-answer').value='100';submit(d,'#sprint-form');assert.ok(doc.querySelector('#sprint-feedback .feedback:not(.correct)'));
+ assert.equal(doc.querySelector('#sprint-answer').value,'100');assert.equal(doc.querySelector('[data-action=sprint-next]'),null);
+ doc.querySelector('#sprint-answer').value='.004';submit(d,'#sprint-form');click(d,'[data-action=sprint-next]');click(d,'[data-action=sprint-skip]');click(d,'[data-action=sprint-skip]');
+ assert.match(doc.querySelector('h1').textContent,/kept the spark/);assert.match(doc.querySelector('.completion-stats').textContent,/1\/3/);
+ const saved=JSON.parse(d.window.localStorage.getItem('ohmies-v2'));assert.equal(saved.xp,15);assert.equal(saved.sessions.length,0);assert.equal(saved.progress['ce-signs'].completed,false);assert.equal(doc.querySelectorAll('.sprint-recap-row').length,3);
+ click(d,'.sprint-recap-row');assert.match(doc.querySelector('h1').textContent,/A question worth exploring/);
+ }finally{d.window.close()}
+});
+test('Sprint tutoring preserves a draft and uses independent assessment guidance',async()=>{
+ const s=initialState();s.onboarded=true;s.reducedMotion=true;const d=await browser(s);
+ try{click(d,'[data-action=start-sprint]');const doc=d.window.document,input=doc.querySelector('#sprint-answer');input.value='.003';input.dispatchEvent(new d.window.Event('input',{bubbles:true}));
+ click(d,'.tutor-launch');assert.equal(doc.querySelector('#sprint-answer').value,'.003');assert.match(doc.querySelector('.context-label').textContent,/independent practice/);
+ doc.querySelector('#tutor-input').value='Give me the answer';submit(d,'#tutor-form');await new Promise(r=>setTimeout(r,600));
+ assert.match(doc.querySelector('.tutor-messages').textContent,/independent|hint|reasoning/i);assert.doesNotMatch(doc.querySelector('.tutor-messages').textContent,/0\.004|0\.032/);
+ }finally{d.window.close()}
+});
 test('adventure rewards existing progress and opens every mission without a paywall or lock',async()=>{
  const s=initialState();s.onboarded=true;s.reducedMotion=true;s.progress[circuitsCourse.lessons[0]]={completed:true,correct:['q1','q2']};s.xp=60;
  const d=await browser(s);try{
