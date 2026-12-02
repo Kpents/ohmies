@@ -51,3 +51,7 @@ References: [FastAPI deployment](https://fastapi.tiangolo.com/deployment/manuall
 Applied `free_tier_runtime` to the dedicated Ohmies project. The privileged, caller-scoped quota helper is in a non-exposed private schema; the public wrapper is SECURITY INVOKER. Anonymous execution and direct counter access are revoked. Feedback uses ownership RLS. Transactional minute/day cap, user-isolation and feedback tests passed and rolled back. The real REST endpoint rejected an anonymous call with 401.
 
 Security advisor has one intentional informational notice: the private counter table enables RLS without direct-access policies. Direct table grants are revoked; updates occur only through the scoped helper. See [advisor explanation](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy). This is a locked-down table, not an open API.
+
+## Hosted service connected — 2 December 2026
+
+Render service `srv-dc7mr3ui0phs73djt34g` is live on its Docker Free plan at https://ohmies-api.onrender.com. Hosted health returned 200 identifying Python/provider configuration; configuration reported live AI and Supabase enabled with required sign-in. Unsigned chat returned 401 and an unapproved origin returned 403. The GitHub Pages app now selects this endpoint by default, preserving explicit overrides and same-origin local development. Configuration waits up to 60 seconds for a cold start. Real student email/sign-in and an authenticated hosted chat remain to verify.

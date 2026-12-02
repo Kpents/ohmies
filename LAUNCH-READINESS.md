@@ -58,3 +58,7 @@ The user selected a $0 budget. The Render template now uses its free plan withou
 ## Real model key verified — 2 December 2026
 
 All five companions returned structured replies to synthetic questions using the user-provided Groq key. The smaller 20B model failed one arithmetic explanation, so the selected free preset is 120B. Its checked sample gave the correct current and power; prompt adherence and educational quality remain under review. The private key stays only in the ignored local environment. 60 regression checks pass. The public Python service and real student sign-in are still not deployed/verified.
+
+## Hosted service connected — 2 December 2026
+
+Render service `srv-dc7mr3ui0phs73djt34g` is live on its Docker Free plan at https://ohmies-api.onrender.com. Hosted health returned 200 identifying Python/provider configuration; configuration reported live AI and Supabase enabled with required sign-in. Unsigned chat returned 401 and an unapproved origin returned 403. The GitHub Pages app now selects this endpoint by default, preserving explicit overrides and same-origin local development. Configuration waits up to 60 seconds for a cold start. Real student email/sign-in and an authenticated hosted chat remain to verify.

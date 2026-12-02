@@ -1,3 +1,10 @@
+# Hosted connection — 2 December 2026
+
+- Render dashboard confirmed Docker Free and Live on commit 4062861. Runtime URL https://ohmies-api.onrender.com.
+- Public HTTP checks: Python health 200, live AI/auth configuration enabled, required auth true, unsigned chat 401, unapproved origin 403. No private configuration printed.
+- Frontend defaults to the hosted endpoint only for the published Ohmies path; custom settings and local same-origin operation are preserved. New tests cover route selection and unsigned question retention with a Profile sign-in route.
+- Real email OTP delivery and authenticated hosted chat have not yet been exercised. Local real-model samples do not prove that complete hosted user flow.
+
 # First real-model verification — 2 December 2026
 
 - Final regression/build/artifact checks: 44 JavaScript tests plus 16 Python tests, all 60 passing.
