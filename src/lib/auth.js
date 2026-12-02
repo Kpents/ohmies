@@ -1,5 +1,15 @@
 // Consume credentials only in app memory, remove them from the URL immediately,
 // and verify the user with Supabase before creating a browser session.
+export function emailFailure(status,body={}){
+  const emailLimit=body.code==='over_email_send_rate_limit'||/email.*rate.*limit/i.test(body.msg||body.error_description||'');
+  if(emailLimit)return {wait:3600000,message:'The email service has reached its sending limit. Allow about an hour before trying again; the exact reset time is set by the service. Your guest labs and notebook still work.'};
+  if(status===429)return {wait:60000,message:'Too many sign-in requests. Wait a minute before trying again.'};
+  return {wait:0,message:status>=500?'The sign-in service is unavailable. Please try later. Your guest progress is safe.':'The sign-in request could not be completed. Check your email address and try again.'};
+}
+export function resendLabel(until,now=Date.now()){
+  const seconds=Math.ceil((until-now)/1000);
+  return seconds>0?`Try again in ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`:'Email me a sign-in link';
+}
 export function captureAuthCallback(location,history){
   const url=new URL(location.href),hash=new URLSearchParams(url.hash.slice(1));
   const token=hash.get('access_token'),tokenHash=url.searchParams.get('token_hash');

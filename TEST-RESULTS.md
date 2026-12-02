@@ -1,3 +1,11 @@
+# Sign-in feedback and first-session polish — 2 December 2026
+
+- All 51 JavaScript and 16 Python tests passed (67 total), followed by production build and launch artifact checks.
+- Sign-in submissions block duplicates while pending, preserve the typed address, show persistent success/failure feedback, and keep a per-tab retry deadline across navigation and reload. Email-limit errors explain the approximate wait without claiming the server reset is known. These controls do not increase Supabase's sending allowance.
+- New students see a partner-specific first-discovery invitation in the workshop, with an explicit guest route into the full Ohm's law lesson. The invitation resumes a paused lesson and disappears after completion.
+- A synthetic local browser walkthrough verified all eight firefly questions, matching, partner selection and lesson entry. At a 390-pixel viewport the invitation and button fit; measured page width was 375 pixels. No real sign-in email or provider request was sent during this work.
+- Supabase Site URL and exact redirect allowlist were saved to https://kpents.github.io/ohmies/. Authenticated hosted chat remains unverified while the email sending limit blocks a fresh sign-in.
+
 # Email-link callback repair — 2 December 2026
 
 - All 48 JavaScript and 16 Python tests passed, followed by the production build and launch artifact checks.

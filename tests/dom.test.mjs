@@ -24,3 +24,28 @@ test('learning restore previews a valid backup and rejects invalid files without
 test('typing a valid numerical experiment value updates the solver before blur or asking the tutor',async()=>{const s=initialState();s.onboarded=true;s.reducedMotion=true;const d=await browser(s);try{click(d,'[data-action=open-lesson][data-lesson=ohm]');for(let i=0;i<2;i++)click(d,'[data-action=next-step]');click(d,'[data-action=prediction][data-index="1"]');click(d,'[data-action=check-prediction]');click(d,'[data-action=next-step]');const input=d.window.document.querySelector('#number-resistance');input.focus();input.value='6';input.dispatchEvent(new d.window.Event('input',{bubbles:true}));assert.match(d.window.document.querySelector('.metrics').textContent,/1 A/);assert.equal(d.window.document.querySelector('#range-resistance').value,'6');click(d,'[data-action=tutor]');assert.equal(d.window.document.querySelector('#number-resistance').value,'6');}finally{d.window.close()}});
 
 test('signed-out live tutoring keeps the draft and offers a route to Profile without submitting a question',async()=>{const s=initialState();s.onboarded=true;const d=await browser(s,{aiConfigured:true,requireAuth:true,authConfigured:false,model:'test-model'});try{click(d,'[data-action=tutor]');d.window.document.querySelector('#tutor-input').value='Why is current 2 A?';submit(d,'#tutor-form');await new Promise(r=>setTimeout(r,20));assert.match(d.window.document.querySelector('.error-state').textContent,/Sign in from Profile/);assert.equal(d.window.document.querySelector('#tutor-input').value,'Why is current 2 A?');assert.equal(d.window.document.querySelectorAll('.tutor-message.user').length,0);click(d,'.error-state [data-action=profile]');assert.equal(d.window.document.querySelector('.tutor-drawer'),null);assert.match(d.window.document.querySelector('h1').textContent,/Make yourself at home/);}finally{d.window.close()}});
+
+test('email request prevents duplicates, preserves address and explains the rate limit inline',async()=>{
+ const s=initialState();s.onboarded=true;
+ const d=await browser(s,{authConfigured:true,supabaseUrl:'https://project.supabase.co',supabaseAnonKey:'public'});
+ try{click(d,'[data-action=profile]');let calls=0,release;
+ d.window.fetch=()=>{calls++;return new Promise(resolve=>release=resolve)};
+ const doc=d.window.document;doc.querySelector('#account-email').value='synthetic@example.com';
+ submit(d,'#email-form');submit(d,'#email-form');assert.equal(calls,1);assert.equal(doc.querySelector('#email-form button').disabled,true);
+ release(new Response(JSON.stringify({code:'over_email_send_rate_limit'}),{status:429}));
+ await new Promise(r=>setTimeout(r,30));assert.match(doc.querySelector('#email-status').textContent,/sending limit/);
+ assert.equal(doc.querySelector('#account-email').value,'synthetic@example.com');
+ assert.ok(Number(d.window.sessionStorage.getItem('ohmies-email-until'))>Date.now());
+ click(d,'.navigation [data-action=home]');click(d,'[data-action=profile]');
+ assert.equal(doc.querySelector('#email-form button').disabled,true);submit(d,'#email-form');assert.equal(calls,1);
+ }finally{d.window.close()}
+});
+test('first workshop discovery opens the full guest lesson and disappears after completion',async()=>{
+ const s=initialState();s.onboarded=true;s.partner='arc';let d=await browser(s);
+ try{click(d,'[data-action=workshop]');assert.match(d.window.document.querySelector('.first-discovery').textContent,/give this idea a picture/);
+ click(d,'.first-discovery [data-action=open-lesson]');assert.match(d.window.document.querySelector('h1').textContent,/A question worth/);
+ assert.match(d.window.document.body.textContent,/No equipment|your place is saved/);
+ }finally{d.window.close()}
+ s.progress.ohm={completed:true};d=await browser(s);
+ try{click(d,'[data-action=workshop]');assert.equal(d.window.document.querySelector('.first-discovery'),null)}finally{d.window.close()}
+});
