@@ -1,3 +1,11 @@
+# Prepared tutoring modes — 2 December 2026
+
+- Fixed the local guide's Guide me and Challenge me behavior: previously these appended a hint/challenge to an already solved explanation. Prepared hints, challenges, teach-back, study goals and checking checklists are now separate responses; Explain and Lab partner retain grounded calculator results outside assessments.
+- Independent assessment help takes priority over all selected modes and excludes calculated results. Each companion has a distinct first-step lens. Free-form work is not graded by the local guide; that limit is explicit. Practice prompts are authored exercises, not actual exam papers.
+- Mode-specific starter questions update when the mode changes without losing the draft. Source labels remain unchanged and disclose prepared local material.
+- 52 JavaScript and 16 Python tests (68 total), production build and launch-artifact checks passed. New checks exercise all five companions and three labs, assessment behavior in every mode, distinct guided first steps, honest checking limits and draft preservation.
+- These changes affect prepared local tutoring only. They do not establish that a live model always obeys equivalent prompt instructions. No real model call or sign-in email was sent.
+
 # Tutor panel layout — 2 December 2026
 
 - Changed the fixed-height flex layout to a viewport-sized grid with a shrinking conversation row. The composer and sharing control stay visible; the reply area owns vertical scrolling. Display equations retain horizontal overflow without nested vertical scrollbars.

@@ -1,0 +1,65 @@
+import {voiceFor} from './personality.js';
+
+const lenses={
+  pip:'Start with one change you could make in the virtual lab.',
+  arc:'Sketch the known quantities and leave a blank for the unknown.',
+  nova:'Take just the first step; we can build from there.',
+  bram:'List the knowns, the unknown, and their SI units.',
+  rook:'Make a prediction you can defend before reaching for a number.'
+};
+const prompts={
+  ohm:{
+    hint:'Keep voltage and resistance separate. Choose the relationship connecting them to current before substituting any numbers.',
+    question:'Which quantity are you solving for, and how would you rearrange the relationship?',
+    challenge:'An ideal 8 V DC source is connected across a 4 Ω ohmic resistor. Find the current and resistor power, stating your assumptions.',
+    experiment:'Hold voltage fixed. Predict what changing only resistance will do to current, then test your prediction with the slider.',
+    teach:'Explain how resistance affects current when voltage stays fixed, and name the assumption that lets us use Ohm’s law.',
+    check:'Check the voltage across the resistor, the resistance in ohms, and the units of your current. Then check whether your power calculation uses that same current.'
+  },
+  nodal:{
+    hint:'Choose ground and label the unknown node voltages. For one node, express each outgoing branch current using the voltage difference across its resistor.',
+    question:'What outgoing-current equation would you write at node A?',
+    challenge:'Node A connects to a 10 V source through 1 kΩ and to ground through 2 kΩ. Write a KCL equation at A and use it to find the node voltage.',
+    experiment:'Keep the source fixed and change one resistor. Predict which node voltage will change, then compare the solver result and KCL residuals.',
+    teach:'Explain how a branch current follows from two node voltages, and why the signed currents at a node must balance.',
+    check:'Check your ground reference and current directions. Every branch needs the voltage difference between its two ends divided by its resistance; use one sign convention consistently.'
+  },
+  buck:{
+    hint:'State the steady-state model and check whether continuous conduction is valid before using the CCM output relationship.',
+    question:'Which inductor-current condition must hold for the CCM model to apply?',
+    challenge:'For an ideal buck converter assumed to operate in steady-state CCM, the input is 15 V and duty cycle is 0.4. Find the output voltage and explain what must be checked before trusting that assumption.',
+    experiment:'Change only inductance. Predict how the current ripple changes, then inspect the minimum current before using a CCM output estimate.',
+    teach:'Explain why average inductor voltage is zero in steady state, and why reaching zero current changes which model we can use.',
+    check:'Check duty cycle as a fraction, frequency in hertz, and inductance in henries. Verify minimum inductor current before accepting a CCM result.'
+  }
+};
+
+// Prepared prompts never grade free-form work or return an assessment answer.
+export function localLearningResponse(context){
+  const id=context.simulation?.id||context.lesson?.id;
+  const prompt=prompts[id];
+  const mode=context.mode||'Explain';
+  const assessment=context.lesson?.step===5;
+  if(!assessment&&['Explain','Lab partner'].includes(mode))return null;
+  const lens=lenses[context.partner]||lenses.nova;
+  let explanation,followUp;
+  if(assessment||mode==='Guide me'){
+    explanation=`${lens}\n\n${prompt?.hint||'Identify the known quantities, the unknown, and the governing relationship. Open a showcase lab for a more specific prepared hint.'}`;
+    followUp=prompt?.question||'What is the first relationship you would write down?';
+  }else if(mode==='Challenge me'||mode==='Exam preparation'){
+    explanation=(mode==='Exam preparation'?'Practice question, not a real exam paper.\n\n':'')+(prompt||prompts.ohm).challenge;
+    followUp='What is your first step? Share your reasoning before checking the lab.';
+  }else if(mode==='Check my work'){
+    explanation=`${lens}\n\n${prompt?.check||'Show the original question, your assumptions, and one line of working with units.'}\n\nThe local guide offers a prepared checklist; it cannot grade a free-form solution.`;
+    followUp='Can you share the first step you are unsure about?';
+  }else if(mode==='Teach it back'){
+    explanation=prompt?.teach||'Choose an idea from one of the three labs. Explain it in your own words, using an example and one model assumption.';
+    followUp='How would you explain that to a course mate?';
+  }else if(mode==='Study together'){
+    explanation=`${lens}\n\nChoose one small goal: make a prediction, run an experiment, or explain a result. The workshop timer is optional; the local guide does not monitor you while you work.`;
+    followUp='Which one would you like to finish in this session?';
+  }else return null;
+  return {dialogue:voiceFor(context.partner).opening,explanation,followUp,animation:'curious'};
+}
+
+export function localExperimentPrompt(id){return prompts[id]?.experiment||''}

@@ -62,3 +62,15 @@ test('expired accounts renew before a hosted question without requesting another
  });
  try{click(d,'[data-action=tutor]');d.window.document.querySelector('#tutor-input').value='Explain voltage';submit(d,'#tutor-form');await new Promise(r=>setTimeout(r,50));assert.equal(renewals,1);assert.equal(chats,1);assert.match(d.window.document.querySelector('.dialogue').textContent,/renewed session works/)}finally{d.window.close()}
 });
+
+test('switching tutor modes preserves a draft and shows hint-specific starters',async()=>{
+ const state=initialState();state.onboarded=true;state.reducedMotion=true;
+ const d=await browser(state);try{
+ click(d,'[data-action=tutor]');let input=d.window.document.querySelector('#tutor-input');input.value='Please help with my first step';input.dispatchEvent(new d.window.Event('input',{bubbles:true}));
+ const select=d.window.document.querySelector('#tutor-mode');select.value='Guide me';select.dispatchEvent(new d.window.Event('change',{bubbles:true}));
+ assert.equal(d.window.document.querySelector('#tutor-input').value,'Please help with my first step');
+ assert.match(d.window.document.querySelector('.tutor-starters').textContent,/next hint/);
+ submit(d,'#tutor-form');await new Promise(r=>setTimeout(r,30));
+ assert.match(d.window.document.querySelector('.tutor-message.assistant').textContent,/first step/);
+ }finally{d.window.close()}
+});

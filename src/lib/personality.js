@@ -18,6 +18,10 @@ export const modeInstructions={
 };
 export function conversationStarters(context){
   if(context.lesson?.step===5)return ['Give me a hint without revealing the answer','Help me check my reasoning'];
+  if(context.mode==='Guide me')return ['Give me just the next hint','Help me choose the governing relationship'];
+  if(context.mode==='Challenge me'||context.mode==='Exam preparation')return ['Give me one practice problem','Challenge me without revealing the solution'];
+  if(context.mode==='Teach it back')return ['Let me explain the idea in my own words','Ask me to explain a model assumption'];
+  if(context.mode==='Check my work')return ['Help me check my units and assumptions','I will share my working one step at a time'];
   if(context.simulation)return ['Help me understand these results','What should I change in this experiment?','Challenge my understanding'];
   return ['Help me understand a concept','Guide me through a problem','Let me explain what I learned'];
 }
