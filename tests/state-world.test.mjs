@@ -13,3 +13,15 @@ test('animation allowlist, queue, cooldown and cleanup',()=>{let now=10000,seen=
 test('scheduled activities vary, respect compatibility and avoid immediate repeats',()=>{for(const partner of ['pip','arc','nova','bram','rook']){let previous=null;const found=new Set();for(let i=0;i<20;i++){const a=selectActivity({partner,now:i*75000,previous});assert.ok(['all',partner].includes(a.compatible));assert.notEqual(a.id,previous);found.add(a.id);previous=a.id}assert.ok(found.size>=4)}});
 test('matching distinguishes all five without claiming a psychological diagnosis',()=>{assert.equal(recommend({style:'Patient explanations'}).id,'nova');assert.equal(recommend({style:'Visual analogies'}).id,'arc');assert.equal(recommend({style:'Practical experiments'}).id,'pip');assert.equal(recommend({style:'Methodical verification'}).id,'bram');assert.equal(recommend({style:'A good challenge'}).id,'rook')});
 test('retrieval returns real page metadata and ingestion rejects unsupported files',async()=>{const file=new File(['Ohm resistance voltage'],'notes.txt',{type:'text/plain'});const d=await ingest(file,{course:'circuits'});const r=retrieve([d],'Explain resistance','circuits');assert.equal(r[0].name,'notes.txt');assert.equal(r[0].page,1);assert.equal(retrieve([d],'transmission antenna').length,0);await assert.rejects(()=>ingest(new File(['x'],'evil.exe')))});
+
+test('retrieval ranks unique terms, preserves ties and excludes unrelated courses',()=>{
+ const documents=[
+ {id:'a',name:'Circuit notes',course:'circuits',chunks:[{page:1,text:'VOLTAGE voltage'},{page:2,text:'Current and voltage'}]},
+ {id:'b',name:'Shared notes',chunks:[{page:3,text:'Current voltage'},{page:4,text:'A voltage source'}]},
+ {id:'c',name:'Other course',course:'machines',chunks:[{page:5,text:'Current voltage'}]}
+ ];
+ const matches=retrieve(documents,'current voltage voltage','circuits');
+ assert.deepEqual(matches.map(m=>[m.documentId,m.page]),[['a',2],['b',3],['a',1]]);
+ assert.equal(matches[0].text,'Current and voltage');assert.equal('score' in matches[0],false);
+ assert.deepEqual(retrieve(documents,'what about the'),[]);
+});

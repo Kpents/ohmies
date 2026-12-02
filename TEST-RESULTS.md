@@ -1,3 +1,11 @@
+# Duplication and efficiency cleanup — 2 December 2026
+
+- Removed the retired Node API/provider/storage, its standalone server, and the obsolete one-time GitHub export script. Python remains the sole backend. Removed tests that exercised only retired code; retained browser response validation and assessment starter checks, and expanded the Python provider test to verify grounded context and personality instructions.
+- Tutor modes now come from the existing mode-instruction registry. Removed two redundant immediate lesson saves and a duplicate buck calculation on parameter changes. Workshop activity intervals are not started on unrelated screens.
+- Document retrieval lowercases each candidate chunk once instead of once per query term, returns immediately for empty/stop-word-only queries, and creates result objects only for matching chunks. Ranking, stable ties, course filtering and source metadata are covered by a regression.
+- Final checks: 44 JavaScript tests and 16 Python tests (60 total), production build and launch artifacts passed. The count is lower because retired-backend tests were removed. No model calls, emails or student data changes were needed.
+- Intentional duplication retained: Python independently recomputes browser circuit results; generated backend metadata excludes assessment keys and is derived from the authored frontend source.
+
 # Sign-in feedback and first-session polish — 2 December 2026
 
 - All 51 JavaScript and 16 Python tests passed (67 total), followed by production build and launch artifact checks.

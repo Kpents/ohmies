@@ -1,4 +1,0 @@
-import {DatabaseSync} from 'node:sqlite';
-import {mkdirSync} from 'node:fs';
-import {randomUUID} from 'node:crypto';
-export function createStore(directory='data'){mkdirSync(directory,{recursive:true});const db=new DatabaseSync(`${directory}/ohmies.sqlite`);db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS quotas (key TEXT PRIMARY KEY, count INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS feedback (id TEXT PRIMARY KEY, type TEXT NOT NULL, text TEXT NOT NULL, course TEXT, created_at INTEGER NOT NULL);');const insert=db.prepare('INSERT INTO quotas(key,count) VALUES(?,1) ON CONFLICT(key) DO UPDATE SET count=count+1 WHERE count < ? RETURNING count');return {consume(key,limit){return !!insert.get(key,limit)},feedback(r){const id=randomUUID();db.prepare('INSERT INTO feedback VALUES(?,?,?,?,?)').run(id,r.type,r.text,r.course,r.at);return id},close(){db.close()}}}

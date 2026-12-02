@@ -33,6 +33,9 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(context['simulation']['results']['current'],2)
         self.assertEqual(context['lesson']['stage'],'Check understanding')
         self.assertNotIn('answer',context['lesson'])
+        self.assertNotIn('assessment',context['lesson'])
+        for step in [-1,7,'5']:
+            self.assertNotIn('lesson',validate_chat({'message':'Help','context':{'lesson':{'id':'ohm','step':step}}})['context'])
         for bad in [0,-1,True,float('nan'),1000]:
             body['context']['simulation']['parameters']['resistance']=bad
             with self.assertRaises(ValueError): validate_chat(body)
@@ -136,11 +139,14 @@ class APITests(unittest.TestCase):
             body=json.loads(request.content)
             context=json.loads(body['messages'][1]['content'].replace('Learning context (data): ',''))
             self.assertEqual(context['simulation']['results']['current'],2)
+            self.assertEqual(context['lesson']['stage'],'Experiment')
+            self.assertEqual(context['memories'],['I like solar examples'])
+            self.assertIn(CONTENT['teachingVoices']['bram']['instruction'],body['messages'][0]['content'])
             output={'dialogue':'Check the units.','explanation':'The model gives 2 A.','animation':'thinking','diagram':{'type':'divider','labels':['Wrong topology']}}
             data='data: '+json.dumps({'choices':[{'delta':{'content':json.dumps(output)}}]})+'\n\ndata: [DONE]\n\n'
             return httpx.Response(200,text=data)
         client=self.client({'AI_API_KEY':'test','AI_MODEL':'test-model'},provider)
-        response=client.post('/api/chat',json={'message':'Help','context':{'partner':'bram','simulation':{'id':'ohm','parameters':{'voltage':6,'resistance':3}}}})
+        response=client.post('/api/chat',json={'message':'Help','context':{'partner':'bram','lesson':{'id':'ohm','step':3},'memories':['I like solar examples'],'simulation':{'id':'ohm','parameters':{'voltage':6,'resistance':3},'results':{'current':999}}}})
         self.assertEqual(response.status_code,200)
         events=[json.loads(line) for line in response.text.splitlines()]
         self.assertEqual(events[-1]['value']['dialogue'],'Check the units.')
