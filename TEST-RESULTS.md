@@ -1,3 +1,10 @@
+# Tutor panel layout — 2 December 2026
+
+- Changed the fixed-height flex layout to a viewport-sized grid with a shrinking conversation row. The composer and sharing control stay visible; the reply area owns vertical scrolling. Display equations retain horizontal overflow without nested vertical scrollbars.
+- Compact fixed-height composer, inset focus outline, accessible microphone icon and simpler tutor header reduce clutter. Updated the existing responsive rules rather than adding another override layer.
+- Local browser inspection used a prepared response with rendered math. At 390×844 the reply area measured 518 pixels high; at 390×560 it retained 234 pixels and the composer remained inside the panel. Desktop 1440×900 measured 495 pixels for replies. Light and dark themes were inspected. Physical phone keyboard behavior remains unverified.
+- 48 JavaScript and 16 Python tests (64 total), production build and launch-artifact checks passed. No real model request or sign-in email was sent.
+
 # Session renewal — 2 December 2026
 
 - 48 JavaScript and 16 Python tests (64 total), production build and launch-artifact checks passed.
