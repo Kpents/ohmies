@@ -13,6 +13,17 @@ from backend_py.verify import run_checks
 
 
 class CoreTests(unittest.TestCase):
+    def test_power_context_recalculates_each_model_and_excludes_assessment_keys(self):
+        units={key:value for key,value in CONTENT['lessons'].items() if key.startswith('ps-')}
+        self.assertEqual(len(units),33)
+        for key,unit in units.items():
+            model=unit['simulation']; definition=CONTENT['simulations'][model]
+            data=validate_chat({'message':'Help with the first step','context':{'lesson':{'id':key,'step':5,'answer':'forged'},'simulation':{'id':model,'parameters':definition['defaults'],'results':{'answer':'forged'}}}})
+            self.assertEqual(data['context']['lesson']['step'],5)
+            self.assertNotIn('assessment',data['context']['lesson'])
+            self.assertNotIn('answer',data['context']['lesson'])
+            self.assertNotIn('answer',data['context']['simulation']['results'])
+
     def test_solver_matches_frontend_vectors(self):
         fixtures=json.loads(Path('tests_python/solver-fixtures.json').read_text(encoding='utf-8'))
         def compare(actual,expected):

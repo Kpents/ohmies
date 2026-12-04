@@ -1,4 +1,4 @@
-import {circuitsModels} from './circuits.js';
+import {courseModels as circuitsModels} from './course-models.js';
 import {localLearningResponse,localExperimentPrompt} from './local-learning.js';
 import {voiceFor,modeInstructions} from './personality.js';
 import {character,animationStates} from '../data/characters.js';

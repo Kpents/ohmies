@@ -4,11 +4,14 @@ import math
 from pathlib import Path
 from urllib.parse import urlsplit
 from .circuits import solve as solve_circuit
+from .power import solve as solve_power
 
 CONTENT = json.loads(Path(__file__).with_name('content.json').read_text(encoding='utf-8'))
 
 
 def solve(model, p):
+    if model.startswith('ps_'):
+        return solve_power(model,p)
     if model not in ('ohm','nodal','buck','calculus','linear','capacitor','programming'):
         return solve_circuit(model,p)
     if model == 'programming':

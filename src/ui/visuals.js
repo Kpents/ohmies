@@ -1,4 +1,4 @@
-import {circuitsModels,modelPlot} from '../lib/circuits.js';
+import {courseModels as circuitsModels,coursePlot as modelPlot} from '../lib/course-models.js';
 import {characters,character} from '../data/characters.js';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const fmt=(v,d=3)=>v==null?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:d});

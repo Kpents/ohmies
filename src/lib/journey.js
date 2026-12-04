@@ -14,7 +14,7 @@ export function journey(state,course,now=Date.now()){
     {title:'Connect the dots',detail:'Solve two different assessment checks.',value:Math.min(correct.size,2),target:2},
     {title:'Keep it connected',detail:'Finish a lesson you practised on an earlier day.',value:reviewed?1:0,target:1}];
   const badges=[{title:'First spark',detail:'Finish your first lesson.',earned:Object.values(state.progress).some(p=>p.completed),glyph:'✦'},
-    {title:'Circuit explorer',detail:'Finish five circuits missions.',earned:done>=5,glyph:'↯'},
+    {title:'Mission explorer',detail:'Finish five course missions.',earned:done>=5,glyph:'↯'},
     {title:'Steady current',detail:'Practise on three consecutive days.',earned:bestRun(days)>=3,glyph:'☀'},
     ...course.modules.map((m,i)=>({title:m.title,detail:'Finish every mission in this chapter.',earned:modules.includes(m),glyph:String(i+1).padStart(2,'0')}))];
   return {streak,quests,badges,done,modules:modules.length,level:Math.floor(Math.max(0,state.xp)/120)+1,levelXP:Math.max(0,state.xp)%120};

@@ -531,6 +531,237 @@
       "concept": "A clamp restricts output excursion while a series resistor limits current from the input source. In a symmetric constant-drop model, output follows input inside the clamp levels and is limited outside them. The resistor must absorb the remaining voltage. Real diode recovery, capacitance, references and power ratings are outside this static model.",
       "question": "An input exceeds the positive clamp level while the output is held there. Where does the extra input voltage appear?",
       "simulation": "limiter"
+    },
+    "ps-three-phase": {
+      "id": "ps-three-phase",
+      "title": "One line, three phases",
+      "concept": "A single-line diagram represents the connectivity of a balanced three-phase network without drawing every phase conductor. Bus labels, transformer ratios and equipment impedances still matter. For balanced sinusoidal operation, total apparent power is √3 times line-to-line RMS voltage times line current. A per-phase equivalent uses phase voltage and one phase impedance; mixing it with total three-phase power introduces a factor-of-three error.",
+      "question": "At fixed total MVA, double line-to-line voltage. What happens to line current?",
+      "simulation": "ps_base"
+    },
+    "ps-bases": {
+      "id": "ps-bases",
+      "title": "Build a consistent per-unit base",
+      "concept": "Choose a common total three-phase MVA base and one line-to-line kV base in a voltage zone. Current and impedance bases follow from those choices. Dividing a complex quantity by a positive real base changes its magnitude but preserves its phase angle. Per-unit values are dimensionless ratios with declared bases; a number such as 0.1 p.u. is incomplete without knowing the base.",
+      "question": "Keep voltage base fixed and double MVA base. What happens to impedance base?",
+      "simulation": "ps_base"
+    },
+    "ps-base-change": {
+      "id": "ps-base-change",
+      "title": "Change the base, keep the equipment",
+      "concept": "Equipment nameplate impedances often use different MVA ratings. Convert every impedance to the system bases before combining the network. Recovering actual ohms and normalising again gives the base-change formula. The two voltage bases in that formula must refer to the same winding side. A changed numerical per-unit impedance does not mean the physical winding or line changed.",
+      "question": "With unchanged voltage base, double the MVA base. The same physical impedance in p.u.…",
+      "simulation": "ps_change"
+    },
+    "ps-zones": {
+      "id": "ps-zones",
+      "title": "Carry the base through a transformer",
+      "concept": "An ideal transformer divides the network into voltage zones. Carry the same MVA base through every zone and scale the kV bases by the rated winding ratio. Then the ideal ratio disappears from the per-unit equivalent while leakage impedance remains. This is a bookkeeping simplification; transformer phase shifts, vector groups and zero-sequence connections still need explicit treatment in the appropriate studies.",
+      "question": "With consistent ratio-related voltage bases and common MVA base, transformer leakage impedance referred to either side has…",
+      "simulation": "ps_change"
+    },
+    "ps-ybus": {
+      "id": "ps-ybus",
+      "title": "Stamp a bus admittance matrix",
+      "concept": "Write injected current at each bus as the sum of outgoing branch currents. A reciprocal series admittance y between i and j adds y to Yii and Yjj and −y to Yij and Yji. A shunt to reference adds only to its diagonal. Inductive branch admittance has negative imaginary part, so its off-diagonal stamp has positive imaginary part. The experiment fixes a three-bus topology so every stamp can be checked against KCL.",
+      "question": "A branch impedance is j0.25 p.u. Its off-diagonal Ybus entry is…",
+      "simulation": "ps_ybus"
+    },
+    "ps-zbus": {
+      "id": "ps-zbus",
+      "title": "Invert only a referenced network",
+      "concept": "Zbus maps current injections into bus voltages and equals the inverse of Ybus when the referenced network is nonsingular. Its diagonal terms are driving-point impedances; off-diagonal terms describe voltage transfer from an injection elsewhere. An isolated series-only network with no reference path has a singular full nodal matrix. The experiment includes a finite bus-1 reference reactance and checks YZ against the identity.",
+      "question": "A full isolated network has no reference connection. Should its Ybus be inverted blindly?",
+      "simulation": "ps_ybus"
+    },
+    "ps-outage": {
+      "id": "ps-outage",
+      "title": "Remove a line, update four stamps",
+      "concept": "Removing a reciprocal branch reverses its four original matrix stamps. Both associated diagonals lose its admittance and the two off-diagonal couplings disappear. Do not delete an entire row just because one line opens. Connectivity and reference paths must be checked again. Opening line 1–3 in this experiment leaves a 1–2–3 chain, so the referenced network remains solvable; it is not an arbitrary contingency-security study.",
+      "question": "Open line 1–3 but retain 1–2 and 2–3. Does bus 3 necessarily become isolated?",
+      "simulation": "ps_ybus"
+    },
+    "ps-bus-types": {
+      "id": "ps-bus-types",
+      "title": "Decide what each bus specifies",
+      "concept": "A power-flow bus has voltage magnitude, angle, active injection and reactive injection. A PQ bus specifies P and Q; a PV bus specifies P and voltage magnitude; the slack specifies voltage magnitude and angle. Remaining values are solved consistently with the network. Demand is a negative net injection. The slack balances unscheduled losses rather than representing a source of unlimited feasible capacity.",
+      "question": "A load consumes positive P and Q. With generation-positive injection signs, its specified net P and Q are…",
+      "simulation": "ps_transfer"
+    },
+    "ps-power-angle": {
+      "id": "ps-power-angle",
+      "title": "Read a power-angle curve",
+      "concept": "For a series-reactance-only line, real transfer depends on the sine of the angle difference. Receiving-bus injection uses its own angle relative to the sending bus. A lagging receiving voltage corresponds to negative injection and positive delivery from the sending end. The sine-curve amplitude is a mathematical bound for fixed voltage magnitudes, not a safe thermal limit or a transient-stability guarantee.",
+      "question": "With Vs=Vr=1 and X=0.2, the receiving angle is negative. Receiving real injection is…",
+      "simulation": "ps_transfer"
+    },
+    "ps-gauss": {
+      "id": "ps-gauss",
+      "title": "Iterate a PQ voltage",
+      "concept": "At a constant-power load, current depends on the voltage that is still unknown. A fixed-point update uses the previous voltage to calculate load current and then the series drop. In a larger Gauss-Seidel sweep, already-updated neighbouring voltages are used immediately; with only one unknown bus this distinction disappears. Watch power mismatch, not just voltage movement. A finite iteration count does not prove convergence.",
+      "question": "The voltage changes little, but power mismatch is still large. Is the operating point solved?",
+      "simulation": "ps_gauss"
+    },
+    "ps-newton": {
+      "id": "ps-newton",
+      "title": "Correct a mismatch with a Jacobian",
+      "concept": "Newton-Raphson linearises the power equations around the current voltage estimate. Scheduled-minus-calculated P and Q form the mismatch; Jacobian derivatives relate that mismatch to angle and magnitude corrections. Solve the linear system, update the estimate and recalculate. Derivatives with respect to angle use radians. The experiment is a genuine two-variable Newton PQ solve, with explicit rejection of singular or implausible steps.",
+      "question": "A Newton angle correction is computed with derivatives per radian. Entering it as degrees is…",
+      "simulation": "ps_newton"
+    },
+    "ps-pv-limits": {
+      "id": "ps-pv-limits",
+      "title": "Respect a PV bus reactive limit",
+      "concept": "A voltage-controlled generator adjusts reactive output to hold its voltage target, but its reactive capability is finite. Calculate required generator Q by adding local demand to net reactive injection. If a Q limit is violated, fix Q at that bound and convert the bus to PQ before solving again. The target-check experiment identifies the violation; it does not pretend the requested voltage still holds after conversion.",
+      "question": "Required Q exceeds Qmax. What should the power-flow formulation do?",
+      "simulation": "ps_pv"
+    },
+    "ps-reserve": {
+      "id": "ps-reserve",
+      "title": "Separate energy use from reserve",
+      "concept": "A load curve describes how demand varies over a period. Its average-to-peak ratio is load factor; capacity compared with peak demand gives a simple planning reserve margin. Neither number alone measures actual reliability. Outages, correlated weather, fuel, transmission constraints and response speed matter. Use the experiment as a transparent arithmetic scenario for a fictional network, not as a declaration about Ghana’s operating grid.",
+      "question": "Two systems have the same peak but one has higher average demand. Its load factor is…",
+      "simulation": "ps_reserve"
+    },
+    "ps-frequency": {
+      "id": "ps-frequency",
+      "title": "Let primary droop meet a load step",
+      "concept": "A sudden demand increase initially creates a real-power deficit and falling frequency. Primary governors respond according to their droop slopes, while frequency-sensitive demand may fall. The new primary steady point generally has a frequency error. Secondary control can restore frequency by changing references; that slower action is not simulated here. The calculator solves a linear steady balance and checks assumed half-loaded headroom.",
+      "question": "A positive demand step arrives before secondary restoration. Primary droop normally settles…",
+      "simulation": "ps_droop"
+    },
+    "ps-sharing": {
+      "id": "ps-sharing",
+      "title": "Share primary response by slope",
+      "concept": "Generators connected synchronously share a common frequency deviation. Their incremental responses are proportional to MW-per-Hz stiffness, not simply to nameplate MW unless percentage droops are equal. Load damping takes part of the balance. Check available upward or downward headroom; a saturated unit cannot continue following the unsaturated linear formula. This model contains no turbine transient or inter-area oscillation.",
+      "question": "Equal percentage droop, ratings 100 and 200 MW. The larger unit supplies what share of the combined governor increase?",
+      "simulation": "ps_droop"
+    },
+    "ps-excitation": {
+      "id": "ps-excitation",
+      "title": "Use excitation to move reactive output",
+      "concept": "In a simple cylindrical-rotor synchronous-generator model, rotor angle chiefly influences active transfer while excitation influences reactive output. These are coupled equations, not completely independent knobs. For a fixed terminal bus, zero rotor angle still allows reactive exchange if internal excitation differs from terminal voltage. Actual capability limits, field heating and stator current are absent from this educational model.",
+      "question": "With δ=0, E>V and negligible resistance, generator reactive output is…",
+      "simulation": "ps_machine"
+    },
+    "ps-voltage-drop": {
+      "id": "ps-voltage-drop",
+      "title": "Support voltage by reducing reactive demand",
+      "concept": "On a mostly inductive feeder, reducing reactive demand often improves the receiving voltage. A small-drop estimate separates the approximate RP and XQ contributions, but a constant-power network should be checked with the nonlinear power-flow equations. The experiment lets you lower Q and compare the converged voltage. This is a one-line steady scenario, not an automatic voltage regulator or a guarantee that more capacitance always improves a real network.",
+      "question": "On the same inductive feeder at fixed P, lowering positive Q demand normally makes the receiving voltage…",
+      "simulation": "ps_gauss"
+    },
+    "ps-compensation": {
+      "id": "ps-compensation",
+      "title": "Supply load vars locally",
+      "concept": "A lagging load draws reactive power as well as real power. An ideal shunt capacitor can supply those vars locally, reducing upstream current while the load’s real power stays the same. The experiment is deliberately a small single-phase equivalent with unity target; three-phase capacitor connections and bank switching require a different equipment study. Synchronous compensators can also exchange vars, but their losses and capability limits must be included.",
+      "question": "At fixed voltage and real load power, ideal unity power-factor correction makes upstream current…",
+      "simulation": "pf_correct"
+    },
+    "ps-incremental-cost": {
+      "id": "ps-incremental-cost",
+      "title": "Equalise incremental costs",
+      "concept": "Economic dispatch allocates demand among already-committed generators to minimise a cost rate. With convex quadratic costs, the incremental cost is the derivative with respect to MW. For an interior lossless optimum, all free units have equal incremental cost and their outputs sum to demand. Fixed committed costs do not change this split; switching a unit on or off is a separate unit-commitment question.",
+      "question": "At an interior lossless optimum, two free generators have…",
+      "simulation": "ps_dispatch"
+    },
+    "ps-dispatch-limits": {
+      "id": "ps-dispatch-limits",
+      "title": "Hold a generator at its bound",
+      "concept": "An unconstrained economic split may exceed a generator’s available capacity. Hold a binding unit at its limit and allocate the remaining demand among feasible free units. Equal incremental costs apply only to free units. The experiment analytically minimises a convex two-unit cost over the feasible interval and reports infeasible demand rather than inventing extra generation.",
+      "question": "The unconstrained split asks for P1 above its maximum. Which is appropriate?",
+      "simulation": "ps_dispatch"
+    },
+    "ps-penalty": {
+      "id": "ps-penalty",
+      "title": "Account for marginal transmission losses",
+      "concept": "A remote plant may need to generate more than one extra MW to deliver an extra MW after losses. The penalty factor adjusts its incremental production cost by the reciprocal of one minus incremental loss. This experiment uses Ploss=B P1² with the load at plant 2. It evaluates losses and marginal costs at a chosen point; it does not optimise a general B-matrix dispatch or include every network constraint.",
+      "question": "A positive incremental loss below one makes the remote penalty factor…",
+      "simulation": "ps_losses"
+    },
+    "ps-balanced-fault": {
+      "id": "ps-balanced-fault",
+      "title": "Reduce the network to the fault",
+      "concept": "For a balanced three-phase fault, the three phase currents remain symmetric and only the positive-sequence network is needed. Reduce source and network impedances to a Thevenin equivalent at the fault point, using one consistent per-unit base. With prefault load neglected, the initial symmetrical RMS current follows from prefault voltage divided by the total source-to-fault impedance. This does not include the DC offset or switching waveform.",
+      "question": "Keep prefault voltage fixed and increase series fault resistance. Current magnitude normally…",
+      "simulation": "ps_fault"
+    },
+    "ps-fault-level": {
+      "id": "ps-fault-level",
+      "title": "Convert a fault current into a fault level",
+      "concept": "A per-unit short-circuit result becomes a line current through the three-phase current base. A nominal-voltage fault level is √3 times the nominal line-to-line voltage times symmetrical RMS current. Do not use the near-zero voltage at a bolted fault in that rating expression. A fault level is a study quantity; interrupting capability also depends on time, asymmetry and equipment-specific duty.",
+      "question": "At a bolted fault the local voltage is nearly zero. Should that force the nominal-voltage short-circuit MVA to zero?",
+      "simulation": "ps_fault"
+    },
+    "ps-fault-envelope": {
+      "id": "ps-fault-envelope",
+      "title": "Follow the AC fault-current envelope",
+      "concept": "A synchronous machine’s initial fault current is governed by subtransient reactance. Faster rotor effects decay toward a transient response and eventually a sustained response associated with synchronous reactance. The experiment adds two decaying exponential terms to the sustained RMS component. It requires ordered reactances and time constants. The displayed curve is an AC RMS envelope, not an instantaneous current trace or a complete interruption duty.",
+      "question": "With Xsub<Xtrans<Xsync, which ideal RMS current is largest?",
+      "simulation": "ps_decay"
+    },
+    "ps-components": {
+      "id": "ps-components",
+      "title": "Transform abc into 0, 1 and 2",
+      "concept": "Symmetrical components express any three phase phasors as zero-, positive- and negative-sequence sets. With a=exp(j120°), the abc positive-sequence set is [1,a²,a]. The zero-sequence components are equal in all phases; negative sequence reverses the rotation order. Reconstructing the original phasors is an independent sign/convention check. Component magnitudes alone cannot reconstruct the phase waveforms without their angles.",
+      "question": "For Ia=1∠0°, Ib=1∠−120°, Ic=1∠120°, which component remains?",
+      "simulation": "ps_sequence"
+    },
+    "ps-zero-sequence": {
+      "id": "ps-zero-sequence",
+      "title": "Find the return-current path",
+      "concept": "Equal zero-sequence phase currents add rather than cancelling. Their sum is 3I0 and requires a return path in a physical network. A three-wire line can carry positive and negative sequence without carrying zero sequence. A phasor decomposition can still identify a proposed zero-sequence current even if the proposed network cannot support it; the transform alone does not establish physical feasibility.",
+      "question": "All three phase-current phasors equal 1∠0°. Their neutral-return magnitude is…",
+      "simulation": "ps_sequence"
+    },
+    "ps-grounding": {
+      "id": "ps-grounding",
+      "title": "Put neutral impedance in the right network",
+      "concept": "For three equal zero-sequence phase currents, a neutral impedance carries their sum 3I0. Its zero-sequence per-phase voltage contribution therefore behaves as 3Zn. Positive- and negative-sequence currents sum to zero and do not use that neutral return in the balanced equivalent. Transformer winding connections can block external zero-sequence transfer or permit internal circulation; choose the actual connected network before assigning its equivalent X0.",
+      "question": "A generator neutral reactance Xn is included in its zero-sequence path as…",
+      "simulation": "ps_slg"
+    },
+    "ps-slg": {
+      "id": "ps-slg",
+      "title": "Connect a single line-to-ground fault",
+      "concept": "For a phase-A-to-ground fault with no prefault load, the healthy-phase currents are zero and I0=I1=I2. The three sequence networks connect in series, with three times the fault impedance in the sequence denominator. Physical phase-A current is three times a sequence current. Keep the fault impedance separate from neutral impedance and include each exactly once.",
+      "question": "For a bolted A-ground fault, phase-A current compared with I1 is…",
+      "simulation": "ps_slg"
+    },
+    "ps-ll": {
+      "id": "ps-ll",
+      "title": "Connect a line-to-line fault",
+      "concept": "A B-to-C fault with no connection to earth has zero phase-A current and zero zero-sequence current. Positive and negative sequence interact with I2=−I1. The phase-B and phase-C currents are equal and opposite; each has magnitude √3 times |I1|. A resistor directly between the two phases appears once in the positive-plus-negative sequence denominator, unlike the factor of three in an A-ground fault.",
+      "question": "For a B–C fault with no earth path, zero-sequence current is…",
+      "simulation": "ps_ll"
+    },
+    "ps-dlg": {
+      "id": "ps-dlg",
+      "title": "Join two phases to a common ground path",
+      "concept": "For a B-and-C-to-ground fault, phase-A current is zero. The positive sequence feeds a parallel combination involving negative sequence and the zero-sequence-plus-ground path. Sequence currents are generally unequal. This model uses a single common fault resistance for the combined ground-return current; it is not two independent phase-to-ground resistors. Reconstruct phase voltages to verify the chosen fault boundary conditions.",
+      "question": "For a B-and-C-ground fault, are I0, I1 and I2 always equal?",
+      "simulation": "ps_dlg"
+    },
+    "ps-ct": {
+      "id": "ps-ct",
+      "title": "Scale a current without losing the units",
+      "concept": "An ideal current transformer maps primary current into a smaller secondary current using its rated ratio. Secondary burden is the impedance of connected measurement and relay equipment; for a resistive burden the apparent power is Isecondary²R. Actual protection depends on CT accuracy and saturation during faults, neither represented here. This is a numerical teaching model, not instructions to wire or manipulate a CT secondary.",
+      "question": "For a 600/5 A ideal CT, primary current doubles. Secondary current…",
+      "simulation": "ps_relay"
+    },
+    "ps-pickup": {
+      "id": "ps-pickup",
+      "title": "Compare measured current with pickup",
+      "concept": "A relay’s pickup threshold is expressed on its CT secondary side or referred consistently to the primary. The plug-setting multiple compares measured secondary current with pickup current. A value at or below one does not operate the illustrative inverse curve. Raising pickup reduces sensitivity; changing time multiplier changes delay above pickup. Neither adjustment alone proves a real protection system selective or secure.",
+      "question": "Raise pickup while measured current stays fixed. The pickup multiple…",
+      "simulation": "ps_relay"
+    },
+    "ps-coordination": {
+      "id": "ps-coordination",
+      "title": "Leave time for the downstream breaker",
+      "concept": "Protection detects an abnormal condition and initiates clearance. Relay operating time and breaker clearing time are separate. An upstream backup needs an additional grading allowance if the downstream device is to clear first under the assumed scenario. The experiment shows an illustrative inverse-time formula and timing arithmetic; actual coordination requires full curves, fault-current ranges, CT performance and approved equipment data.",
+      "question": "Double TMS while M>1 stays fixed in this illustrative curve. Relay time…",
+      "simulation": "ps_relay"
     }
   },
   "simulations": {
@@ -2272,6 +2503,1121 @@
         ]
       ],
       "assumptions": "Static constant-drop model, ideal input voltage sources and no external output load. A zero drop recovers an ideal 0/5 V truth-table example. Logic thresholds, fanout and real device families are not specified."
+    },
+    "ps_base": {
+      "name": "Three-phase bases",
+      "defaults": {
+        "mva": 100,
+        "kv": 110,
+        "ohms": 12.1,
+        "loading": 0.8
+      },
+      "inputs": [
+        [
+          "mva",
+          "Three-phase power base",
+          "MVA",
+          10,
+          200,
+          10
+        ],
+        [
+          "kv",
+          "Line-to-line voltage base",
+          "kV",
+          11,
+          330,
+          1
+        ],
+        [
+          "ohms",
+          "Phase impedance magnitude",
+          "Ω",
+          0.1,
+          100,
+          0.1
+        ],
+        [
+          "loading",
+          "Load apparent power / base",
+          "p.u.",
+          0,
+          1.5,
+          0.05
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Balanced three-phase base, line-to-line RMS kV and total MVA. Phase impedance uses VLL²/S3φ."
+    },
+    "ps_change": {
+      "name": "Impedance base conversion",
+      "defaults": {
+        "oldpu": 0.1,
+        "oldMVA": 50,
+        "newMVA": 100,
+        "oldKV": 110,
+        "newKV": 110
+      },
+      "inputs": [
+        [
+          "oldpu",
+          "Old impedance magnitude",
+          "p.u.",
+          0.01,
+          1,
+          0.01
+        ],
+        [
+          "oldMVA",
+          "Old power base",
+          "MVA",
+          10,
+          200,
+          10
+        ],
+        [
+          "newMVA",
+          "New power base",
+          "MVA",
+          10,
+          200,
+          10
+        ],
+        [
+          "oldKV",
+          "Old voltage base, same side",
+          "kV",
+          11,
+          330,
+          1
+        ],
+        [
+          "newKV",
+          "New voltage base, same side",
+          "kV",
+          11,
+          330,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Both voltage bases refer to the same winding side. This changes units, not physical impedance."
+    },
+    "ps_ybus": {
+      "name": "Referenced three-bus network",
+      "defaults": {
+        "x12": 0.2,
+        "x13": 0.3,
+        "x23": 0.25,
+        "xg": 0.1,
+        "closed": 1
+      },
+      "inputs": [
+        [
+          "x12",
+          "Line 1–2 reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x13",
+          "Line 1–3 reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x23",
+          "Line 2–3 reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "xg",
+          "Bus 1 reference reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "closed",
+          "Line 1–3: 0 open, 1 closed",
+          "",
+          0,
+          1,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Reciprocal, lossless branches; bus 1 connects to reference through jXg. Y = −jB, Z = jB⁻¹. Opening 1–3 leaves a connected path. No taps or line charging."
+    },
+    "ps_transfer": {
+      "name": "Lossless line power and Jacobian",
+      "defaults": {
+        "vs": 1,
+        "vr": 1,
+        "x": 0.2,
+        "angle": -10
+      },
+      "inputs": [
+        [
+          "vs",
+          "Sending magnitude",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "vr",
+          "Receiving magnitude",
+          "p.u.",
+          0.8,
+          1.2,
+          0.01
+        ],
+        [
+          "x",
+          "Line reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "angle",
+          "Receiving angle − sending angle",
+          "deg",
+          -80,
+          80,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. R=0, no shunts, fixed voltage magnitudes. Positive bus injection means generation into the network. Angles are radians in the Jacobian."
+    },
+    "ps_gauss": {
+      "name": "Gauss two-bus PQ iteration",
+      "defaults": {
+        "vs": 1,
+        "r": 0.02,
+        "x": 0.2,
+        "loadP": 0.5,
+        "loadQ": 0.2,
+        "iterations": 20
+      },
+      "inputs": [
+        [
+          "vs",
+          "Slack magnitude",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "r",
+          "Series resistance",
+          "p.u.",
+          0,
+          0.1,
+          0.005
+        ],
+        [
+          "x",
+          "Series reactance",
+          "p.u.",
+          0.05,
+          0.5,
+          0.01
+        ],
+        [
+          "loadP",
+          "Receiving demand P",
+          "p.u.",
+          0,
+          1.5,
+          0.05
+        ],
+        [
+          "loadQ",
+          "Receiving demand Q",
+          "p.u.",
+          0,
+          0.8,
+          0.02
+        ],
+        [
+          "iterations",
+          "Maximum iterations",
+          "count",
+          1,
+          30,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. One slack, one constant-PQ load, one series branch. Flat start. Converged requires max power mismatch <1e-6 p.u.; other iterates are provisional. No taps, PV buses or line charging."
+    },
+    "ps_newton": {
+      "name": "Newton two-bus PQ iteration",
+      "defaults": {
+        "vs": 1,
+        "r": 0.02,
+        "x": 0.2,
+        "loadP": 0.5,
+        "loadQ": 0.2,
+        "iterations": 20
+      },
+      "inputs": [
+        [
+          "vs",
+          "Slack magnitude",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "r",
+          "Series resistance",
+          "p.u.",
+          0,
+          0.1,
+          0.005
+        ],
+        [
+          "x",
+          "Series reactance",
+          "p.u.",
+          0.05,
+          0.5,
+          0.01
+        ],
+        [
+          "loadP",
+          "Receiving demand P",
+          "p.u.",
+          0,
+          1.5,
+          0.05
+        ],
+        [
+          "loadQ",
+          "Receiving demand Q",
+          "p.u.",
+          0,
+          0.8,
+          0.02
+        ],
+        [
+          "iterations",
+          "Maximum iterations",
+          "count",
+          1,
+          30,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. One slack, one constant-PQ load, one series branch. Flat start. Converged requires max power mismatch <1e-6 p.u.; other iterates are provisional. No taps, PV buses or line charging."
+    },
+    "ps_pv": {
+      "name": "PV reactive-limit target check",
+      "defaults": {
+        "vs": 1,
+        "target": 1.04,
+        "x": 0.2,
+        "netP": 0.5,
+        "loadQ": 0.2,
+        "limit": 0.5
+      },
+      "inputs": [
+        [
+          "vs",
+          "Slack magnitude",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "target",
+          "PV magnitude target",
+          "p.u.",
+          0.9,
+          1.15,
+          0.01
+        ],
+        [
+          "x",
+          "Line reactance",
+          "p.u.",
+          0.1,
+          1,
+          0.01
+        ],
+        [
+          "netP",
+          "Net active injection",
+          "p.u.",
+          -1,
+          1,
+          0.05
+        ],
+        [
+          "loadQ",
+          "Local reactive demand",
+          "p.u.",
+          0,
+          1,
+          0.05
+        ],
+        [
+          "limit",
+          "Symmetric generator Q limit",
+          "p.u.",
+          0.05,
+          1,
+          0.05
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Lossless two-bus low-angle target check. Tests |Qg|≤limit; does not solve the post-limit PQ voltage."
+    },
+    "ps_droop": {
+      "name": "Two-generator primary frequency response",
+      "defaults": {
+        "rating1": 100,
+        "rating2": 200,
+        "droop1": 0.05,
+        "droop2": 0.05,
+        "hz": 50,
+        "step": 30,
+        "damping": 1
+      },
+      "inputs": [
+        [
+          "rating1",
+          "Generator 1 rating",
+          "MW",
+          50,
+          300,
+          10
+        ],
+        [
+          "rating2",
+          "Generator 2 rating",
+          "MW",
+          50,
+          500,
+          10
+        ],
+        [
+          "droop1",
+          "Generator 1 droop fraction",
+          "",
+          0.02,
+          0.1,
+          0.005
+        ],
+        [
+          "droop2",
+          "Generator 2 droop fraction",
+          "",
+          0.02,
+          0.1,
+          0.005
+        ],
+        [
+          "hz",
+          "Nominal frequency",
+          "Hz",
+          50,
+          60,
+          10
+        ],
+        [
+          "step",
+          "Demand increase",
+          "MW",
+          -50,
+          100,
+          5
+        ],
+        [
+          "damping",
+          "Load-frequency coefficient",
+          "MW/Hz",
+          0,
+          10,
+          0.5
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Linear unsaturated droop after a demand step. Both units initially half-loaded. No inertia transient, ramp limits, secondary integral restoration or inter-area dynamics."
+    },
+    "ps_reserve": {
+      "name": "Demand and reserve arithmetic",
+      "defaults": {
+        "capacity": 1000,
+        "peak": 800,
+        "average": 500,
+        "outage": 100
+      },
+      "inputs": [
+        [
+          "capacity",
+          "Installed available-before-outage capacity",
+          "MW",
+          100,
+          2000,
+          50
+        ],
+        [
+          "peak",
+          "Peak demand",
+          "MW",
+          100,
+          2000,
+          50
+        ],
+        [
+          "average",
+          "Period-average demand",
+          "MW",
+          50,
+          1500,
+          50
+        ],
+        [
+          "outage",
+          "Assumed unavailable capacity",
+          "MW",
+          0,
+          500,
+          25
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Arithmetic scenario only; no reliability probability, renewable capacity credit, contingency security or operating-reserve certification."
+    },
+    "ps_machine": {
+      "name": "Synchronous generator P and Q",
+      "defaults": {
+        "e": 1.1,
+        "v": 1,
+        "x": 0.5,
+        "angle": 15
+      },
+      "inputs": [
+        [
+          "e",
+          "Internal excitation magnitude",
+          "p.u.",
+          0.8,
+          1.5,
+          0.02
+        ],
+        [
+          "v",
+          "Terminal magnitude",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "x",
+          "Synchronous reactance",
+          "p.u.",
+          0.2,
+          2,
+          0.05
+        ],
+        [
+          "angle",
+          "Rotor electrical angle",
+          "deg",
+          -60,
+          60,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Cylindrical rotor, negligible resistance, fixed terminal bus. Positive Q is generator supply. No field/current capability curve or dynamic stability certificate."
+    },
+    "ps_dispatch": {
+      "name": "Constrained two-unit economic dispatch",
+      "defaults": {
+        "demand": 200,
+        "b1": 10,
+        "b2": 14,
+        "c1": 0.02,
+        "c2": 0.01,
+        "max1": 200,
+        "max2": 200
+      },
+      "inputs": [
+        [
+          "demand",
+          "Demand",
+          "MW",
+          0,
+          500,
+          10
+        ],
+        [
+          "b1",
+          "Unit 1 linear cost",
+          "cost/MWh",
+          5,
+          30,
+          1
+        ],
+        [
+          "b2",
+          "Unit 2 linear cost",
+          "cost/MWh",
+          5,
+          30,
+          1
+        ],
+        [
+          "c1",
+          "Unit 1 quadratic coefficient",
+          "cost/(MW²h)",
+          0.005,
+          0.1,
+          0.005
+        ],
+        [
+          "c2",
+          "Unit 2 quadratic coefficient",
+          "cost/(MW²h)",
+          0.005,
+          0.1,
+          0.005
+        ],
+        [
+          "max1",
+          "Unit 1 capacity",
+          "MW",
+          50,
+          300,
+          10
+        ],
+        [
+          "max2",
+          "Unit 2 capacity",
+          "MW",
+          50,
+          300,
+          10
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Committed units, convex costs bP+cP², 0≤Pi≤Pmax. No losses, minimum stable generation, ramping, startup or unit commitment. Currency is deliberately fictional."
+    },
+    "ps_losses": {
+      "name": "Loss coefficients and penalty factors",
+      "defaults": {
+        "p1": 100,
+        "p2": 100,
+        "b": 0.0002,
+        "incremental": 15
+      },
+      "inputs": [
+        [
+          "p1",
+          "Remote plant output",
+          "MW",
+          0,
+          300,
+          10
+        ],
+        [
+          "p2",
+          "Local plant output",
+          "MW",
+          0,
+          300,
+          10
+        ],
+        [
+          "b",
+          "Remote loss coefficient",
+          "1/MW",
+          0,
+          0.002,
+          0.0001
+        ],
+        [
+          "incremental",
+          "Remote incremental cost",
+          "cost/MWh",
+          5,
+          40,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Toy Ploss=B P1² with all load at plant 2. A marginal-cost check, not a complete lossy dispatch optimiser. Requires incremental loss below one."
+    },
+    "ps_fault": {
+      "name": "Balanced three-phase fault",
+      "defaults": {
+        "e": 1,
+        "r": 0.02,
+        "x": 0.2,
+        "rf": 0,
+        "mva": 100,
+        "kv": 110
+      },
+      "inputs": [
+        [
+          "e",
+          "Prefault phase voltage",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "r",
+          "Thevenin resistance",
+          "p.u.",
+          0,
+          0.2,
+          0.01
+        ],
+        [
+          "x",
+          "Thevenin reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "rf",
+          "Per-phase fault resistance",
+          "p.u.",
+          0,
+          1,
+          0.01
+        ],
+        [
+          "mva",
+          "Common power base",
+          "MVA",
+          10,
+          200,
+          10
+        ],
+        [
+          "kv",
+          "Nominal line voltage/base",
+          "kV",
+          11,
+          330,
+          1
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Balanced prefault source behind Thevenin impedance; no prefault load, DC offset, saturation or breaker duty certification. Fault resistance is per phase."
+    },
+    "ps_sequence": {
+      "name": "Symmetrical current components",
+      "defaults": {
+        "ia": 1,
+        "aa": 0,
+        "ib": 1,
+        "ab": -120,
+        "ic": 1,
+        "ac": 120
+      },
+      "inputs": [
+        [
+          "ia",
+          "Phase A magnitude",
+          "p.u.",
+          0,
+          3,
+          0.1
+        ],
+        [
+          "aa",
+          "Phase A angle",
+          "deg",
+          -180,
+          180,
+          5
+        ],
+        [
+          "ib",
+          "Phase B magnitude",
+          "p.u.",
+          0,
+          3,
+          0.1
+        ],
+        [
+          "ab",
+          "Phase B angle",
+          "deg",
+          -180,
+          180,
+          5
+        ],
+        [
+          "ic",
+          "Phase C magnitude",
+          "p.u.",
+          0,
+          3,
+          0.1
+        ],
+        [
+          "ac",
+          "Phase C angle",
+          "deg",
+          -180,
+          180,
+          5
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. abc positive-sequence convention, RMS phasors; a=exp(j120°). Component transformation only, not a network solution."
+    },
+    "ps_slg": {
+      "name": "Phase A to ground fault",
+      "defaults": {
+        "e": 1,
+        "x1": 0.2,
+        "x2": 0.2,
+        "x0": 0.4,
+        "xn": 0,
+        "rf": 0
+      },
+      "inputs": [
+        [
+          "e",
+          "Prefault positive-sequence voltage",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "x1",
+          "Positive-sequence reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x2",
+          "Negative-sequence reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x0",
+          "Zero-sequence reactance",
+          "p.u.",
+          0.05,
+          2,
+          0.01
+        ],
+        [
+          "xn",
+          "Neutral grounding reactance",
+          "p.u.",
+          0,
+          1,
+          0.01
+        ],
+        [
+          "rf",
+          "Fault resistance",
+          "p.u.",
+          0,
+          1,
+          0.01
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Positive-sequence prefault source only, purely reactive sequence impedances, no prefault load. X0 excludes neutral impedance; add 3Xn. LL resistance is between phases; DLG resistance is a common ground-return path. Transformer zero-sequence connectivity must already be reduced correctly."
+    },
+    "ps_ll": {
+      "name": "Phase B to C fault",
+      "defaults": {
+        "e": 1,
+        "x1": 0.2,
+        "x2": 0.2,
+        "x0": 0.4,
+        "xn": 0,
+        "rf": 0
+      },
+      "inputs": [
+        [
+          "e",
+          "Prefault positive-sequence voltage",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "x1",
+          "Positive-sequence reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x2",
+          "Negative-sequence reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x0",
+          "Zero-sequence reactance",
+          "p.u.",
+          0.05,
+          2,
+          0.01
+        ],
+        [
+          "xn",
+          "Neutral grounding reactance",
+          "p.u.",
+          0,
+          1,
+          0.01
+        ],
+        [
+          "rf",
+          "Fault resistance",
+          "p.u.",
+          0,
+          1,
+          0.01
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Positive-sequence prefault source only, purely reactive sequence impedances, no prefault load. X0 excludes neutral impedance; add 3Xn. LL resistance is between phases; DLG resistance is a common ground-return path. Transformer zero-sequence connectivity must already be reduced correctly."
+    },
+    "ps_dlg": {
+      "name": "Phases B and C to ground fault",
+      "defaults": {
+        "e": 1,
+        "x1": 0.2,
+        "x2": 0.2,
+        "x0": 0.4,
+        "xn": 0,
+        "rf": 0
+      },
+      "inputs": [
+        [
+          "e",
+          "Prefault positive-sequence voltage",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "x1",
+          "Positive-sequence reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x2",
+          "Negative-sequence reactance",
+          "p.u.",
+          0.05,
+          1,
+          0.01
+        ],
+        [
+          "x0",
+          "Zero-sequence reactance",
+          "p.u.",
+          0.05,
+          2,
+          0.01
+        ],
+        [
+          "xn",
+          "Neutral grounding reactance",
+          "p.u.",
+          0,
+          1,
+          0.01
+        ],
+        [
+          "rf",
+          "Fault resistance",
+          "p.u.",
+          0,
+          1,
+          0.01
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Positive-sequence prefault source only, purely reactive sequence impedances, no prefault load. X0 excludes neutral impedance; add 3Xn. LL resistance is between phases; DLG resistance is a common ground-return path. Transformer zero-sequence connectivity must already be reduced correctly."
+    },
+    "ps_decay": {
+      "name": "Synchronous-machine AC fault envelope",
+      "defaults": {
+        "e": 1,
+        "sub": 0.2,
+        "trans": 0.4,
+        "sync": 1.5,
+        "ts": 0.04,
+        "tt": 0.5,
+        "time": 0.1
+      },
+      "inputs": [
+        [
+          "e",
+          "Unloaded internal voltage",
+          "p.u.",
+          0.9,
+          1.1,
+          0.01
+        ],
+        [
+          "sub",
+          "Subtransient reactance",
+          "p.u.",
+          0.1,
+          0.4,
+          0.02
+        ],
+        [
+          "trans",
+          "Transient reactance",
+          "p.u.",
+          0.2,
+          0.8,
+          0.02
+        ],
+        [
+          "sync",
+          "Synchronous reactance",
+          "p.u.",
+          0.8,
+          2,
+          0.1
+        ],
+        [
+          "ts",
+          "Subtransient time constant",
+          "s",
+          0.01,
+          0.1,
+          0.01
+        ],
+        [
+          "tt",
+          "Transient time constant",
+          "s",
+          0.2,
+          1,
+          0.1
+        ],
+        [
+          "time",
+          "Time after fault",
+          "s",
+          0,
+          2,
+          0.02
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Unloaded generator, constant excitation, illustrative ordered two-exponential AC RMS envelope. Excludes instantaneous waveform, DC component, machine saturation and network feedback."
+    },
+    "ps_relay": {
+      "name": "CT and illustrative inverse-time relay",
+      "defaults": {
+        "primary": 3000,
+        "primaryRating": 600,
+        "secondaryRating": 5,
+        "plug": 1,
+        "tms": 0.1,
+        "breaker": 0.05,
+        "margin": 0.3,
+        "burden": 0.1
+      },
+      "inputs": [
+        [
+          "primary",
+          "Measured primary current",
+          "A",
+          0,
+          6000,
+          100
+        ],
+        [
+          "primaryRating",
+          "CT primary rating",
+          "A",
+          100,
+          1200,
+          100
+        ],
+        [
+          "secondaryRating",
+          "CT secondary rating",
+          "A",
+          1,
+          5,
+          1
+        ],
+        [
+          "plug",
+          "Pickup / rated secondary current",
+          "",
+          0.5,
+          2,
+          0.1
+        ],
+        [
+          "tms",
+          "Time multiplier",
+          "",
+          0.05,
+          1,
+          0.05
+        ],
+        [
+          "breaker",
+          "Assumed breaker time",
+          "s",
+          0.02,
+          0.2,
+          0.01
+        ],
+        [
+          "margin",
+          "Extra backup grading margin",
+          "s",
+          0.1,
+          0.5,
+          0.05
+        ],
+        [
+          "burden",
+          "Secondary burden resistance",
+          "Ω",
+          0.01,
+          1,
+          0.01
+        ]
+      ],
+      "assumptions": "Educational steady-state model. Values are not operating instructions, equipment ratings or a protection design. Ideal CT. Illustrative t=0.14 TMS/(M^0.02−1) for M>1, no operation otherwise. Timing arithmetic only: no CT saturation, selectivity study, directional logic or equipment settings."
     },
     "programming": {
       "name": "When a sensor makes a decision",

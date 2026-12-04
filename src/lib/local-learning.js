@@ -1,4 +1,4 @@
-import {circuitsModels} from './circuits.js';
+import {courseModels as circuitsModels} from './course-models.js';
 import {voiceFor} from './personality.js';
 
 const lenses={

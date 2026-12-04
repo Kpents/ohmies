@@ -62,3 +62,8 @@ All five companions returned structured replies to synthetic questions using the
 ## Hosted service connected — 2 December 2026
 
 Render service `srv-dc7mr3ui0phs73djt34g` is live on its Docker Free plan at https://ohmies-api.onrender.com. Hosted health returned 200 identifying Python/provider configuration; configuration reported live AI and Supabase enabled with required sign-in. Unsigned chat returned 401 and an unapproved origin returned 403. The GitHub Pages app now selects this endpoint by default, preserving explicit overrides and same-origin local development. Configuration waits up to 60 seconds for a cold start. Real student email/sign-in and an authenticated hosted chat remain to verify.
+
+
+## Power System Analysis pack (4 December 2026)
+
+33 authored missions and 19 new calculators are available alongside the circuits pack. The new scope is documented in POWER-COURSE-COVERAGE.md. Instructor review, detailed source-figure/exam reconciliation and hosted model quality review remain pending; calculations are educational bounded scenarios, not operational grid studies.

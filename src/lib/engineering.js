@@ -1,4 +1,4 @@
-import {circuitsModels} from './circuits.js';
+import {courseModels as circuitsModels} from './course-models.js';
 /** Deterministic ideal-circuit models. SI units at the API boundary. */
 function positive(value,name){if(!Number.isFinite(value)||value<=0)throw new RangeError(`${name} must be a finite positive number.`);return value}
 function finite(value,name){if(!Number.isFinite(value))throw new RangeError(`${name} must be finite.`);return value}
