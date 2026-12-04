@@ -9,6 +9,16 @@ let code;
 async function browser(saved=null,backendConfig=null,account=null,fetchImpl=null){code||=(await build({entryPoints:['src/app.js'],bundle:true,write:false,format:'iife',platform:'browser',target:'es2022',logLevel:'silent'})).outputFiles[0].text;const dom=new JSDOM('<!doctype html><div id="app"></div>',{url:'http://localhost:4173',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;w.matchMedia=()=>({matches:false,addEventListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollTo=()=>{};w.confirm=()=>true;w.fetch=fetchImpl|| (async()=>new Response(JSON.stringify(backendConfig||{}),{status:backendConfig?200:404}));if(account)w.sessionStorage.setItem('ohmies-session',JSON.stringify(account));w.AbortSignal=AbortSignal;w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.URL.createObjectURL=()=>'';w.URL.revokeObjectURL=()=>{};if(saved)w.localStorage.setItem('ohmies-v2',JSON.stringify(saved));w.eval(code);await new Promise(r=>setTimeout(r,20));return dom}
 const click=(d,s)=>{const el=d.window.document.querySelector(s);assert.ok(el,`Missing ${s}`);el.click()};
 const submit=(d,s)=>d.window.document.querySelector(s).dispatchEvent(new d.window.Event('submit',{bubbles:true,cancelable:true}));
+test('chapter checkpoint saves a clear mark and returns to the correct adventure',async()=>{
+ const s=initialState();s.onboarded=true;s.reducedMotion=true;const d=await browser(s);
+ try{click(d,'[data-course="power-system-analysis"]');click(d,'[data-action=start-challenge][data-chapter=bases]');
+ assert.match(d.window.document.querySelector('h1').textContent,/Connect the chapter/);
+ for(const id of powerCourse.modules[0].lessons){const q=powerLessons[id].assessment[0];d.window.document.querySelector('#sprint-answer').value=String(q.answer);submit(d,'#sprint-form');click(d,'[data-action=sprint-next]');}
+ assert.match(d.window.document.querySelector('h1').textContent,/Chapter checkpoint cleared/);
+ const saved=JSON.parse(d.window.localStorage.getItem('ohmies-v2'));assert.equal(saved.chapterChecks['power-system-analysis/bases'].checks,4);assert.equal(saved.xp,60);assert.ok(Object.values(saved.progress).every(p=>!p.completed));
+ click(d,'.mission-celebration [data-action=course]');assert.match(d.window.document.querySelector('.chapter-checkpoint').textContent,/Checkpoint cleared/);assert.equal(d.window.document.querySelector('h1').textContent,'Power System Analysis');
+ }finally{d.window.close()}
+});
 test('every power mission renders its equation, prediction and experiment in the selected adventure',async()=>{
  const s=initialState();s.onboarded=true;s.reducedMotion=true;const d=await browser(s);
  try{for(const id of powerCourse.lessons){

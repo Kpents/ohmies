@@ -1,3 +1,4 @@
+import courses from '../data/catalog.js';
 import {initialState} from './state.js';
 import {restoreCheckpoint} from './lesson-session.js';
 import {lessons} from '../data/lessons.js';
@@ -29,6 +30,9 @@ export function parseLearningBackup(raw,current=initialState()){
   const attempts=list(data.attempts,1000,a=>{if(!object(a))fail();return {lesson:lesson(a.lesson),question:text(a.question,100),answer:typeof a.answer==='number'?(Number.isFinite(a.answer)?a.answer:fail()):text(a.answer,500),correct:boolean(a.correct),at:number(a.at)};});
   const sessions=list(data.sessions,200,a=>({lesson:lesson(a.lesson),at:number(a.at)}));
   const lessonDrafts={};if(data.lessonDrafts!=null&&!object(data.lessonDrafts))fail();for(const [key,d]of Object.entries(data.lessonDrafts||{})){lesson(key);const restored=restoreCheckpoint(d,key);if(!restored)fail();lessonDrafts[key]={id:key,step:restored.step,parameters:restored.parameters,prediction:restored.prediction,predictionChecked:restored.predictionChecked,assessmentPassed:restored.assessmentPassed,reflection:restored.reflection,updatedAt:number(d.updatedAt)};}
+  const chapterChecks={};if(data.chapterChecks!=null&&!object(data.chapterChecks))fail();
+  const chapters=new Set(courses.filter(c=>c.modules).flatMap(c=>c.modules.map(m=>c.id+'/'+m.id)));
+  for(const [key,value] of Object.entries(data.chapterChecks||{})){if(!chapters.has(key)||!object(value)||value.checks!==4)fail();chapterChecks[key]={at:number(value.at),checks:4};}
   const partner=['pip','arc','nova','bram','rook'].includes(data.partner)?data.partner:fail();
-  return {...current,profile,partner,onboarded:boolean(data.onboarded),notes,memories,memoryTombstones:tombstones,progress,attempts,sessions,lessonDrafts,xp:number(data.xp),theme:['light','dark','system'].includes(data.theme)?data.theme:'system',reducedMotion:boolean(data.reducedMotion??false),memoryEnabled:boolean(data.memoryEnabled??true)};
+  return {...current,profile,partner,onboarded:boolean(data.onboarded),notes,memories,memoryTombstones:tombstones,progress,attempts,sessions,lessonDrafts,chapterChecks,xp:number(data.xp),theme:['light','dark','system'].includes(data.theme)?data.theme:'system',reducedMotion:boolean(data.reducedMotion??false),memoryEnabled:boolean(data.memoryEnabled??true)};
 }

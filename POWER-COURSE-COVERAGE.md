@@ -1,6 +1,6 @@
 # Power System Analysis course coverage
 
-The Power System Analysis adventure contains **33 original missions in nine chapters**, with 66 independent numerical assessment checks. Each mission follows the shared predict, experiment, worked-example, assessment and reflection flow, with saved progress, practice stars, chapter badges and course-specific Spark Sprints.
+The Power System Analysis adventure contains **33 original missions in nine chapters**, with 66 independent numerical assessment checks. Each mission follows the shared predict, experiment, worked-example, assessment and reflection flow, with saved progress, practice stars, chapter badges and course-specific Spark Sprints. Every chapter also offers a four-check practice checkpoint assembled from its authored assessments; a cleared mark records that all four were solved, with hints/retries permitted, without certifying mastery or completing the full missions.
 
 ## Supplied sources
 
